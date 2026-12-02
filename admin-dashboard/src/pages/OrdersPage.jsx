@@ -22,6 +22,7 @@ export default function OrdersPage() {
   const [selected, setSelected] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
   const [approvingId, setApprovingId] = useState(null);
+  const [loadError, setLoadError] = useState(null);
 
   // Modal Specific State
   const [items, setItems] = useState([]);
@@ -31,10 +32,13 @@ export default function OrdersPage() {
     try {
       let q = supabase.from('orders').select('*, profiles(full_name, phone)').order('created_at', { ascending: false });
       if (statusFilter !== 'All') q = q.eq('status', statusFilter);
-      const { data } = await q;
-      if (data) setOrders(data);
+      const { data, error } = await q;
+      if (error) throw error;
+      setOrders(data || []);
+      setLoadError(null);
     } catch (err) {
-      // // console.warn('Orders fetch error:', err.message);
+      setLoadError(err.message || 'Failed to load orders');
+      toast.error(err.message || 'Failed to load orders');
     } finally { setLoading(false); }
   }, [statusFilter]);
 
@@ -47,7 +51,8 @@ export default function OrdersPage() {
       supabase.from('order_items')
         .select('*, products(supplier_id, suppliers(name))')
         .eq('order_id', selected.id)
-        .then(({ data }) => {
+        .then(({ data, error }) => {
+          if (error) toast.error(error.message);
           setItems(data || []);
           setLoadingItems(false);
         });
@@ -74,8 +79,10 @@ export default function OrdersPage() {
     setUpdatingId(orderId);
     const tid = toast.loading('Updating status…');
     try {
-      const { data: order } = await supabase.from('orders').select('user_id, order_number').eq('id', orderId).single();
-      await supabase.from('orders').update({ status: newStatus }).eq('id', orderId);
+      const { data: order, error: readError } = await supabase.from('orders').select('user_id, order_number').eq('id', orderId).single();
+      if (readError) throw readError;
+      const { error: updateError } = await supabase.from('orders').update({ status: newStatus }).eq('id', orderId);
+      if (updateError) throw updateError;
 
       // Push notification to the customer
       if (order) {
@@ -106,7 +113,8 @@ export default function OrdersPage() {
         ? { payment_status: 'paid', status: 'confirmed', manual_payment_reviewed_at: new Date().toISOString() }
         : { payment_status: 'unpaid', status: 'pending', manual_payment_reviewed_at: new Date().toISOString() };
 
-      await supabase.from('orders').update(updates).eq('id', order.id);
+      const { error: updateError } = await supabase.from('orders').update(updates).eq('id', order.id);
+      if (updateError) throw updateError;
 
       await supabase.from('notifications').insert({
         user_id: order.user_id,
@@ -132,8 +140,10 @@ export default function OrdersPage() {
     setUpdatingId(orderId);
     const tid = toast.loading('Marking order as paid…');
     try {
-      const { data: order } = await supabase.from('orders').select('user_id, order_number').eq('id', orderId).single();
-      await supabase.from('orders').update({ payment_status: 'paid' }).eq('id', orderId);
+      const { data: order, error: readError } = await supabase.from('orders').select('user_id, order_number').eq('id', orderId).single();
+      if (readError) throw readError;
+      const { error: updateError } = await supabase.from('orders').update({ payment_status: 'paid' }).eq('id', orderId);
+      if (updateError) throw updateError;
 
       if (order) {
         await supabase.from('notifications').insert({
@@ -207,7 +217,9 @@ export default function OrdersPage() {
               <tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Receipt</th><th>Date</th><th>Actions</th></tr>
             </thead>
             <tbody>
-              {filtered.map((o) => (
+              {loadError ? (
+                <tr><td colSpan={8} style={{ textAlign: 'center', color: '#EA4335', padding: 40 }}>Failed to load orders: {loadError}</td></tr>
+              ) : filtered.map((o) => (
                 <tr key={o.id}>
                   <td><span style={{ color: 'var(--primary-blue)', fontWeight: 700 }}>{o.order_number}</span></td>
                   <td>
@@ -272,8 +284,8 @@ export default function OrdersPage() {
                   </td>
                 </tr>
               ))}
-              {filtered.length === 0 && (
-                <tr><td colSpan={7} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>No orders found</td></tr>
+              {!loadError && filtered.length === 0 && (
+                <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>No orders found</td></tr>
               )}
             </tbody>
           </table>
@@ -428,7 +440,8 @@ export default function OrdersPage() {
                         const newAddr = prompt('Edit Address:', selected.shipping_address.address);
                         if (newAddr) {
                           const updated = { ...selected.shipping_address, address: newAddr };
-                          supabase.from('orders').update({ shipping_address: updated }).eq('id', selected.id).then(() => {
+                          supabase.from('orders').update({ shipping_address: updated }).eq('id', selected.id).then(({ error }) => {
+                            if (error) { toast.error(error.message); return; }
                             setSelected({ ...selected, shipping_address: updated });
                             setOrders(prev => prev.map(o => o.id === selected.id ? { ...o, shipping_address: updated } : o));
                           });
