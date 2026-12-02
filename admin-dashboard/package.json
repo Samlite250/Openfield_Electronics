@@ -1,7 +1,14 @@
 {
-  "name": "admin-dashboard",
+  "name": "open-field-electronics-admin",
   "private": true,
   "version": "0.0.0",
+  "description": "Open Field Electronics admin dashboard (React + Vite + Supabase).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samlite250/Openfield_Electronics.git",
+    "directory": "admin-dashboard"
+  },
+  "homepage": "https://openfield-electronics.vercel.app",
   "type": "module",
   "scripts": {
     "dev": "vite",

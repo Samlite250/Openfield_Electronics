@@ -2,6 +2,11 @@
 
 A production-ready mobile eCommerce platform with a React Native mobile app and a React/Vite Admin Dashboard.
 
+## Links
+
+- **Live site:** https://openfield-electronics.vercel.app
+- **Repository:** https://github.com/Samlite250/Openfield_Electronics
+
 ---
 
 ## 🏗️ Project Structure

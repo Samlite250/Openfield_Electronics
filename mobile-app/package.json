@@ -1,6 +1,13 @@
 {
-  "name": "mobile-app",
+  "name": "open-field-electronics-mobile",
   "version": "1.0.0",
+  "description": "Open Field Electronics mobile storefront built with Expo and React Native.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samlite250/Openfield_Electronics.git",
+    "directory": "mobile-app"
+  },
+  "homepage": "https://openfield-electronics.vercel.app",
   "main": "expo/AppEntry.js",
   "scripts": {
     "start": "expo start",

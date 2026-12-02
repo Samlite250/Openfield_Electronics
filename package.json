@@ -1,6 +1,13 @@
 {
   "name": "open-field-electronics",
   "version": "1.0.0",
+  "description": "Open Field Electronics — Rwanda's premier tech & electronics eCommerce platform (Expo/React Native + React admin dashboard).",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samlite250/Openfield_Electronics.git"
+  },
+  "homepage": "https://openfield-electronics.vercel.app",
   "scripts": {
     "build": "node scripts/build-all.js"
   },
