@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADD IMAGE URL TO REVIEWS
+-- OPEN FIELD ELECTRONICS — ADD IMAGE URL TO REVIEWS
 -- Run in Supabase SQL Editor
 -- ============================================================
 

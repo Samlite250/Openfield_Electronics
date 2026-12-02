@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADD PHOTOGRAPHY PROMOTIONAL BANNER
+-- OPEN FIELD ELECTRONICS — ADD PHOTOGRAPHY PROMOTIONAL BANNER
 -- ============================================================
 
 -- Add photography-themed promotional banner to the carousel

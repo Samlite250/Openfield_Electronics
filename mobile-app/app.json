@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Gisenyi Gadgets",
-    "slug": "gisenyi-gadgets",
+    "name": "Open Field Electronics",
+    "slug": "open-field-electronics",
     "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,7 +11,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#0F172A"
     },
-    "scheme": "com.gisenyigadgets.app",
+    "scheme": "com.openfieldelectronics.app",
     "assetBundlePatterns": [
       "assets/**/*"
     ],
@@ -23,7 +23,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0F172A"
       },
-      "package": "com.gisenyigadgets.app",
+      "package": "com.openfieldelectronics.app",
       "versionCode": 3,
       "permissions": [
         "android.permission.RECORD_AUDIO"
@@ -38,7 +38,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Gisenyi Gadgets needs access to your photos to upload payment screenshots."
+          "photosPermission": "Open Field Electronics needs access to your photos to upload payment screenshots."
         }
       ],
       "expo-sharing",

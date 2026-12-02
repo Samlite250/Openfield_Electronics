@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADMIN USER CREATION
+-- OPEN FIELD ELECTRONICS — ADMIN USER CREATION
 -- RUN THIS IN THE SUPABASE SQL EDITOR
 -- ============================================================
 
@@ -7,8 +7,8 @@
 DO $$
 DECLARE
   new_user_id UUID := uuid_generate_v4();
-  admin_email TEXT := 'admin@gisenyigadgets.rw';
-  admin_pass  TEXT := 'GisenyiAdmin2024!'; -- You should change this in the Supabase Auth dashboard later
+  admin_email TEXT := 'admin@openfieldelectronics.rw';
+  admin_pass  TEXT := 'OpenFieldAdmin2024!'; -- You should change this in the Supabase Auth dashboard later
 BEGIN
   -- 2. Create the user in auth.users if not exists
   IF NOT EXISTS (SELECT 1 FROM auth.users WHERE email = admin_email) THEN

@@ -102,35 +102,21 @@ function AppInner({ user, onLogout }) {
         {/* ── Sidebar ── */}
         <aside className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
 
-          {/* Header row: logo + brand + toggle */}
+          {/* Header row: logo + toggle */}
           <div className="sidebar-header">
-            {/* Logo */}
-            <div style={{
-              width: 42, height: 42, borderRadius: 12,
-              background: '#fff', flexShrink: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            }}>
-              <img
-                src={assetUrl('logo.png')}
-                alt="Logo"
-                style={{ width: '85%', height: '85%', objectFit: 'contain' }}
-              />
-            </div>
-
-            {/* Brand text — hidden when collapsed on desktop */}
-            {showLabels && (
-              <div className="sidebar-brand">
-                <div className="sidebar-brand-name" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <span style={{ color: 'var(--primary-blue)', textTransform: 'uppercase', fontSize: 13, fontWeight: 900 }}>Gisenyi</span>
-                  <span style={{ color: 'var(--primary-green)', textTransform: 'uppercase', fontSize: 13, fontWeight: 900 }}>Gadgets</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
-                  <span className="sidebar-brand-sub" style={{ fontSize: 9 }}>Admin Console</span>
-                  <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#34A853', boxShadow: '0 0 6px #34A853' }} />
-                </div>
-              </div>
-            )}
+            {/* Logo (mark only, no name text) */}
+            <img
+              src={assetUrl('openfieldelectronics.webp')}
+              alt="Open Field Electronics"
+              style={{
+                height: 44,
+                width: 'auto',
+                maxWidth: showLabels ? 180 : 44,
+                objectFit: 'contain',
+                flexShrink: 0,
+                borderRadius: 8,
+              }}
+            />
 
             {/* Desktop collapse toggle */}
             {!isMobile && (

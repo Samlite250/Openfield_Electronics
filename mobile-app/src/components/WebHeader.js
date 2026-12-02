@@ -100,10 +100,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                             style={styles.logoImg}
                             resizeMode="contain"
                         />
-                        <View style={styles.logoTextGroup}>
-                            <Text style={styles.logoTitle}>GISENYI GADGETS</Text>
-                            <Text style={styles.logoTagline}>Rwanda's Premier Tech & Electronics Store</Text>
-                        </View>
+                        <Text style={styles.logoTagline}>Rwanda's Premier Tech & Electronics Store</Text>
                     </TouchableOpacity>
 
                     {/* Central Mega Search Bar */}
@@ -407,11 +404,9 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         gap: 24,
     },
-    logoGroup: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    logoImg: { width: 44, height: 44 },
-    logoTextGroup: { gap: 1 },
-    logoTitle: { fontSize: 18, fontWeight: '900', color: '#0F172A', letterSpacing: 0.5 },
-    logoTagline: { fontSize: 11, fontWeight: '600', color: '#2563EB' },
+    logoGroup: { flexDirection: 'column', alignItems: 'center', gap: 4 },
+    logoImg: { width: 150, height: 55 },
+    logoTagline: { fontSize: 9, fontWeight: '700', color: '#2563EB', letterSpacing: 0.3 },
 
     // Search
     megaSearchBox: {
@@ -513,11 +508,13 @@ const styles = StyleSheet.create({
         borderColor: '#E2E8F0',
     },
     accountCardBtnGuest: {
-        background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
         backgroundColor: '#2563EB',
         borderColor: '#1D4ED8',
         ...Platform.select({
-            web: { boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)' },
+            web: {
+                backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
+            },
             default: {
                 shadowColor: '#2563EB',
                 shadowOffset: { width: 0, height: 4 },

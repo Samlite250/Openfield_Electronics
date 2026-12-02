@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const STORAGE_KEY = '@GisenyiGadgets_recentlyViewed';
+const STORAGE_KEY = '@OpenFieldElectronics_recentlyViewed';
 const MAX_ITEMS = 10;
 
 /**

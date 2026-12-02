@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — REMOVE DUPLICATE DATA
+-- OPEN FIELD ELECTRONICS — REMOVE DUPLICATE DATA
 -- ============================================================
 
 -- Remove duplicate banners (keep only the first occurrence of each)

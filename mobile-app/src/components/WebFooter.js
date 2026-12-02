@@ -28,7 +28,7 @@ export default function WebFooter({ navigation }) {
     const handleWhatsApp = () => {
         let clean = whatsapp.replace(/[^\d+]/g, '');
         if (clean.startsWith('0')) clean = '+250' + clean.slice(1);
-        Linking.openURL(`https://wa.me/${clean.replace('+', '')}?text=${encodeURIComponent('Hello Gisenyi Gadgets, I need help.')}`);
+        Linking.openURL(`https://wa.me/${clean.replace('+', '')}?text=${encodeURIComponent('Hello Open Field Electronics, I need help.')}`);
     };
 
     return (
@@ -41,10 +41,7 @@ export default function WebFooter({ navigation }) {
                     <View style={[styles.col, { flex: 1.5 }]}>
                         <View style={styles.brandRow}>
                             <Image source={require('../../assets/logo.png')} style={styles.logoImg} resizeMode="contain" />
-                            <View>
-                                <Text style={styles.brandTitle}>GISENYI GADGETS</Text>
-                                <Text style={styles.brandTagline}>Tech & Electronics · Rwanda</Text>
-                            </View>
+                            <Text style={styles.brandTagline}>Tech & Electronics · Rwanda</Text>
                         </View>
                         <View style={styles.contactGroup}>
                             <View style={styles.contactRow}>
@@ -94,7 +91,7 @@ export default function WebFooter({ navigation }) {
                 </View>
 
                 <View style={styles.bottomBar}>
-                    <Text style={styles.copyright}>© 2026 Gisenyi Gadgets Ltd. All Rights Reserved.</Text>
+                    <Text style={styles.copyright}>© 2026 Open Field Electronics. All Rights Reserved.</Text>
                     <Text style={styles.rwandaText}>🇷🇼 Made in Rwanda</Text>
                 </View>
             </View>
@@ -127,10 +124,9 @@ const styles = StyleSheet.create({
     },
     col: { flex: 1, minWidth: 140, gap: 8 },
 
-    brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    logoImg: { width: 28, height: 28 },
-    brandTitle: { fontSize: 12, fontWeight: '800', color: '#FFFFFF', letterSpacing: 0.4 },
-    brandTagline: { fontSize: 9, color: '#60A5FA', fontWeight: '600' },
+    brandRow: { flexDirection: 'column', alignItems: 'flex-start', gap: 6 },
+    logoImg: { width: 120, height: 33 },
+    brandTagline: { fontSize: 10, color: '#60A5FA', fontWeight: '600' },
 
     contactGroup: { gap: 6 },
     contactRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },

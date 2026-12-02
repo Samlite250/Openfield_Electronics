@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — FULL DATABASE SETUP
+-- OPEN FIELD ELECTRONICS — FULL DATABASE SETUP
 -- Paste this entire file into Supabase SQL Editor and run once.
 -- This sets up all tables, RLS, storage, seed data, and admin user.
 -- ============================================================
@@ -428,9 +428,9 @@ ON CONFLICT (code) DO NOTHING;
 
 -- Platform Settings
 INSERT INTO public.platform_settings (key, value) VALUES
-  ('platformName',          '"Gisenyi Gadgets"'),
+  ('platformName',          '"Open Field Electronics"'),
   ('currency',              '"RWF"'),
-  ('supportEmail',          '"support@gisenyigadgets.rw"'),
+  ('supportEmail',          '"support@openfieldelectronics.rw"'),
   ('supportPhone',          '"+250780112019"'),
   ('whatsappNumber',        '"+250780112019"'),
   ('mtnNumber',             '"+250780112019"'),

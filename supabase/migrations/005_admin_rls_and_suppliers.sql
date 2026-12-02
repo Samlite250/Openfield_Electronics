@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADMIN RLS & SUPPLIERS MIGRATION
+-- OPEN FIELD ELECTRONICS — ADMIN RLS & SUPPLIERS MIGRATION
 -- Run in Supabase SQL Editor
 -- ============================================================
 

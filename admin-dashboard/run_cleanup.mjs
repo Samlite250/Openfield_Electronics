@@ -12,7 +12,7 @@ const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-console.log('\n🧹 GISENYI GADGETS - PRODUCTION CLEANUP\n');
+console.log('\n🧹 OPEN FIELD ELECTRONICS - PRODUCTION CLEANUP\n');
 console.log('='.repeat(60));
 console.log('⚠️  WARNING: This will delete all seed/test data!');
 console.log('='.repeat(60));

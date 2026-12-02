@@ -1,5 +1,5 @@
 # 🌍 Multi-Language Implementation Guide
-**Gisenyi Gadgets - Complete Internationalization System**
+**Open Field Electronics - Complete Internationalization System**
 
 ---
 
@@ -216,10 +216,10 @@ sw: { translation: sw },
 ### Example conversion:
 ```javascript
 // ❌ Before (hardcoded)
-<Text>Welcome to Gisenyi Gadgets</Text>
+<Text>Welcome to Open Field Electronics</Text>
 
 // ✅ After (translated)
-<Text>{t('common.welcome')} to Gisenyi Gadgets</Text>
+<Text>{t('common.welcome')} to Open Field Electronics</Text>
 ```
 
 ---

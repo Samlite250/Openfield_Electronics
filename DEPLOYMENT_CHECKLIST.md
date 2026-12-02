@@ -34,18 +34,18 @@ Configure the following templates:
 
 **A. Confirm Signup Email**
 - Template Name: Confirm your signup
-- Subject: Confirm your email for Gisenyi Gadgets
+- Subject: Confirm your email for Open Field Electronics
 - Make sure "Confirm signup" is enabled
 
 **B. Magic Link Email** 
 - Template Name: Magic Link
-- Subject: Your magic link for Gisenyi Gadgets
+- Subject: Your magic link for Open Field Electronics
 
 **C. Reset Password Email** ⚠️ CRITICAL FOR FORGOT PASSWORD
 - Template Name: Reset Password
-- Subject: Reset your password - Gisenyi Gadgets
+- Subject: Reset your password - Open Field Electronics
 - Redirect URL should include: `{{ .ConfirmationURL }}`
-- Make sure it redirects to: `com.gisenyigadgets.app://reset-password`
+- Make sure it redirects to: `com.openfieldelectronics.app://reset-password`
 
 **D. Email Change Confirmation**
 - Template Name: Change Email Address
@@ -59,8 +59,8 @@ Add these redirect URLs:
 https://gisenyi-gadgets.vercel.app
 http://localhost:3000
 exp://localhost:8081
-com.gisenyigadgets.app://reset-password
-com.gisenyigadgets.app://auth/callback
+com.openfieldelectronics.app://reset-password
+com.openfieldelectronics.app://auth/callback
 ```
 
 #### 3. OAuth Providers (Optional)

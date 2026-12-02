@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADD SUPPLIER ID TO PRODUCTS
+-- OPEN FIELD ELECTRONICS — ADD SUPPLIER ID TO PRODUCTS
 -- Run in Supabase SQL Editor
 -- ============================================================
 

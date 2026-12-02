@@ -98,7 +98,7 @@ export default function ProfileScreen({ navigation }) {
             }
           </View>
           <View style={styles.userNameWrap}>
-            <Text style={styles.name}>{user ? displayName : 'Welcome to Gisenyi Gadgets!'}</Text>
+            <Text style={styles.name}>{user ? displayName : 'Welcome to Open Field Electronics!'}</Text>
             <Text style={styles.email}>{user ? displayEmail : 'Sign in to access your orders & profile'}</Text>
           </View>
           {user ? (

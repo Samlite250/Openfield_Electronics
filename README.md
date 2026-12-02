@@ -1,4 +1,4 @@
-# Gisenyi Gadgets 🛍️
+# Open Field Electronics 🛍️
 
 A production-ready mobile eCommerce platform with a React Native mobile app and a React/Vite Admin Dashboard.
 
@@ -7,7 +7,7 @@ A production-ready mobile eCommerce platform with a React Native mobile app and 
 ## 🏗️ Project Structure
 
 ```
-Gisenyi Gadgets/
+Open Field Electronics/
 ├── mobile-app/          # React Native (Expo) app
 ├── admin-dashboard/     # React + Vite admin panel
 ├── supabase/

@@ -176,7 +176,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
       try {
         // 1. Try to get WhatsApp from product record directly (some schemas have it there)
         if (product.whatsapp || product.phone) {
-          setSupplier({ phone: product.whatsapp || product.phone, business_name: 'Gisenyi Gadgets' });
+          setSupplier({ phone: product.whatsapp || product.phone, business_name: 'Open Field Electronics' });
           return;
         }
 
@@ -201,7 +201,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
           .maybeSingle();
 
         if (settings?.value) {
-          setSupplier({ phone: settings.value, business_name: 'Gisenyi Gadgets' });
+          setSupplier({ phone: settings.value, business_name: 'Open Field Electronics' });
         }
       } catch (e) {
         productLogger.error('Contact info fetch failed', e);
@@ -283,7 +283,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
   };
 
   const handleShare = () => {
-    Alert.alert(t('product.share'), `${t('product.shareMessage')} ${product.name} on Gisenyi Gadgets!`);
+    Alert.alert(t('product.share'), `${t('product.shareMessage')} ${product.name} on Open Field Electronics!`);
   };
 
   const handleBuyNow = () => {
@@ -311,7 +311,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
     const message =
       `${t('product.whatsappGreeting')}\n\n` +
       `📦 *${product.name}*\n` +
-      `🏷️ ${t('product.brand')}: ${product.brand || 'Gisenyi Gadgets'}\n` +
+      `🏷️ ${t('product.brand')}: ${product.brand || 'Open Field Electronics'}\n` +
       `💰 ${t('product.price')}: ${price}\n` +
       `🆔 ${t('product.reference')}: #GG-${product.id.toString().slice(0, 6).toUpperCase()}\n\n` +
       `${t('product.whatsappInquiry')}`;
@@ -391,7 +391,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
           </View>
           <View>
             <Text style={styles.sellerLabel}>{t('product.soldBy')}</Text>
-            <Text style={styles.sellerName}>{supplier?.business_name || 'Gisenyi Gadgets Official'}</Text>
+            <Text style={styles.sellerName}>{supplier?.business_name || 'Open Field Electronics'}</Text>
           </View>
         </View>
         <TouchableOpacity

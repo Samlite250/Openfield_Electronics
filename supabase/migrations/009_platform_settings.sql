@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — PLATFORM SETTINGS MIGRATION
+-- OPEN FIELD ELECTRONICS — PLATFORM SETTINGS MIGRATION
 -- ============================================================
 
 -- 1. CREATE PLATFORM SETTINGS TABLE
@@ -22,9 +22,9 @@ CREATE POLICY "platform_settings: admin all" ON public.platform_settings USING (
 -- 4. SEED INITIAL SETTINGS (JSON strings must be double-quoted)
 INSERT INTO public.platform_settings (key, value)
 VALUES 
-  ('platformName', '"Gisenyi Gadgets"'),
+  ('platformName', '"Open Field Electronics"'),
   ('currency', '"RWF"'),
-  ('supportEmail', '"support@gisenyigadgets.rw"'),
+  ('supportEmail', '"support@openfieldelectronics.rw"'),
   ('mtnInstructions', '"1. Dial *182#\n2. Transfer to: +250 78X XXX XXX\n3. Keep TxID for confirmation."'),
   ('airtelInstructions', '"1. Dial *500#\n2. Transfer to: +250 73X XXX XXX\n3. Keep TxID for confirmation."'),
   ('bankInstructions', '"1. Transfer to Bank of Kigali (BK)\n2. Account: 000 XXXX XXX\n3. Use Order # as reference."'),

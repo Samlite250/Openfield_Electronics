@@ -30,8 +30,8 @@ file_size_limit = "50MiB"
 
 [auth]
 enabled = true
-site_url = "https://gisenyi-gadgets.vercel.app"
-additional_redirect_urls = ["https://gisenyi-gadgets.vercel.app", "http://localhost:3000", "exp://localhost:8081"]
+site_url = "https://openfield-electronics.vercel.app"
+additional_redirect_urls = ["https://openfield-electronics.vercel.app", "https://gisenyi-gadgets.vercel.app", "http://localhost:3000", "http://localhost:8081", "exp://localhost:8081"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10

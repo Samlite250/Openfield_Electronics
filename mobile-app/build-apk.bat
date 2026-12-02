@@ -1,6 +1,6 @@
 @echo off
 echo ============================================
-echo   Gisenyi Gadgets - APK Build Script
+echo   Open Field Electronics - APK Build Script
 echo ============================================
 echo.
 

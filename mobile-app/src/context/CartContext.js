@@ -5,7 +5,7 @@ import { cartLogger } from '../utils/logger';
 
 const CartContext = createContext(null);
 
-const CART_STORAGE_KEY = '@GisenyiGadgets_cart';
+const CART_STORAGE_KEY = '@OpenFieldElectronics_cart';
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);

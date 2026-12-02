@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — PAYMENT METHOD MIGRATION
+-- OPEN FIELD ELECTRONICS — PAYMENT METHOD MIGRATION
 -- Run this in your Supabase SQL Editor to allow the new
 -- payment methods (mtn, airtel, bank, crypto) alongside
 -- the existing ones.

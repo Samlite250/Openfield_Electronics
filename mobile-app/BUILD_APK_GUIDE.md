@@ -62,8 +62,8 @@ npx eas-cli build --platform android --profile production
 ## Your App Configuration
 
 **App Details:**
-- Name: Gisenyi Gadgets
-- Package: `com.gisenyigadgets.app`
+- Name: Open Field Electronics
+- Package: `com.openfieldelectronics.app`
 - Version: 1.1.0
 - Version Code: 2
 - Expo Project ID: `b0f6dd7c-493a-43bb-80f9-720966be95f4`

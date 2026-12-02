@@ -175,7 +175,7 @@ const BrandInfoPanel = () => (
     <PanelBubblesBackground />
 
     <View style={styles.brandHeaderGroup}>
-      <Text style={styles.brandTitle}>Gisenyi Gadgets</Text>
+      <Text style={styles.brandTitle}>Open Field Electronics</Text>
       <Text style={styles.brandTagline}>Official Electronics & Tech Store</Text>
     </View>
 
@@ -327,7 +327,7 @@ export default function RegisterScreen({ navigation, route }) {
                 <View style={styles.logoWrap}>
                   <Image
                     source={require('../../assets/logo.png')}
-                    style={{ width: 80, height: 80 }}
+                    style={{ width: 150, height: 46 }}
                     resizeMode="contain"
                   />
                 </View>

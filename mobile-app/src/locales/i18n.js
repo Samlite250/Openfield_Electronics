@@ -6,7 +6,7 @@ import en from './en.json';
 import fr from './fr.json';
 import rw from './rw.json';
 
-const LANGUAGE_KEY = '@gisenyi_language';
+const LANGUAGE_KEY = '@openfield_language';
 
 // Get saved language or default to English
 const getInitialLanguage = async () => {

@@ -17,7 +17,7 @@ const PAYMENT_OPTIONS = [
         bg: '#FFFBEB',
         fields: [
             { key: 'Number', value: '+250 78X XXX XXX' },
-            { key: 'Name', value: 'Gisenyi Gadgets' },
+            { key: 'Name', value: 'Open Field Electronics' },
         ],
         steps: [
             'Dial *182# on your MTN line',
@@ -38,7 +38,7 @@ const PAYMENT_OPTIONS = [
         bg: '#FFF1F2',
         fields: [
             { key: 'Number', value: '+250 73X XXX XXX' },
-            { key: 'Name', value: 'Gisenyi Gadgets' },
+            { key: 'Name', value: 'Open Field Electronics' },
         ],
         steps: [
             'Dial *500# on your Airtel line',
@@ -61,7 +61,7 @@ const PAYMENT_OPTIONS = [
             { key: 'Bank', value: 'Bank of Kigali' },
             { key: 'Account', value: '000 XXXX XXX' },
             { key: 'SWIFT', value: 'BKIGRWRW' },
-            { key: 'Name', value: 'Gisenyi Gadgets Ltd' },
+            { key: 'Name', value: 'Open Field Electronics Ltd' },
         ],
         steps: [
             'Log into your Bank portal or App',

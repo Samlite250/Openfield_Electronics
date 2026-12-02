@@ -157,7 +157,7 @@ export function AuthProvider({ children }) {
     }
 
     // Native (Android/iOS): open browser, capture deep-link callback
-    const redirectUrl = makeRedirectUri({ scheme: 'com.gisenyigadgets.app', path: 'auth/callback' });
+    const redirectUrl = makeRedirectUri({ scheme: 'com.openfieldelectronics.app', path: 'auth/callback' });
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -210,7 +210,7 @@ export function AuthProvider({ children }) {
     // For mobile: use deep link, for web: use current origin
     const redirectTo = Platform.OS === 'web'
       ? `${window.location.origin}/reset-password`
-      : 'com.gisenyigadgets.app://reset-password';
+      : 'com.openfieldelectronics.app://reset-password';
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo,

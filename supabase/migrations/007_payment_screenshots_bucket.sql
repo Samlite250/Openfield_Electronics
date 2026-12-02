@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — PAYMENT SCREENSHOTS BUCKET
+-- OPEN FIELD ELECTRONICS — PAYMENT SCREENSHOTS BUCKET
 -- Create storage bucket for payment proof uploads
 -- ============================================================
 

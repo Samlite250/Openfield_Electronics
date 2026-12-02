@@ -10,7 +10,7 @@ export default function HelpSupportScreen({ navigation }) {
     const { t } = useLanguage();
     const [supportPhone, setSupportPhone] = useState('+250 780 112 019');
     const [whatsappNumber, setWhatsappNumber] = useState('+250 780 112 019');
-    const [supportEmail, setSupportEmail] = useState('support@gisenyigadgets.rw');
+    const [supportEmail, setSupportEmail] = useState('support@openfieldelectronics.rw');
 
     useEffect(() => {
         let isMounted = true;
@@ -41,9 +41,9 @@ export default function HelpSupportScreen({ navigation }) {
         let clean = whatsappNumber.replace(/[^\d+]/g, '');
         if (clean.startsWith('0')) clean = '+250' + clean.slice(1);
         const num = clean.replace('+', '');
-        const url = `https://wa.me/${num}?text=${encodeURIComponent('Hello Gisenyi Gadgets Support, I need assistance.')}`;
+        const url = `https://wa.me/${num}?text=${encodeURIComponent('Hello Open Field Electronics Support, I need assistance.')}`;
         Linking.openURL(url).catch(() => {
-            Linking.openURL(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent('Hello Gisenyi Gadgets Support, I need assistance.')}`);
+            Linking.openURL(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent('Hello Open Field Electronics Support, I need assistance.')}`);
         });
     };
 
@@ -63,7 +63,7 @@ export default function HelpSupportScreen({ navigation }) {
 
             <ScrollView contentContainerStyle={styles.content}>
                 <Text style={styles.sectionTitle}>How can we help you?</Text>
-                <Text style={styles.subText}>Reach out to our official Gisenyi Gadgets team via any channel below.</Text>
+                <Text style={styles.subText}>Reach out to our official Open Field Electronics team via any channel below.</Text>
 
                 {/* Call Support Card */}
                 <TouchableOpacity style={styles.card} onPress={handleCall}>
@@ -115,7 +115,7 @@ export default function HelpSupportScreen({ navigation }) {
 
                 <View style={styles.footerNote}>
                     <Text style={styles.footerNoteText}>
-                        Gisenyi Gadgets Main Store: Gisenyi Main Market & Kigali Showroom, Rwanda
+                        Open Field Electronics Main Store: Gisenyi Main Market & Kigali Showroom, Rwanda
                     </Text>
                 </View>
             </ScrollView>

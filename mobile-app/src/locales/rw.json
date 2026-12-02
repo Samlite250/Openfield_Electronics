@@ -270,7 +270,7 @@
     "orderNumber": "Numero yicyategetse",
     "viewOrder": "Reba icyategetse",
     "paymentFailed": "Kwishyura ntabwo byakunze. Ongera ugerageze.",
-    "thankYouMessage": "Murakoze kugura muri Gisenyi Gadgets. Icyategetse cyawe cyemejwe kandi kiratunganywa.",
+    "thankYouMessage": "Murakoze kugura muri Open Field Electronics. Icyategetse cyawe cyemejwe kandi kiratunganywa.",
     "orderID": "ID yicyategetse",
     "estimatedDelivery": "Igihe giteganyijwe cyo gutanga",
     "totalPaid": "Igiteranyo wishyuye",
@@ -362,7 +362,7 @@
     "faqComingSoon": "Ibibazo bikunze kubazwa bizaza vuba."
   },
   "chat": {
-    "title": "Ubufasha bwa Gadgets",
+    "title": "Ubufasha bwa Open Field Electronics",
     "online": "Kuri murandasi",
     "today": "Uyu munsi",
     "inputPlaceholder": "Andika ubutumwa...",
@@ -378,7 +378,7 @@
     "imageSendFailed": "Kohereza ifoto ntabwo byashobotse. Ongera ugerageze.",
     "photoPermissionRequired": "Twifuza uruhushya rwo gukoresha ifoto kugirango wohereze ifoto.",
     "callSupport": "Hamagara ubufasha",
-    "callSupportSubtitle": "Abakiriya ba Gisenyi Gadgets",
+    "callSupportSubtitle": "Abakiriya ba Open Field Electronics",
     "callNow": "Hamagara ubu"
   },
   "settings": {
@@ -425,7 +425,7 @@
     },
     "demo": {
       "welcome": {
-        "title": "Murakaza neza kuri Gisenyi Gadgets!",
+        "title": "Murakaza neza kuri Open Field Electronics!",
         "body": "Tangira guhaha kandi amakuru yo kugura yawe azagaragara hano. Urashobora gukurikirana ibyo watumije byose ukoresheje akajisho ka Ibyo watumije."
       },
       "flashSale": {
@@ -454,7 +454,7 @@
   "licenses": {
     "title": "Uruhushya rwa Open Source",
     "introTitle": "Ryubatswe hamwe na Open Source",
-    "introText": "Gisenyi Gadgets yubatswe ukoresheje amasomero ya Open Source akomeye akabungabungwa nabatunganya porogaramu kwisi yose. Turabashimira kumusanzu wabo.",
+    "introText": "Open Field Electronics yubatswe ukoresheje amasomero ya Open Source akomeye akabungabungwa nabatunganya porogaramu kwisi yose. Turabashimira kumusanzu wabo.",
     "thirdPartyLibraries": "Amasomero y'Abandi",
     "version": "v{{version}}",
     "by": "na {{author}}",

@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — FIX PROFILES RLS INFINITE RECURSION
+-- OPEN FIELD ELECTRONICS — FIX PROFILES RLS INFINITE RECURSION
 -- ============================================================
 
 -- Create a security definer function that bypasses RLS to check if user is admin

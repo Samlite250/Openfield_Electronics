@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — PROMO CODES TABLE
+-- OPEN FIELD ELECTRONICS — PROMO CODES TABLE
 -- Run in Supabase SQL Editor
 -- ============================================================
 

@@ -10,7 +10,7 @@ import { supabase } from '../services/supabase';
 import Constants from 'expo-constants';
 import LanguageSelector from '../components/LanguageSelector';
 
-const NOTIF_STORAGE_KEY = '@GisenyiGadgets_notifications';
+const NOTIF_STORAGE_KEY = '@OpenFieldElectronics_notifications';
 
 export default function SettingsScreen({ navigation }) {
   const { user, signOut } = useAuth();
@@ -102,7 +102,7 @@ export default function SettingsScreen({ navigation }) {
       // If no Supabase data, show up-to-date message
       Alert.alert(
         '✅ App is Up to Date',
-        `Your app is already updated!\n\n📱 Current Version: v${appVersion}\n🎯 Build: ${buildNumber}\n\nYou're running the latest version of Gisenyi Gadgets. No updates needed!`,
+        `Your app is already updated!\n\n📱 Current Version: v${appVersion}\n🎯 Build: ${buildNumber}\n\nYou're running the latest version of Open Field Electronics. No updates needed!`,
         [{ text: 'Got it!' }]
       );
 
@@ -243,7 +243,7 @@ export default function SettingsScreen({ navigation }) {
             icon={Info}
             title="App Version"
             showChevron={false}
-            onPress={() => Alert.alert('Gisenyi Gadgets', `Version v${appVersion} (Build ${buildNumber})\n\nDeveloped with ❤️ in Gisenyi, Rwanda`)}
+            onPress={() => Alert.alert('Open Field Electronics', `Version v${appVersion} (Build ${buildNumber})\n\nDeveloped with ❤️ in Gisenyi, Rwanda`)}
           />
           <SettingRow
             icon={Info}
@@ -261,7 +261,7 @@ export default function SettingsScreen({ navigation }) {
 
         <View style={styles.footerInfo}>
           <Text style={styles.footerText}>Developed by SamDev • Gisenyi, Rwanda</Text>
-          <Text style={styles.footerText}>© 2024 Gisenyi Gadgets Ltd. All rights reserved.</Text>
+          <Text style={styles.footerText}>© 2024 Open Field Electronics. All rights reserved.</Text>
           <Text style={[styles.footerText, { fontSize: 11, marginTop: 4, opacity: 0.7 }]}>v{appVersion}</Text>
         </View>
       </ScrollView>

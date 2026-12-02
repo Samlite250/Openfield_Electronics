@@ -112,9 +112,9 @@ export default function CheckoutScreen({ navigation }) {
   });
   // Platform settings (MTN/Airtel account details from admin)
   const [platformSettings, setPlatformSettings] = useState({
-    mtnAccountName: 'Gisenyi Gadgets',
+    mtnAccountName: 'Open Field Electronics',
     mtnNumber: '',
-    airtelAccountName: 'Gisenyi Gadgets',
+    airtelAccountName: 'Open Field Electronics',
     airtelNumber: '',
     mtnInstructions: '',
     airtelInstructions: '',
@@ -362,8 +362,8 @@ export default function CheckoutScreen({ navigation }) {
   // ─── Derived values for the active MoMo provider ─────────────────────────
   const activeMomo = PAYMENT_METHODS.find(m => m.id === selectedPayment);
   const momoAcctName   = selectedPayment === 'mtn'
-    ? (platformSettings.mtnAccountName   || 'Gisenyi Gadgets')
-    : (platformSettings.airtelAccountName || 'Gisenyi Gadgets');
+    ? (platformSettings.mtnAccountName   || 'Open Field Electronics')
+    : (platformSettings.airtelAccountName || 'Open Field Electronics');
   const momoAcctNumber = selectedPayment === 'mtn'
     ? (platformSettings.mtnNumber   || '—')
     : (platformSettings.airtelNumber || '—');

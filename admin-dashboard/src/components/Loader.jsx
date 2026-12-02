@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Loader = ({ message = "Loading Gisenyi Gadgets..." }) => {
+const Loader = ({ message = "Loading Open Field Electronics..." }) => {
   return (
     <div style={{
       display: 'flex',
@@ -14,7 +14,7 @@ const Loader = ({ message = "Loading Gisenyi Gadgets..." }) => {
         <div className="loader-ring"></div>
         <div className="loader-ring"></div>
         <div className="loader-ring"></div>
-        <div className="loader-logo">G</div>
+        <div className="loader-logo">OF</div>
       </div>
       <div style={{
         fontSize: 14,
@@ -48,7 +48,8 @@ const Loader = ({ message = "Loading Gisenyi Gadgets..." }) => {
           justifyContent: center;
           color: white;
           font-weight: 900;
-          font-size: 24px;
+          font-size: 17px;
+          letter-spacing: 0.5px;
           box-shadow: 0 10px 20px rgba(66, 133, 244, 0.3);
           z-index: 10;
           animation: logoFloat 2s ease-in-out infinite;

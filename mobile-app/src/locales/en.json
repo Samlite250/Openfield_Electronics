@@ -270,7 +270,7 @@
     "orderNumber": "Order Number",
     "viewOrder": "View Order",
     "paymentFailed": "Payment Failed. Please try again.",
-    "thankYouMessage": "Thank you for shopping with Gisenyi Gadgets. Your order has been confirmed and is being processed.",
+    "thankYouMessage": "Thank you for shopping with Open Field Electronics. Your order has been confirmed and is being processed.",
     "orderID": "Order ID",
     "estimatedDelivery": "Estimated Delivery",
     "totalPaid": "Total Paid",
@@ -362,7 +362,7 @@
     "faqComingSoon": "FAQ coming soon."
   },
   "chat": {
-    "title": "Gadgets Support",
+    "title": "Open Field Electronics Support",
     "online": "Online",
     "today": "Today",
     "inputPlaceholder": "Type a message...",
@@ -378,7 +378,7 @@
     "imageSendFailed": "Failed to send image. Please try again.",
     "photoPermissionRequired": "Allow photo access to send images.",
     "callSupport": "Call Support",
-    "callSupportSubtitle": "Gisenyi Gadgets Customer Support",
+    "callSupportSubtitle": "Open Field Electronics Customer Support",
     "callNow": "Call Now"
   },
   "settings": {
@@ -425,7 +425,7 @@
     },
     "demo": {
       "welcome": {
-        "title": "Welcome to Gisenyi Gadgets!",
+        "title": "Welcome to Open Field Electronics!",
         "body": "Start shopping and your order updates will appear here. You can track all your orders from the Orders tab."
       },
       "flashSale": {
@@ -454,7 +454,7 @@
   "licenses": {
     "title": "Open Source Licenses",
     "introTitle": "Built with Open Source",
-    "introText": "Gisenyi Gadgets is built using amazing open source libraries maintained by developers worldwide. We're grateful to these communities for their contributions.",
+    "introText": "Open Field Electronics is built using amazing open source libraries maintained by developers worldwide. We're grateful to these communities for their contributions.",
     "thirdPartyLibraries": "Third-Party Libraries",
     "version": "v{{version}}",
     "by": "by {{author}}",

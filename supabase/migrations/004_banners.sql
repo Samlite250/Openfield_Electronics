@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — BANNERS TABLE MIGRATION
+-- OPEN FIELD ELECTRONICS — BANNERS TABLE MIGRATION
 -- Run in Supabase SQL Editor
 -- ============================================================
 

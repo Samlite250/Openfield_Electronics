@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — RESTORE CANON BANNER
+-- OPEN FIELD ELECTRONICS — RESTORE CANON BANNER
 -- ============================================================
 
 -- Remove the generic photography banner

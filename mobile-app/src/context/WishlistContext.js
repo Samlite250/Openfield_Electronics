@@ -4,7 +4,7 @@ import { supabase } from '../services/supabase';
 import { wishlistLogger } from '../utils/logger';
 
 const WishlistContext = createContext(null);
-const WISHLIST_CACHE_KEY = '@GisenyiGadgets_wishlist';
+const WISHLIST_CACHE_KEY = '@OpenFieldElectronics_wishlist';
 
 export function WishlistProvider({ children }) {
   const [wishlistItems, setWishlistItems] = useState([]);

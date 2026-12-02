@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADMIN USER: samlite250@gmail.com
+-- OPEN FIELD ELECTRONICS — ADMIN USER: samlite250@gmail.com
 -- RUN THIS IN THE SUPABASE SQL EDITOR (Dashboard > SQL Editor)
 -- Do NOT run via migration runner — auth.users requires manual insert
 -- ============================================================

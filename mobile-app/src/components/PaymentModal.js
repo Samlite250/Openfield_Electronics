@@ -181,7 +181,7 @@ export default function PaymentModal({ visible, provider, orderId, amount, onSuc
                       <User size={18} color={providerColor} />
                     </View>
                     <View style={styles.sellerDetails}>
-                      <Text style={styles.sellerName}>{sellerInfo.name || 'Gisenyi Gadgets'}</Text>
+                      <Text style={styles.sellerName}>{sellerInfo.name || 'Open Field Electronics'}</Text>
                       <View style={styles.sellerNumberRow}>
                         <Phone size={12} color={COLORS.textMuted} />
                         <Text style={styles.sellerNumber}>{sellerInfo.number || '—'}</Text>

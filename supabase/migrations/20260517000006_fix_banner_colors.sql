@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — FIX BANNER COLORS (RESTORE ORIGINALS)
+-- OPEN FIELD ELECTRONICS — FIX BANNER COLORS (RESTORE ORIGINALS)
 -- ============================================================
 
 -- Restore original banner colors

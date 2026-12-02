@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — ADD PROMOTIONAL BANNERS
+-- OPEN FIELD ELECTRONICS — ADD PROMOTIONAL BANNERS
 -- ============================================================
 
 -- Add 2 new professional promotional banners to enhance the home carousel

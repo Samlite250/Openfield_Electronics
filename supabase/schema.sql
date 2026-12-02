@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — SUPABASE DATABASE SCHEMA
+-- OPEN FIELD ELECTRONICS — SUPABASE DATABASE SCHEMA
 -- Run this in your Supabase SQL Editor (Project > SQL Editor)
 -- ============================================================
 

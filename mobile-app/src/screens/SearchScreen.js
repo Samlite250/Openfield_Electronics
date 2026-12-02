@@ -286,7 +286,7 @@ export default function SearchScreen({ navigation, route }) {
     if (query && catLabel) return `"${query}" in ${catLabel}`;
     if (query) return `Search: "${query}"`;
     if (catLabel) return `${catLabel} Collection`;
-    return 'All Gadgets & Products';
+    return 'All Electronics & Products';
   };
 
   return (

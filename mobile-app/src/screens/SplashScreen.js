@@ -2,12 +2,12 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Image, ActivityIndicator, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BlurView } from '../components/BlurView';
-import { useLanguage } from '../context/LanguageContext';
 
 const { width, height } = Dimensions.get('window');
+const LOGO_WIDTH = Math.min(width * 0.68, 320);
+const LOGO_HEIGHT = LOGO_WIDTH / 2.73;
 
 export default function SplashScreen({ navigation, onFinish }) {
-  const { t } = useLanguage();
   useEffect(() => {
     const timer = setTimeout(() => {
       if (onFinish) {
@@ -29,25 +29,16 @@ export default function SplashScreen({ navigation, onFinish }) {
       <SafeAreaView style={styles.safe}>
         <BlurView intensity={60} tint="light" style={styles.glassCard}>
           <View style={styles.content}>
-            <View style={styles.logoContainer}>
-              <Image 
-                source={require('../../assets/logo.png')} 
-                style={styles.logo} 
-                resizeMode="contain"
-              />
-            </View>
-            <View style={styles.textWrapper}>
-              <Text style={styles.title}>GISENYI</Text>
-              <Text style={styles.subtitle}>GADGETS</Text>
-            </View>
-            
+            <Image
+              source={require('../../assets/logo.png')}
+              style={[styles.logo, { width: LOGO_WIDTH, height: LOGO_HEIGHT }]}
+              resizeMode="contain"
+            />
+            <Text style={styles.tagline}>Rwanda's Premier Tech & Electronics Store</Text>
+
             <View style={styles.loaderContainer}>
               <ActivityIndicator size="large" color="#4285F4" />
             </View>
-          </View>
-
-          <View style={styles.footer}>
-            <Text style={styles.tagline}>{t('splash.tagline')}</Text>
           </View>
         </BlurView>
       </SafeAreaView>
@@ -110,47 +101,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  logoContainer: {
-    width: 140,
-    height: 140,
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
-    borderRadius: 35,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.8)',
-  },
   logo: {
-    width: 90,
-    height: 90,
-  },
-  textWrapper: {
-    marginTop: 32,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: '900',
-    color: '#1E293B',
-    letterSpacing: 1,
-  },
-  subtitle: {
-    fontSize: 36,
-    fontWeight: '900',
-    color: '#3B82F6',
-    letterSpacing: 1,
-    marginTop: -8,
+    marginTop: 8,
   },
   loaderContainer: {
-    marginTop: 48,
-  },
-  footer: {
-    alignItems: 'center',
+    marginTop: 40,
   },
   tagline: {
-    fontSize: 16,
-    color: '#64748B',
-    fontWeight: '600',
-    letterSpacing: 0.5,
+    marginTop: 22,
+    fontSize: 15,
+    lineHeight: 21,
+    color: '#475569',
+    fontWeight: '700',
+    letterSpacing: 0.3,
+    textAlign: 'center',
+    paddingHorizontal: 8,
   },
 });

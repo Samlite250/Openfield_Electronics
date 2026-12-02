@@ -6,7 +6,7 @@ const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-console.log('\n🔍 GISENYI GADGETS - DATABASE AUDIT\n');
+console.log('\n🔍 OPEN FIELD ELECTRONICS - DATABASE AUDIT\n');
 console.log('='.repeat(60));
 
 try {

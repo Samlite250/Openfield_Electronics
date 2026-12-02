@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 import { Lock, Mail, Eye, EyeOff, ArrowRight, ShieldCheck, Package, TrendingUp } from 'lucide-react';
 
 const BASE = import.meta.env.BASE_URL || '/admin/';
-const logoUrl = `${BASE}logo.png`.replace(/\/\//g, '/');
+const logoUrl = `${BASE}openfieldelectronics.webp`.replace(/\/\//g, '/');
 
 export default function LoginPage({ onLogin }) {
   const [email, setEmail] = useState('');
@@ -65,10 +65,10 @@ export default function LoginPage({ onLogin }) {
 
         <div className="login-brand">
           <div className="login-brand-logo-enhanced">
-            <img src={logoUrl} alt="Gisenyi Gadgets Logo" />
+            <img src={logoUrl} alt="Open Field Electronics Logo" />
           </div>
           <div className="login-brand-text">
-            <span className="login-brand-name">Gisenyi Gadgets</span>
+            <span className="login-brand-name">Open Field Electronics</span>
             <span className="login-brand-sub">Admin Dashboard</span>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function LoginPage({ onLogin }) {
         </div>
 
         <div className="login-panel-footer">
-          <span>© {new Date().getFullYear()} Gisenyi Gadgets</span>
+          <span>© {new Date().getFullYear()} Open Field Electronics</span>
           <span className="login-footer-dot">•</span>
           <span>Gisenyi, Rwanda</span>
         </div>
@@ -108,7 +108,7 @@ export default function LoginPage({ onLogin }) {
         <div className="login-card">
           <div className="login-card-header">
             <div className="login-logo-mobile">
-              <img src={logoUrl} alt="Gisenyi Gadgets" />
+              <img src={logoUrl} alt="Open Field Electronics" />
             </div>
             <h2 className="login-title">Welcome back</h2>
             <p className="login-subtitle">Enter your credentials to access the admin dashboard</p>

@@ -1,5 +1,5 @@
 {
-  "name": "gisenyi-gadgets",
+  "name": "open-field-electronics",
   "version": "1.0.0",
   "scripts": {
     "build": "node scripts/build-all.js"

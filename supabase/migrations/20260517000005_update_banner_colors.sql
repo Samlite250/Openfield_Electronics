@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — UPDATE BANNER COLORS
+-- OPEN FIELD ELECTRONICS — UPDATE BANNER COLORS
 -- ============================================================
 
 -- Update all banners with vibrant, eye-catching colors

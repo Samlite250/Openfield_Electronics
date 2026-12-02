@@ -49,7 +49,7 @@ Permanently removes automatic orders and transactions from database.
 
 1. **Go to Supabase Dashboard**
    - URL: https://supabase.com/dashboard
-   - Select your Gisenyi Gadgets project
+   - Select your Open Field Electronics project
 
 2. **Open SQL Editor**
    - Click **SQL Editor** in left sidebar

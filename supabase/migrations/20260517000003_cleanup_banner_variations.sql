@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — CLEANUP BANNER VARIATIONS
+-- OPEN FIELD ELECTRONICS — CLEANUP BANNER VARIATIONS
 -- ============================================================
 
 -- The previous cleanup kept different text variations as separate records.

@@ -1,5 +1,5 @@
 // ============================================================
-// GISENYI GADGETS - GLOBAL DESIGN SYSTEM / THEME
+// OPEN FIELD ELECTRONICS - GLOBAL DESIGN SYSTEM / THEME
 // ============================================================
 import { Platform } from 'react-native';
 

@@ -8,7 +8,7 @@ const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOi
 
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(
-    '[Gisenyi Gadgets] Missing Supabase environment variables. ' +
+    '[Open Field Electronics] Missing Supabase environment variables. ' +
     'Ensure EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY are set.'
   );
 }
@@ -28,7 +28,7 @@ export const supabase = createClient(
       debug: false,
     },
     global: {
-      headers: { 'x-client-info': 'gisenyi-gadgets-mobile' },
+      headers: { 'x-client-info': 'open-field-electronics-mobile' },
     },
   }
 );

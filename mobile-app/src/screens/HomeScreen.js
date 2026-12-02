@@ -9,8 +9,9 @@ import {
   Bell, Search, ShoppingBag, Heart,
   ChevronRight, Star, MessageSquare,
   Smartphone, Laptop, Headphones, Watch, Gamepad2,
-  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame
+  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame, Sparkles, X
 } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
@@ -143,6 +144,7 @@ export default function HomeScreen({ navigation }) {
   const [bannerPaused, setBannerPaused] = React.useState(false);
   const [offerPaused, setOfferPaused] = React.useState(false);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
+  const [showRebrand, setShowRebrand] = useState(false);
 
 
   const displayName = profile?.full_name?.split(' ')[0]
@@ -240,6 +242,27 @@ export default function HomeScreen({ navigation }) {
     const unsubscribe = navigation.addListener('focus', loadRecentlyViewed);
     return unsubscribe;
   }, [navigation]);
+
+  // One-time rebrand announcement (remembered across sessions)
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const dismissed = await AsyncStorage.getItem('rebrand_banner_dismissed_v1');
+        if (mounted && dismissed !== '1') setShowRebrand(true);
+      } catch (e) {
+        if (mounted) setShowRebrand(true);
+      }
+    })();
+    return () => { mounted = false; };
+  }, []);
+
+  const dismissRebrand = useCallback(async () => {
+    setShowRebrand(false);
+    try {
+      await AsyncStorage.setItem('rebrand_banner_dismissed_v1', '1');
+    } catch (e) { }
+  }, []);
 
   // ── Real-time subscriptions ────────────────────────────────────
   useEffect(() => {
@@ -407,26 +430,24 @@ export default function HomeScreen({ navigation }) {
             <>
               <View style={styles.header}>
                 <TouchableOpacity style={styles.headerLeft} onPress={() => navigation.navigate('Profile')} activeOpacity={0.8}>
-                  <View style={styles.avatar}>
-                    {profile?.avatar_url ? (
-                      <Image source={{ uri: profile.avatar_url }} style={styles.avatarImg} />
-                    ) : (
-                      <Text style={styles.avatarText}>{displayName.charAt(0).toUpperCase()}</Text>
-                    )}
-                  </View>
                   <View style={styles.headerTextGroup}>
                     <View style={styles.locationPill}>
                       <MapPin size={10} color="#3B82F6" />
-                      <Text style={styles.locationText}>{userLocation}, {userCountry}</Text>
+                      <Text style={styles.locationText} numberOfLines={1}>{userLocation}, {userCountry}</Text>
                     </View>
-                    <Text style={styles.greeting}>Hello, {displayName}</Text>
-                    <Text style={styles.tagline}>Find your next tech obsession</Text>
+                    <Text style={styles.greeting} numberOfLines={1}>Hello, {displayName}</Text>
                   </View>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.notifBtn} onPress={() => navigation.navigate('Notifications')}>
-                  <Bell size={21} color='#1A1A1A' />
-                  <View style={styles.notifDot} />
+                <TouchableOpacity style={styles.headerLogoBtn} onPress={() => navigation.navigate('Home')} activeOpacity={0.9}>
+                  <Image source={require('../../assets/logo.png')} style={styles.headerLogo} resizeMode="contain" />
+                  <Text style={styles.headerTagline} numberOfLines={1}>Find your next tech obsession</Text>
                 </TouchableOpacity>
+                <View style={styles.headerRight}>
+                  <TouchableOpacity style={styles.notifBtn} onPress={() => navigation.navigate('Notifications')}>
+                    <Bell size={21} color='#1A1A1A' />
+                    <View style={styles.notifDot} />
+                  </TouchableOpacity>
+                </View>
               </View>
 
               <View style={[styles.searchBarWrapper, isSearchFocused && styles.searchBarWrapperFocused]}>
@@ -454,6 +475,21 @@ export default function HomeScreen({ navigation }) {
                 </View>
               </View>
             </>
+          )}
+
+          {showRebrand && (
+            <View style={styles.rebrandBanner}>
+              <View style={styles.rebrandIcon}>
+                <Sparkles size={18} color="#2563EB" />
+              </View>
+              <View style={styles.rebrandCopy}>
+                <Text style={styles.rebrandTitle}>We've rebranded!</Text>
+                <Text style={styles.rebrandText}>Gisenyi Gadgets is now Open Field Electronics — same team, same trust.</Text>
+              </View>
+              <TouchableOpacity onPress={dismissRebrand} style={styles.rebrandClose} accessibilityRole="button" accessibilityLabel="Dismiss announcement">
+                <X size={16} color="#64748B" />
+              </TouchableOpacity>
+            </View>
           )}
 
           {/* Banners Carousel — from DB */}
@@ -837,7 +873,7 @@ export default function HomeScreen({ navigation }) {
 
           {/* Discovery Grid — 30+ Cards */}
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Discover Gadgets</Text>
+            <Text style={styles.sectionTitle}>Discover Electronics</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search')}>
               <Text style={styles.seeAll}>View all 50+ items</Text>
             </TouchableOpacity>
@@ -915,19 +951,30 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8FAFC' },
+  headerLogoBtn: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 6 },
+  headerLogo: { width: 150, height: 55 },
+  headerTagline: { fontSize: 12, fontWeight: '700', color: '#2563EB', letterSpacing: 0, marginTop: 1 },
+  rebrandBanner: {
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    marginHorizontal: SIZES.md, marginTop: 4, marginBottom: SIZES.sm,
+    paddingVertical: 10, paddingHorizontal: 12,
+    borderRadius: 14, backgroundColor: '#EFF6FF',
+    borderWidth: 1, borderColor: '#BFDBFE',
+  },
+  rebrandIcon: {
+    width: 34, height: 34, borderRadius: 17, backgroundColor: '#DBEAFE',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  rebrandCopy: { flex: 1 },
+  rebrandTitle: { fontSize: 13, fontWeight: '800', color: '#1E3A8A' },
+  rebrandText: { fontSize: 11.5, color: '#1E40AF', marginTop: 1, lineHeight: 15 },
+  rebrandClose: { padding: 6 },
   header: {
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    paddingHorizontal: SIZES.md, paddingTop: SIZES.md, paddingBottom: SIZES.sm,
+    flexDirection: 'row', alignItems: 'center',
+    paddingHorizontal: SIZES.md, paddingTop: SIZES.sm, paddingBottom: SIZES.sm,
   },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
-  avatar: {
-    width: 48, height: 48, borderRadius: 24,
-    backgroundColor: '#3B82F6',
-    justifyContent: 'center', alignItems: 'center',
-    ...SHADOWS.md,
-  },
-  avatarText: { fontSize: 20, fontWeight: '900', color: '#FFFFFF' },
-  avatarImg: { width: 48, height: 48, borderRadius: 24 },
+  headerLeft: { flex: 1, justifyContent: 'center' },
+  headerRight: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
   headerTextGroup: { gap: 2, flex: 1 },
   locationPill: {
     flexDirection: 'row',
@@ -940,7 +987,6 @@ const styles = StyleSheet.create({
   },
   locationText: { fontSize: 10, fontWeight: '700', color: '#3B82F6' },
   greeting: { fontSize: 16, fontWeight: '800', color: '#1A1A1A', letterSpacing: -0.3 },
-  tagline: { fontSize: 12, color: '#888888', fontWeight: '500' },
   notifBtn: {
     width: 44, height: 44, backgroundColor: '#FFFFFF', borderRadius: 22,
     justifyContent: 'center', alignItems: 'center',

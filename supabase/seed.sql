@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — SEED DATA
+-- OPEN FIELD ELECTRONICS — SEED DATA
 -- Run AFTER schema.sql in Supabase SQL Editor
 -- ============================================================
 

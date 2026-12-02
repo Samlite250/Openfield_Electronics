@@ -3,7 +3,7 @@
 ## Problem
 ```
 "App error"
-"It was detected that the 'Gisenyi Gadgets' app crashes due to its own issues."
+"It was detected that the 'Open Field Electronics' app crashes due to its own issues."
 ```
 
 ## Root Cause

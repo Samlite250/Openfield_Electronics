@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — STORAGE SETUP
+-- OPEN FIELD ELECTRONICS — STORAGE SETUP
 -- Run this in your Supabase SQL Editor
 -- ============================================================
 

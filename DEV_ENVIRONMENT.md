@@ -1,7 +1,7 @@
 # Development Environment Setup
 
 **Last Updated:** May 23, 2026  
-**Project:** Gisenyi Gadgets (React Native + React Dashboard + Supabase)
+**Project:** Open Field Electronics (React Native + React Dashboard + Supabase)
 
 ---
 

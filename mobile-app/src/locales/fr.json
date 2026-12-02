@@ -270,7 +270,7 @@
     "orderNumber": "Numéro de commande",
     "viewOrder": "Voir la commande",
     "paymentFailed": "Échec du paiement. Veuillez réessayer.",
-    "thankYouMessage": "Merci d'avoir fait vos achats chez Gisenyi Gadgets. Votre commande a été confirmée et est en cours de traitement.",
+    "thankYouMessage": "Merci d'avoir fait vos achats chez Open Field Electronics. Votre commande a été confirmée et est en cours de traitement.",
     "orderID": "ID de commande",
     "estimatedDelivery": "Livraison estimée",
     "totalPaid": "Total payé",
@@ -362,7 +362,7 @@
     "faqComingSoon": "FAQ à venir."
   },
   "chat": {
-    "title": "Support Gadgets",
+    "title": "Support Open Field Electronics",
     "online": "En ligne",
     "today": "Aujourd'hui",
     "inputPlaceholder": "Tapez un message...",
@@ -378,7 +378,7 @@
     "imageSendFailed": "Échec de l'envoi de l'image. Veuillez réessayer.",
     "photoPermissionRequired": "Autoriser l'accès aux photos pour envoyer des images.",
     "callSupport": "Appeler le support",
-    "callSupportSubtitle": "Service client Gisenyi Gadgets",
+    "callSupportSubtitle": "Service client Open Field Electronics",
     "callNow": "Appeler maintenant"
   },
   "settings": {
@@ -425,7 +425,7 @@
     },
     "demo": {
       "welcome": {
-        "title": "Bienvenue chez Gisenyi Gadgets!",
+        "title": "Bienvenue chez Open Field Electronics!",
         "body": "Commencez vos achats et vos mises à jour de commande apparaîtront ici. Vous pouvez suivre toutes vos commandes depuis l'onglet Commandes."
       },
       "flashSale": {
@@ -454,7 +454,7 @@
   "licenses": {
     "title": "Licences Open Source",
     "introTitle": "Construit avec l'Open Source",
-    "introText": "Gisenyi Gadgets est construit à l'aide de bibliothèques open source incroyables maintenues par des développeurs du monde entier. Nous sommes reconnaissants à ces communautés pour leurs contributions.",
+    "introText": "Open Field Electronics est construit à l'aide de bibliothèques open source incroyables maintenues par des développeurs du monde entier. Nous sommes reconnaissants à ces communautés pour leurs contributions.",
     "thirdPartyLibraries": "Bibliothèques Tierces",
     "version": "v{{version}}",
     "by": "par {{author}}",

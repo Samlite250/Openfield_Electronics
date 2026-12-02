@@ -1,4 +1,4 @@
--- Gisenyi Gadgets — initial schema (all tables, RLS, indexes, triggers)
+-- Open Field Electronics — initial schema (all tables, RLS, indexes, triggers)
 -- This is the canonical migration; sourced from schema.sql + migrations 002–012
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -420,8 +420,8 @@ INSERT INTO public.promo_codes (code, discount_type, discount_value, is_active) 
 ON CONFLICT (code) DO NOTHING;
 
 INSERT INTO public.platform_settings (key, value) VALUES
-  ('platformName','"Gisenyi Gadgets"'),('currency','"RWF"'),
-  ('supportEmail','"support@gisenyigadgets.rw"'),('supportPhone','"+250780112019"'),
+  ('platformName','"Open Field Electronics"'),('currency','"RWF"'),
+  ('supportEmail','"support@openfieldelectronics.rw"'),('supportPhone','"+250780112019"'),
   ('whatsappNumber','"+250780112019"'),('mtnNumber','"+250780112019"'),('airtelNumber','"+250780112019"'),
   ('standardShippingFee','"2000"'),('freeShippingThreshold','"50000"'),('lowStockThreshold','"5"')
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;

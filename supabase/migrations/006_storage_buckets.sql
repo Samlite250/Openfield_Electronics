@@ -1,5 +1,5 @@
 -- ============================================================
--- GISENYI GADGETS — STORAGE BUCKETS MIGRATION
+-- OPEN FIELD ELECTRONICS — STORAGE BUCKETS MIGRATION
 -- Run in Supabase SQL Editor
 -- ============================================================
 
