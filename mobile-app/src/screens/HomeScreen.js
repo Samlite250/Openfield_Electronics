@@ -432,7 +432,7 @@ export default function HomeScreen({ navigation }) {
                 <TouchableOpacity style={styles.headerLeft} onPress={() => navigation.navigate('Profile')} activeOpacity={0.8}>
                   <View style={styles.headerTextGroup}>
                     <View style={styles.locationPill}>
-                      <MapPin size={10} color="#3B82F6" />
+                      <MapPin size={8} color="#3B82F6" />
                       <Text style={styles.locationText} numberOfLines={1}>{userLocation}, {userCountry}</Text>
                     </View>
                     <Text style={styles.greeting} numberOfLines={1}>Hello, {displayName}</Text>
@@ -975,18 +975,18 @@ const styles = StyleSheet.create({
   },
   headerLeft: { flex: 1, justifyContent: 'center' },
   headerRight: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
-  headerTextGroup: { gap: 2, flex: 1 },
+  headerTextGroup: { gap: 1, flex: 1 },
   locationPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
     alignSelf: 'flex-start',
     backgroundColor: '#EFF6FF',
-    borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3,
-    marginBottom: 2,
+    borderRadius: 20, paddingHorizontal: 6, paddingVertical: 2,
+    marginBottom: 1,
   },
-  locationText: { fontSize: 10, fontWeight: '700', color: '#3B82F6' },
-  greeting: { fontSize: 16, fontWeight: '800', color: '#1A1A1A', letterSpacing: -0.3 },
+  locationText: { fontSize: 9, fontWeight: '700', color: '#3B82F6' },
+  greeting: { fontSize: 13, fontWeight: '800', color: '#1A1A1A', letterSpacing: -0.3 },
   notifBtn: {
     width: 44, height: 44, backgroundColor: '#FFFFFF', borderRadius: 22,
     justifyContent: 'center', alignItems: 'center',
