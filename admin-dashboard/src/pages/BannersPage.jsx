@@ -164,7 +164,7 @@ export default function BannersPage() {
       </div>
 
       {/* Grid preview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginBottom: 24 }}>
         {filtered.map(item => (
           <div key={item.id} className="card" style={{ overflow: 'hidden', opacity: item.is_active ? 1 : 0.55 }}>
             {/* Color header */}

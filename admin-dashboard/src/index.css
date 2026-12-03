@@ -403,11 +403,40 @@ input, textarea, select { font-family: inherit; }
 /* ── Stats Grid ─────────────────────────────────────────────── */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: 32px;
 }
 .stats-grid--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 1200px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.review-stars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 1400px) {
+  .review-stars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-stars-grid > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 480px) {
+  .review-stars-grid { grid-template-columns: 1fr; }
+  .review-stars-grid > :last-child:nth-child(odd) { grid-column: auto; }
+}
+
+.contact-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+@media (max-width: 1400px) {
+  .contact-support-grid { grid-template-columns: 1fr; }
+}
 .stat-card {
   background: var(--card-bg);
   border-radius: var(--radius-lg);
@@ -805,7 +834,7 @@ select.input { cursor: pointer; }
   }
 
   .contact-support-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    grid-template-columns: 1fr !important;
     gap: 16px !important;
   }
 }

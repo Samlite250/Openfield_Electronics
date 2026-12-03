@@ -81,7 +81,7 @@ export default function ReviewsPage() {
       </div>
 
       {/* Stats Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12, marginBottom: 20 }}>
+      <div className="review-stars-grid">
         {[5, 4, 3, 2, 1].map((star) => {
           const count = reviews.filter(r => r.rating === star).length;
           const pct = reviews.length ? Math.round(count / reviews.length * 100) : 0;

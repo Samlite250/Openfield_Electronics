@@ -313,12 +313,7 @@ export default function SettingsPage() {
                     }}>
                       <MessageCircle size={18} /> Contact & Support Information
                     </h4>
-                    <div className="contact-support-grid" style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
-                      gap: 24,
-                      width: '100%'
-                    }}>
+                    <div className="contact-support-grid">
                       <div style={{
                         background: '#fff',
                         borderRadius: 12,
