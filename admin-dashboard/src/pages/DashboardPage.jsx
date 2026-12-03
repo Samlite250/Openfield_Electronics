@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   ShoppingCart, Users, Package, Store, Tag, Plus,
-  TrendingUp, ArrowUpRight, ArrowDownRight, Handshake
+  TrendingUp, ArrowUpRight, ArrowDownRight, Handshake, Clock
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../services/supabase';
@@ -50,6 +50,7 @@ function StatCard({ icon: Icon, label, value, change, color, bgColor }) {
 export default function DashboardPage() {
   const [stats, setStats] = useState({
     totalRevenue: 0, totalOrders: 0, totalUsers: 0, totalProducts: 0, totalSuppliers: 0,
+    pendingOrders: 0, pendingChange: 0,
   });
   const [recentOrders, setRecentOrders] = useState([]);
   const [topProducts, setTopProducts] = useState([]);
@@ -97,12 +98,18 @@ export default function DashboardPage() {
 
         let curRevenue = 0, lastRevenue = 0;
         let curOrders = 0, lastOrders = 0;
+        let curPending = 0, lastPending = 0;
 
         allOrdersData?.forEach(o => {
           const d = new Date(o.created_at);
           const m = d.getMonth();
           const y = d.getFullYear();
           const isPaid = o.payment_status === 'paid';
+
+          if (o.status === 'pending') {
+            if (y === curYear && m === curMonth) curPending++;
+            else if (y === lastYear && m === lastMonth) lastPending++;
+          }
 
           if (y === curYear && m === curMonth) {
             curOrders++;
@@ -173,8 +180,10 @@ export default function DashboardPage() {
           totalUsers: totalUsersCount || 0,
           totalProducts: totalProductsCount || 0,
           totalSuppliers: totalSuppliersCount || 0,
+          pendingOrders: statusCounts['pending'] || 0,
           revenueChange: calcChange(curRevenue, lastRevenue),
           ordersChange: calcChange(curOrders, lastOrders),
+          pendingChange: calcChange(curPending, lastPending),
           // For users/products, we'll keep them static or could add similar logic if created_at is available
           usersChange: 5, 
           productsChange: 2,
@@ -227,12 +236,13 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats */}
-      <div className="stats-grid">
+      <div className="stats-grid stats-grid--six">
         <StatCard icon={TrendingUp} label="Total Revenue" value={fmt(stats.totalRevenue)} change={stats.revenueChange} color="#34A853" bgColor="rgba(52,168,83,0.15)" />
         <StatCard icon={ShoppingCart} label="Total Orders" value={stats.totalOrders?.toLocaleString() || '0'} change={stats.ordersChange} color="#4285F4" bgColor="rgba(66,133,244,0.15)" />
         <StatCard icon={Users} label="Total Users" value={stats.totalUsers?.toLocaleString() || '0'} change={stats.usersChange} color="#FBBC04" bgColor="rgba(251,188,4,0.15)" />
         <StatCard icon={Package} label="Total Products" value={stats.totalProducts?.toLocaleString() || '0'} change={stats.productsChange} color="#4285F4" bgColor="rgba(66,133,244,0.15)" />
         <StatCard icon={Handshake} label="Active Suppliers" value={stats.totalSuppliers?.toLocaleString() || '0'} change={stats.suppliersChange} color="#F59E0B" bgColor="rgba(245,158,11,0.15)" />
+        <StatCard icon={Clock} label="Pending Orders" value={stats.pendingOrders?.toLocaleString() || '0'} change={stats.pendingChange} color="#EA4335" bgColor="rgba(234,67,53,0.15)" />
       </div>
 
       {/* Financial Settlement Overview */}
