@@ -106,7 +106,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
       if (!error && data) {
         // Fetch profile names manually for each review to avoid join issues
         const reviewsWithNames = await Promise.all(data.map(async (r) => {
-          const { data: p } = await supabase.from('profiles').select('full_name').eq('id', r.user_id).maybeSingle();
+          const { data: p } = await supabase.from('public_profiles').select('full_name').eq('id', r.user_id).maybeSingle();
           return { ...r, profiles: { full_name: p?.full_name || 'Verified Buyer' } };
         }));
         setReviews(reviewsWithNames);
