@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Path } from 'react-native-svg';
 
@@ -28,28 +28,16 @@ function GooglePlayMark() {
 }
 
 export default function StoreLinks() {
-  const { width } = useWindowDimensions();
-  const narrow = width < 560;
-  return <View style={[s.banner, narrow && s.bannerNarrow]}>
-    <View style={s.copy}><Text style={s.title}>Open Field Electronics on mobile</Text>
-      <Text style={s.subtitle}>Both buttons download the Android APK. iPhone and iPad cannot install APK files.</Text></View>
-    <View style={[s.links, narrow && s.linksNarrow]}>{stores.map(store => <TouchableOpacity key={store.kind} accessibilityRole="link"
-      accessibilityLabel={store.name + ' button, download Android APK'} onPress={downloadApk} style={[s.badge, narrow && s.badgeNarrow]}>
+  return <View style={s.banner}>
+    {stores.map(store => <TouchableOpacity key={store.kind} accessibilityRole="link"
+      accessibilityLabel={store.name + ', download Android APK'} onPress={downloadApk} style={s.badge}>
       {store.kind === 'play' ? <GooglePlayMark /> : <Ionicons name="logo-apple" size={32} color="#FFFFFF" />}
-      <View><Text style={s.caption}>Download Android APK</Text><Text style={s.name}>{store.name}</Text></View>
-    </TouchableOpacity>)}</View>
+      <Text style={s.name}>{store.name}</Text>
+    </TouchableOpacity>)}
   </View>;
 }
 const s = StyleSheet.create({
-  banner:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:14,marginBottom:16,padding:16,borderRadius:16,backgroundColor:'#EFF6FF',borderWidth:1,borderColor:'#C8DAF5'},
-  bannerNarrow:{flexDirection:'column',alignItems:'stretch',marginHorizontal:12},
-  copy:{flex:1,minWidth:160,gap:3},
-  title:{fontSize:17,fontWeight:'800',color:'#18365E'},
-  subtitle:{fontSize:13,color:'#4B6079'},
-  links:{flexDirection:'row',flexWrap:'wrap',gap:9},
-  linksNarrow:{width:'100%'},
-  badgeNarrow:{flexGrow:1,minWidth:125},
-  badge:{flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'#101820',borderWidth:1,borderColor:'#344351',borderRadius:10,paddingHorizontal:13,paddingVertical:8,minWidth:150},
-  caption:{fontSize:10,fontWeight:'600',color:'#D9E3EE'},
+  banner:{flexDirection:'row',alignItems:'center',justifyContent:'center',flexWrap:'wrap',gap:10,marginBottom:16,marginHorizontal:12,padding:12,borderRadius:16,backgroundColor:'#EFF6FF',borderWidth:1,borderColor:'#C8DAF5'},
+  badge:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:10,backgroundColor:'#101820',borderWidth:1,borderColor:'#344351',borderRadius:10,paddingHorizontal:16,paddingVertical:9,minWidth:130},
   name:{fontSize:17,fontWeight:'700',color:'#FFFFFF',lineHeight:21}
 });
