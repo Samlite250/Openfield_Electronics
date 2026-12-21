@@ -519,13 +519,22 @@ export default function ProductDetailsScreen({ route, navigation }) {
     if (product.weight) specs.push(['Weight', `${product.weight}g`]);
     if (product.dimensions) specs.push(['Dimensions', product.dimensions]);
     if (product.warranty) specs.push(['Warranty', product.warranty]);
-    if (specs.length === 0) return null;
+    Object.entries(product.specifications || {}).forEach(([key, value]) => {
+      if (value != null) specs.push([key, typeof value === 'object' ? JSON.stringify(value) : String(value)]);
+    });
+
     return (
       <View style={[styles.specsSection, isDesktop && styles.webCardSection]}>
         <View style={styles.descHeader}>
           <View style={styles.descHeaderAccent} />
           <Text style={styles.descTitle}>{t('product.specifications')}</Text>
         </View>
+        <TouchableOpacity onPress={() => navigation.navigate('Compare', { product })} style={{ paddingVertical: 10 }}>
+          <Text style={{ color: '#2563EB', fontWeight: '700' }}>Compare this product</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('Services', { device: product.name, productId: product.id, type: 'Installation' })} style={{ paddingVertical: 10 }}>
+          <Text style={{ color: '#2563EB', fontWeight: '700' }}>Request installation or support</Text>
+        </TouchableOpacity>
         <View style={styles.specsTable}>
           {specs.map(([label, value], i) => (
             <View key={label} style={[styles.specRow, i % 2 === 0 && styles.specRowAlt]}>
