@@ -28,9 +28,9 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
 
-  # ─── 2. Deploy admin dashboard to Vercel ────────────────────
-  deploy-admin:
-    name: Deploy Admin Dashboard
+  # The storefront Vercel build includes the admin dashboard at /admin/.
+  build-admin:
+    name: Build Admin Dashboard
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,9 +41,10 @@ jobs:
           cache: npm
           cache-dependency-path: admin-dashboard/package-lock.json
 
-      - name: Deploy to Vercel
-        run: npx vercel@latest deploy --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
+      - name: Install admin dependencies
+        run: npm ci
         working-directory: admin-dashboard
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Build admin dashboard
+        run: npm run build
+        working-directory: admin-dashboard
