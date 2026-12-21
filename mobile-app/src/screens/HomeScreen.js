@@ -20,6 +20,7 @@ import { supabase } from '../services/supabase';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import SkeletonLoader from '../components/SkeletonLoader';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
+import StoreLinks from '../components/StoreLinks';
 import { productLogger } from '../utils/logger';
 import { getRecentlyViewed } from '../utils/recentlyViewed';
 import { getWebLayout, webColumnWidth } from '../utils/webLayout';
@@ -58,6 +59,26 @@ const FALLBACK_IMAGES = [
 function getFallbackImage(id) {
   const hash = String(id ?? '').split('').reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
   return FALLBACK_IMAGES[hash % FALLBACK_IMAGES.length];
+}
+
+function OfferImage({ offer, desktop = false }) {
+  const [failed, setFailed] = useState(false);
+  const uri = typeof offer.image_url === 'string' ? offer.image_url.trim() : '';
+  const validUri = /^(https?:\/\/|\/[^/])/i.test(uri) ? uri : '';
+  useEffect(() => { setFailed(false); }, [validUri]);
+  return <View style={[styles.offerMedia, desktop && styles.offerMediaDesktop]}>
+    {validUri && !failed ? <Image
+      source={{ uri: validUri }}
+      style={styles.offerMediaImage}
+      resizeMode="cover"
+      accessibilityLabel={offer.label || 'Special offer'}
+      onError={() => setFailed(true)}
+      fadeDuration={0}
+    /> : <View style={styles.offerPlaceholder}>
+      <View style={styles.offerPlaceholderCircle}><Flame size={desktop ? 32 : 24} color="#2563EB" /></View>
+      <Text style={styles.offerPlaceholderText}>SPECIAL OFFER</Text>
+    </View>}
+  </View>;
 }
 
 const formatPrice = (value) => `RWF ${Number(value).toLocaleString()}`;
@@ -568,7 +589,8 @@ export default function HomeScreen({ navigation }) {
             </>
           )}
 
-          {Platform.OS === 'web' && (
+          {isDesktop && <StoreLinks />}
+          {Platform.OS === 'web' && !isDesktop && (
             <View style={styles.appDownloadBanner}>
               <View style={styles.appDownloadCopy}>
                 <Text style={styles.appDownloadTitle}>Shop on Android</Text>
@@ -729,9 +751,7 @@ export default function HomeScreen({ navigation }) {
                         }
                       }}
                     >
-                      <View style={styles.offerImageHalfDesktop}>
-                        <Image source={{ uri: offer.image_url }} style={styles.offerImgFull} resizeMode="cover" />
-                      </View>
+                      <OfferImage offer={offer} desktop />
                       <View style={styles.offerContentHalfDesktop}>
                         <View style={styles.offerBadge}>
                           <Text style={styles.offerDiscount}>{offer.discount}</Text>
@@ -780,9 +800,7 @@ export default function HomeScreen({ navigation }) {
                         }
                       }}
                     >
-                      <View style={styles.offerImageHalf}>
-                        <Image source={{ uri: offer.image_url }} style={styles.offerImgFull} resizeMode="cover" />
-                      </View>
+                      <OfferImage offer={offer} />
                       <View style={styles.offerContentHalf}>
                         <View style={styles.offerBadge}>
                           <Text style={styles.offerDiscount}>{offer.discount}</Text>
@@ -1502,12 +1520,18 @@ const styles = StyleSheet.create({
     gap: 16,
     justifyContent: 'flex-start',
   },
+  offerMedia: { width:'100%', height:125, flexShrink:0, position:'relative', overflow:'hidden', backgroundColor:'#EAF1FB' },
+  offerMediaDesktop: { height:160 },
+  offerMediaImage: { ...StyleSheet.absoluteFillObject, width:'100%', height:'100%' },
+  offerPlaceholder: { flex:1, alignItems:'center', justifyContent:'center', gap:6, backgroundColor:'#EAF1FB' },
+  offerPlaceholderCircle: { width:48, height:48, borderRadius:24, backgroundColor:'#D8E6FC', alignItems:'center', justifyContent:'center' },
+  offerPlaceholderText: { color:'#36609A', fontSize:10, fontWeight:'800', letterSpacing:1 },
   offerCardDesktop: {
     flex: 1,
     minWidth: 200,
     maxWidth: 'calc(20% - 13px)',
-    height: 260,
-    borderRadius: 24,
+    minHeight: 290,
+    borderRadius: 20,
     overflow: 'hidden',
     borderWidth: 0,
     ...Platform.select({
