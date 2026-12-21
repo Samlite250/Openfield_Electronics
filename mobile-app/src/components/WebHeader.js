@@ -275,6 +275,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
 
                         {[
                             { label: 'My Orders', route: 'Orders', icon: ListOrdered },
+                            { label: 'Services', route: 'Services', icon: ListOrdered },
                         ].map((item, idx) => {
                             const isActive = routeName === item.route;
                             return (
