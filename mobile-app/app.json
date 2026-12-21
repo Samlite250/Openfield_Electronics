@@ -4,7 +4,7 @@
     "slug": "open-field-electronics",
     "version": "1.2.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/application-logo.png",
     "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/logo.png",
@@ -20,11 +20,11 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0F172A"
+        "foregroundImage": "./assets/application-logo-adaptive.png",
+        "backgroundColor": "#FFFFFF"
       },
       "package": "com.openfieldelectronics.app",
-      "versionCode": 3,
+      "versionCode": 6,
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ]

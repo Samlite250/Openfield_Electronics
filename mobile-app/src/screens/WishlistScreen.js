@@ -103,6 +103,10 @@ export default function WishlistScreen({ navigation }) {
             data={wishlistItems}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
+            initialNumToRender={6}
+            maxToRenderPerBatch={6}
+            windowSize={7}
+            removeClippedSubviews={Platform.OS === 'android'}
             numColumns={2}
             columnWrapperStyle={styles.row}
             contentContainerStyle={wishlistItems.length === 0 ? { flex: 1 } : styles.list}

@@ -5,7 +5,7 @@ export default function SkeletonLoader({ width, height, borderRadius = 8, style 
   const fadeAnim = useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
-    Animated.loop(
+    const animation = Animated.loop(
       Animated.sequence([
         Animated.timing(fadeAnim, {
           toValue: 1,
@@ -18,7 +18,9 @@ export default function SkeletonLoader({ width, height, borderRadius = 8, style 
           useNativeDriver: Platform.OS !== 'web',
         }),
       ])
-    ).start();
+    );
+    animation.start();
+    return () => animation.stop();
   }, [fadeAnim]);
 
   return (

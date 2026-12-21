@@ -51,6 +51,7 @@ export default function SearchScreen({ navigation, route }) {
 
   const searchInputRef = useRef(null);
   const debounceRef = useRef(null);
+  const searchRequest = useRef(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const fmt = (n) => `RWF ${Number(n).toLocaleString()}`;
@@ -58,6 +59,7 @@ export default function SearchScreen({ navigation, route }) {
   // Resolve a category slug to a UUID using multiple strategies
   const resolveCategoryUUID = useCallback(async (catSlug) => {
     if (!catSlug || catSlug === 'all') return null;
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(catSlug)) return catSlug;
 
     // Strategy 1: exact slug match
     const { data: bySlug } = await supabase
@@ -85,6 +87,7 @@ export default function SearchScreen({ navigation, route }) {
   }, []);
 
   const doSearch = useCallback(async (q, catSlug) => {
+    const request = ++searchRequest.current;
     // On mobile, if no query and no category, clear results for landing screen.
     // On desktop, default to showing all active products in the 4-column grid.
     if (!q.trim() && (!catSlug || catSlug === 'all') && !isDesktop) {
@@ -127,6 +130,7 @@ export default function SearchScreen({ navigation, route }) {
 
       const { data, error } = await qb.limit(60);
 
+      if (request !== searchRequest.current) return;
       if (error) throw error;
 
       const parsedData = (data || []).map(p => {
@@ -141,14 +145,14 @@ export default function SearchScreen({ navigation, route }) {
       setResults(parsedData);
 
       Animated.timing(fadeAnim, {
-        toValue: 1, duration: 400, useNativeDriver: false,
+        toValue: 1, duration: 150, useNativeDriver: Platform.OS !== 'web',
       }).start();
 
     } catch (err) {
       productLogger.error('Search failed', err);
-      setResults([]);
+      if (request === searchRequest.current) setResults([]);
     } finally {
-      setLoading(false);
+      if (request === searchRequest.current) setLoading(false);
     }
   }, [sortBy, priceRange, isDesktop, resolveCategoryUUID]);
 
@@ -170,12 +174,14 @@ export default function SearchScreen({ navigation, route }) {
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
+    const runSearch = () => {
       doSearch(query, selectedCategory);
       if (query.trim().length > 2 && !recentSearches.includes(query.trim())) {
         setRecentSearches(prev => [query.trim(), ...prev.slice(0, 4)]);
       }
-    }, 300);
+    };
+    if (!query.trim()) runSearch();
+    else debounceRef.current = setTimeout(runSearch, 250);
     return () => clearTimeout(debounceRef.current);
   }, [query, selectedCategory, doSearch]);
 
@@ -448,6 +454,10 @@ export default function SearchScreen({ navigation, route }) {
               keyExtractor={(item) => item.id}
               renderItem={renderProduct}
               numColumns={1}
+              initialNumToRender={6}
+              maxToRenderPerBatch={6}
+              windowSize={7}
+              removeClippedSubviews={Platform.OS === 'android'}
               contentContainerStyle={styles.resultList}
               showsVerticalScrollIndicator={false}
               style={{ opacity: fadeAnim }}

@@ -341,6 +341,10 @@ export default function CartScreen({ navigation }) {
           data={cartItems}
           keyExtractor={(item) => item.cartItemId}
           renderItem={renderItem}
+          initialNumToRender={6}
+          maxToRenderPerBatch={6}
+          windowSize={7}
+          removeClippedSubviews={Platform.OS === 'android'}
           contentContainerStyle={cartItems.length === 0 ? { flex: 1 } : styles.listContent}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={<EmptyCart />}
