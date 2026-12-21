@@ -526,7 +526,7 @@ export default function HomeScreen({ navigation }) {
         contentContainerStyle={{
           width: '100%',
           flexGrow: 1,
-          paddingBottom: Platform.OS === 'web' && width >= 768 ? 0 : 90
+          paddingBottom: 0
         }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); fetchData(); }} tintColor={COLORS.primaryBlue} />}
       >
@@ -1033,7 +1033,6 @@ export default function HomeScreen({ navigation }) {
             </View>
           )}
 
-          {Platform.OS !== 'web' && <View style={{ height: SIZES.xxl || 40 }} />}
         </WebLayoutWrapper>
       </ScrollView>
     </SafeAreaView>
