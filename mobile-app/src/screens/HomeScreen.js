@@ -27,7 +27,7 @@ import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 const CATALOG_CACHE_KEY = '@OpenFieldElectronics/homeCatalog/v1';
 const CATALOG_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
 const DISCOVERY_BATCH_SIZE = 12;
-const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/Ctxpn6GUNzy6xI_A6JevecbFjeRsD9jjVB2IEi8AZpI.apk';
+const ANDROID_APK_URL = '/downloads/OpenFieldElectronics-v6.apk';
 
 
 const CATEGORY_IMAGES = {
@@ -578,7 +578,7 @@ export default function HomeScreen({ navigation }) {
                 accessibilityRole="link"
                 accessibilityLabel="Download Android APK"
                 style={styles.appDownloadButton}
-                onPress={() => Linking.openURL(ANDROID_APK_URL).catch(() => {})}
+                onPress={() => Linking.openURL(`${window.location.origin}${ANDROID_APK_URL}`).catch(() => {})}
               >
                 <Download size={16} color="#FFFFFF" />
                 <Text style={styles.appDownloadButtonText}>Download APK</Text>
