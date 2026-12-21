@@ -19,7 +19,7 @@ function downloadApk() {
 }
 
 function GooglePlayMark() {
-  return <Svg width={31} height={34} viewBox="0 0 48 48" accessibilityElementsHidden>
+  return <Svg width={25} height={27} viewBox="0 0 48 48" accessibilityElementsHidden>
     <Path fill="#4285F4" d="M5 3.5L25.5 24 5 44.5c-1-.9-1.5-2-1.5-3.5V7c0-1.5.5-2.6 1.5-3.5Z" />
     <Path fill="#34A853" d="M5 3.5c1-.9 2.3-1 3.7-.2L34 17.7l-8.5 6.3L5 3.5Z" />
     <Path fill="#EA4335" d="M5 44.5 25.5 24l8.5 6.3L8.7 44.7c-1.4.8-2.7.7-3.7-.2Z" />
@@ -31,13 +31,42 @@ export default function StoreLinks() {
   return <View style={s.banner}>
     {stores.map(store => <TouchableOpacity key={store.kind} accessibilityRole="link"
       accessibilityLabel={store.name + ', download Android APK'} onPress={downloadApk} style={s.badge}>
-      {store.kind === 'play' ? <GooglePlayMark /> : <Ionicons name="logo-apple" size={32} color="#FFFFFF" />}
+      {store.kind === 'play' ? <GooglePlayMark /> : <Ionicons name="logo-apple" size={27} color="#FFFFFF" />}
       <Text style={s.name}>{store.name}</Text>
     </TouchableOpacity>)}
   </View>;
 }
 const s = StyleSheet.create({
-  banner:{flexDirection:'row',alignItems:'center',justifyContent:'center',flexWrap:'wrap',gap:10,marginBottom:16,marginHorizontal:12,padding:12,borderRadius:16,backgroundColor:'#EFF6FF',borderWidth:1,borderColor:'#C8DAF5'},
-  badge:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:10,backgroundColor:'#101820',borderWidth:1,borderColor:'#344351',borderRadius:10,paddingHorizontal:16,paddingVertical:9,minWidth:130},
-  name:{fontSize:17,fontWeight:'700',color:'#FFFFFF',lineHeight:21}
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginTop: 28,
+    paddingVertical: 24,
+    paddingHorizontal: 12,
+    borderTopWidth: 1,
+    borderColor: '#DCE3EC',
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    minHeight: 46,
+    minWidth: 140,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: '#344152',
+    backgroundColor: '#142031',
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    lineHeight: 22,
+  },
 });

@@ -588,7 +588,6 @@ export default function HomeScreen({ navigation }) {
             </>
           )}
 
-          {Platform.OS === 'web' && <StoreLinks />}
 
           {showRebrand && (
             <View style={[styles.rebrandBanner, isDesktop && { marginHorizontal: 0 }]}>
@@ -1031,6 +1030,8 @@ export default function HomeScreen({ navigation }) {
               </ScrollView>
             </View>
           )}
+
+          {Platform.OS === 'web' && <StoreLinks />}
 
           {Platform.OS !== 'web' && <View style={{ height: SIZES.xxl || 40 }} />}
         </WebLayoutWrapper>
