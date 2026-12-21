@@ -5,7 +5,7 @@ import { supabase } from '../services/supabase';
 import Loader from '../components/Loader';
 
 
-const EMPTY_FORM = { name: '', brand: '', price: '', compare_price: '', stock: '', description: '', is_featured: false, is_active: true, images: [], supplier_id: null, category_id: null };
+const EMPTY_FORM = { warranty: '', warranty_months: '', specifications: '{}', name: '', brand: '', price: '', compare_price: '', stock: '', description: '', is_featured: false, is_active: true, images: [], supplier_id: null, category_id: null };
 
 const fmt = (n) => `RWF ${Number(n).toLocaleString()}`;
 
@@ -20,6 +20,7 @@ export default function ProductsPage() {
   const [editProduct, setEdit] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [extendedCatalog, setExtendedCatalog] = useState(false);
   const [deleting, setDeleting] = useState(null);
 
   const fetchProducts = useCallback(async () => {
@@ -54,6 +55,7 @@ export default function ProductsPage() {
 
   useEffect(() => { 
     fetchProducts(); 
+    supabase.from('products').select('warranty,warranty_months,specifications').limit(1).then(({error}) => setExtendedCatalog(!error));
     fetchSuppliers();
     fetchCategories();
   }, [fetchProducts, fetchSuppliers, fetchCategories]);
@@ -73,6 +75,7 @@ export default function ProductsPage() {
   const openEdit = (p) => {
     setEdit(p);
     setForm({
+      warranty: p.warranty || '', warranty_months: p.warranty_months ?? '', specifications: JSON.stringify(p.specifications || {}, null, 2),
       name: p.name,
       brand: p.brand || '',
       price: p.price,
@@ -128,7 +131,13 @@ export default function ProductsPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const payload = { ...form, price: Number(form.price), compare_price: form.compare_price ? Number(form.compare_price) : null, stock: Number(form.stock) };
+      let specifications;
+      try {
+        specifications = JSON.parse(form.specifications || '{}');
+        if (!specifications || Array.isArray(specifications) || typeof specifications !== 'object') throw new Error();
+      } catch { toast.error('Specifications must be a JSON object'); setSaving(false); return; }
+      const payload = { ...form, specifications, warranty_months: form.warranty_months === '' ? null : Number(form.warranty_months), price: Number(form.price), compare_price: form.compare_price ? Number(form.compare_price) : null, stock: Number(form.stock) };
+      if (!extendedCatalog) { delete payload.warranty; delete payload.warranty_months; delete payload.specifications; }
       if (editProduct) {
         const { error } = await supabase.from('products').update(payload).eq('id', editProduct.id);
         if (error) throw error;
@@ -350,6 +359,20 @@ export default function ProductsPage() {
                     <label className="form-label">Compare Price (RWF)</label>
                     <input className="input" type="number" min={0} value={form.compare_price} onChange={(e) => setForm({ ...form, compare_price: e.target.value })} placeholder="950000" />
                   </div>
+                  {extendedCatalog && <>
+                  <div className="form-group">
+                    <label className="form-label">Warranty coverage</label>
+                    <input className="input" value={form.warranty || ''} onChange={e => setForm({...form, warranty: e.target.value})} placeholder="Coverage terms" />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Warranty months</label>
+                    <input className="input" type="number" min="0" value={form.warranty_months ?? ''} onChange={e => setForm({...form, warranty_months: e.target.value})} />
+                  </div>
+                  <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                    <label className="form-label">Specifications (JSON object)</label>
+                    <textarea className="input" rows={4} value={form.specifications || '{}'} onChange={e => setForm({...form, specifications: e.target.value})} placeholder='{"RAM":"8 GB"}' />
+                  </div>
+                  </>}
                   <div className="form-group" style={{ gridColumn: 'span 2' }}>
                     <label className="form-label">Product Images (Up to 5)</label>
                     <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>

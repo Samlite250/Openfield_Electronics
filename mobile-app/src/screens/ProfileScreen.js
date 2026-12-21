@@ -19,6 +19,9 @@ import FloatingSupport from '../components/FloatingSupport';
 // Menu items will be translated dynamically in the component
 const getMenuItems = (t) => [
   { id: 'orders', title: t('orders.title'), icon: Package, color: '#4285F4', route: 'Orders' },
+  { id: 'services', title: 'Technical services & devices', icon: ShieldCheck, color: '#0D9488', route: 'Services' },
+  { id: 'learning', title: 'Learning centre', icon: Calendar, color: '#7C3AED', route: 'Learning' },
+  { id: 'compare', title: 'Compare products', icon: ShoppingBag, color: '#2563EB', route: 'Compare' },
   { id: 'wishlist', title: t('wishlist.title'), icon: Heart, color: '#EA4335', route: 'Wishlist' },
   { id: 'addresses', title: t('profile.addresses'), icon: MapPin, color: '#34A853', route: 'Addresses' },
   { id: 'payment', title: t('profile.paymentMethods'), icon: CreditCard, color: '#FBBC04', route: 'PaymentMethods' },
@@ -146,7 +149,7 @@ export default function ProfileScreen({ navigation }) {
               key={item.id}
               style={styles.menuItem}
               onPress={() => {
-                const protectedRoutes = ['orders', 'addresses', 'payment', 'notifications'];
+                const protectedRoutes = ['orders', 'addresses', 'payment', 'notifications', 'services'];
                 if (!user && protectedRoutes.includes(item.id)) {
                   navigation.navigate('Login', { returnTo: item.route, message: 'Please sign in to access your account features.' });
                 } else if (item.route) {

@@ -209,6 +209,17 @@ export default function CheckoutScreen({ navigation }) {
 
   // ─── Create base order ────────────────────────────────────────────────────
   const createOrder = async () => {
+    const quantities = new Map();
+    cartItems.forEach(item => quantities.set(item.id, (quantities.get(item.id) || 0) + item.quantity));
+    const { data: inventory, error: inventoryError } = await supabase.from('products')
+      .select('id,name,stock,is_active').in('id', [...quantities.keys()]);
+    if (inventoryError) throw inventoryError;
+    for (const [id, quantity] of quantities) {
+      const product = inventory?.find(p => p.id === id);
+      if (!product || !product.is_active || product.stock < quantity) {
+        throw new Error((product?.name || 'A product') + ' is no longer available in the requested quantity.');
+      }
+    }
     const { data: order, error } = await supabase
       .from('orders')
       .insert({
