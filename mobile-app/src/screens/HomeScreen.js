@@ -532,6 +532,8 @@ export default function HomeScreen({ navigation }) {
       >
         <WebLayoutWrapper
           navigation={navigation}
+          compactFooter
+          beforeFooter={Platform.OS === 'web' ? <StoreLinks /> : null}
           onSearch={(q) => setSearchQuery(q)}
           activeCategory={activeCategory}
           onSelectCategory={(catId) => setActiveCategory(catId)}
@@ -1030,8 +1032,6 @@ export default function HomeScreen({ navigation }) {
               </ScrollView>
             </View>
           )}
-
-          {Platform.OS === 'web' && <StoreLinks />}
 
           {Platform.OS !== 'web' && <View style={{ height: SIZES.xxl || 40 }} />}
         </WebLayoutWrapper>

@@ -149,3 +149,49 @@ const styles = StyleSheet.create({
     copyright: { fontSize: 10, color: '#334155' },
     rwandaText: { fontSize: 10, color: '#475569', fontWeight: '600' },
 });
+
+export function CompactFooter({ navigation }) {
+    return (
+        <View style={compactStyles.footer}>
+            <View style={compactStyles.inner}>
+                <Text style={compactStyles.brand}>Open Field Electronics</Text>
+                <View style={compactStyles.links}>
+                    {[
+                        { label: 'Technical services', route: 'Services' },
+                        { label: 'Help & support', route: 'HelpSupport' },
+                    ].map(link => (
+                        <TouchableOpacity key={link.route} accessibilityRole="link"
+                            onPress={() => navigation?.navigate(link.route)} style={compactStyles.link}>
+                            <Text style={compactStyles.linkText}>{link.label}</Text>
+                        </TouchableOpacity>
+                    ))}
+                </View>
+            </View>
+            <Text style={compactStyles.copyright}>© {new Date().getFullYear()} Open Field Electronics</Text>
+        </View>
+    );
+}
+
+const compactStyles = StyleSheet.create({
+    footer: {
+        width: '100%',
+        backgroundColor: '#0B1120',
+        borderTopWidth: 2,
+        borderTopColor: '#2563EB',
+        paddingHorizontal: 20,
+        paddingVertical: 18,
+        gap: 10,
+    },
+    inner: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+    },
+    brand: { color: '#F8FAFC', fontSize: 16, fontWeight: '700' },
+    links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 18 },
+    link: { paddingVertical: 8 },
+    linkText: { color: '#CBD5E1', fontSize: 14, fontWeight: '500' },
+    copyright: { color: '#94A3B8', fontSize: 12 },
+});

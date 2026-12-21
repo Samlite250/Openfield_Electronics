@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet, Platform, useWindowDimensions } from 'react-native';
 import WebHeader from './WebHeader';
-import WebFooter from './WebFooter';
+import WebFooter, { CompactFooter } from './WebFooter';
 import TrustBadges from './TrustBadges';
 import { getWebLayout } from '../utils/webLayout';
 
@@ -14,6 +14,8 @@ export default function WebLayoutWrapper({
     showTrustBadges = true,
     showFooter = true,
     childScroll = false,
+    beforeFooter = null,
+    compactFooter = false,
 }) {
     const { width } = useWindowDimensions();
     const isDesktop = Platform.OS === 'web' && width >= 768;
@@ -23,6 +25,8 @@ export default function WebLayoutWrapper({
         return (
             <View style={{ flex: 1, width: '100%' }}>
                 {children}
+                {beforeFooter}
+                {compactFooter && showFooter && <CompactFooter navigation={navigation} />}
             </View>
         );
     }
@@ -81,8 +85,10 @@ export default function WebLayoutWrapper({
                 {/* Trust & Feature Badges */}
                 {showTrustBadges && <TrustBadges />}
 
-                {/* Desktop Footer */}
-                {showFooter && <WebFooter navigation={navigation} />}
+                {beforeFooter}
+                {showFooter && (compactFooter
+                    ? <CompactFooter navigation={navigation} />
+                    : <WebFooter navigation={navigation} />)}
             </ScrollView>
             </>}
         </View>
