@@ -13,6 +13,7 @@ export default function WebLayoutWrapper({
     onSelectCategory,
     showTrustBadges = true,
     showFooter = true,
+    childScroll = false,
 }) {
     const { width } = useWindowDimensions();
     const isDesktop = Platform.OS === 'web' && width >= 768;
@@ -66,6 +67,7 @@ export default function WebLayoutWrapper({
                 />
             </View>
 
+            {childScroll ? <View style={{ flex: 1, width: '100%' }}>{children}</View> : <>
             {/* Single ScrollView owns ALL vertical scrolling on desktop */}
             <ScrollView
                 style={styles.pageScroller}
@@ -82,6 +84,7 @@ export default function WebLayoutWrapper({
                 {/* Desktop Footer */}
                 {showFooter && <WebFooter navigation={navigation} />}
             </ScrollView>
+            </>}
         </View>
     );
 }
