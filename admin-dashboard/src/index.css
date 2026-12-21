@@ -688,6 +688,9 @@ select.input { cursor: pointer; }
     left: 0;
     bottom: 0;
     width: var(--sidebar-w);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     z-index: 1000;
     transform: translateX(-100%);
     box-shadow: 20px 0 50px rgba(0,0,0,0.1);
@@ -696,6 +699,14 @@ select.input { cursor: pointer; }
   .sidebar.mobile-open {
     transform: translateX(0);
   }
+
+  .sidebar-header { flex-shrink: 0; }
+  .sidebar-nav {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sidebar-nav .nav-item { flex-shrink: 0; }
 
   .sidebar-overlay {
     position: fixed;
