@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking, useWindowDimensions } from 'react-native';
+import { BookOpen, ChevronDown, ChevronUp, PlayCircle, GraduationCap, Smartphone, Laptop, Headphones, Wrench } from 'lucide-react-native';
+import { FeatureHero, FeatureButton, featureStyles as f, blue, line, ink } from '../components/FeatureUI';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../services/supabase';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
@@ -12,6 +14,8 @@ const guides = [
 ];
 export default function LearningScreen({ navigation }) {
   const [open, setOpen] = useState(null);
+  const { width } = useWindowDimensions();
+  const wide = width >= 850;
   const [published, setPublished] = useState([]);
   useEffect(() => {
     let live = true;
@@ -19,22 +23,41 @@ export default function LearningScreen({ navigation }) {
     return () => { live = false; };
   }, []);
   const allGuides = [...published, ...guides];
-  return <WebLayoutWrapper navigation={navigation} childScroll showFooter={false} showTrustBadges={false}><SafeAreaView style={s.root}><ScrollView contentContainerStyle={s.content}>
-    <TouchableOpacity onPress={() => navigation.goBack()}><Text style={s.link}>‹ Back</Text></TouchableOpacity>
-    <Text style={s.title}>Learning centre</Text><Text>Practical guides for everyday device setup and care.</Text>
-    {allGuides.map((g, i) => <View key={g.title} style={s.card}>
-      <TouchableOpacity onPress={() => setOpen(open === i ? null : i)}><Text style={s.heading}>{g.title} {open === i ? '−' : '+'}</Text></TouchableOpacity>
-      {open === i && g.steps.map((step, n) => <Text key={n}>{n + 1}. {step}</Text>)}
-      {open === i && /^https?:\/\//i.test(g.video_url || '') && <TouchableOpacity onPress={() => Linking.openURL(g.video_url).catch(() => {})}><Text style={s.link}>Watch video</Text></TouchableOpacity>}
-    </View>)}
-    <TouchableOpacity onPress={() => navigation.navigate('Services', { type: 'Training' })}><Text style={s.link}>Request practical training</Text></TouchableOpacity>
+  const icons = [Smartphone, Laptop, Headphones, Wrench];
+  return <WebLayoutWrapper navigation={navigation} childScroll showFooter={false} showTrustBadges={false}><SafeAreaView style={f.root} edges={['top']}><ScrollView contentContainerStyle={f.content}>
+    <FeatureHero navigation={navigation} eyebrow="Practical education" title="Learning centre" description="Clear, practical guides to help you set up, use and care for your electronics." icon={BookOpen} />
+    <View><Text style={f.heading}>Explore guides</Text><Text style={f.body}>Choose a guide to see its step-by-step instructions.</Text></View>
+    <View style={wide && local.grid}>{allGuides.map((g, i) => {
+      const Icon = icons[i % icons.length];
+      const expanded = open === i;
+      return <View key={g.id || g.title} style={[f.card,wide && local.gridItem]}>
+        <TouchableOpacity accessibilityRole="button" accessibilityState={{expanded}} onPress={() => setOpen(expanded ? null : i)} style={local.guideHeader}>
+          <View style={local.iconBox}><Icon size={23} color={blue} /></View>
+          <View style={{flex:1,gap:4}}><Text style={local.category}>{g.category || 'Device essentials'}</Text><Text style={f.subheading}>{g.title}</Text><Text style={f.body}>{g.steps.length} steps</Text></View>
+          {expanded ? <ChevronUp size={19} color={blue} /> : <ChevronDown size={19} color={blue} />}
+        </TouchableOpacity>
+        {expanded && <><View style={f.divider} />{g.steps.map((step,n) => <View key={n} style={local.stepRow}>
+          <View style={local.number}><Text style={local.numberText}>{n + 1}</Text></View><Text style={[f.body,{flex:1}]}>{step}</Text>
+        </View>)}
+        {/^https?:\/\//i.test(g.video_url || '') && <TouchableOpacity accessibilityRole="link" onPress={() => Linking.openURL(g.video_url).catch(() => {})} style={local.video}><PlayCircle size={18} color={blue} /><Text style={f.link}>Watch video</Text></TouchableOpacity>}</>}
+      </View>;
+    })}</View>
+    <View style={local.training}>
+      <View style={local.iconBox}><GraduationCap size={24} color={blue} /></View>
+      <View style={{flex:1,gap:4}}><Text style={f.subheading}>Need hands-on training?</Text><Text style={f.body}>Arrange a practical session with the service team.</Text></View>
+      <FeatureButton secondary onPress={() => navigation.navigate('Services',{type:'Training'})}>Request training</FeatureButton>
+    </View>
   </ScrollView></SafeAreaView></WebLayoutWrapper>;
 }
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F8FAFC' },
-  content: { padding: 18, gap: 14, width: '100%', maxWidth: 850, alignSelf: 'center' },
-  title: { fontSize: 25, fontWeight: '800', color: '#172033' },
-  heading: { fontSize: 18, fontWeight: '700' },
-  card: { padding: 16, gap: 10, borderRadius: 12, backgroundColor: '#fff' },
-  link: { color: '#1D4ED8', fontWeight: '700' }
+const local = StyleSheet.create({
+  grid:{flexDirection:'row',flexWrap:'wrap',gap:14,alignItems:'flex-start'},
+  gridItem:{width:'48.8%',flexGrow:1},
+  guideHeader:{flexDirection:'row',alignItems:'center',gap:12},
+  iconBox:{width:46,height:46,borderRadius:13,backgroundColor:'#E8F1FF',alignItems:'center',justifyContent:'center'},
+  category:{fontSize:11,fontWeight:'800',letterSpacing:0.8,textTransform:'uppercase',color:blue},
+  stepRow:{flexDirection:'row',alignItems:'flex-start',gap:10},
+  number:{width:26,height:26,borderRadius:13,backgroundColor:'#E8F1FF',alignItems:'center',justifyContent:'center'},
+  numberText:{fontSize:12,fontWeight:'800',color:blue},
+  video:{flexDirection:'row',alignItems:'center',gap:8,alignSelf:'flex-start'},
+  training:{flexDirection:'row',alignItems:'center',flexWrap:'wrap',gap:14,padding:18,borderRadius:18,borderWidth:1,borderColor:line,backgroundColor:'#EAF2FF'}
 });
