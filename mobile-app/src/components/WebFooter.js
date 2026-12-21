@@ -82,6 +82,9 @@ export default function WebFooter({ navigation }) {
                     <View style={styles.col}>
                         <Text style={styles.colTitle}>Support</Text>
                         {[
+                            { label: 'Technical services', route: 'Services' },
+                            { label: 'Learning centre', route: 'Learning' },
+                            { label: 'Compare products', route: 'Compare' },
                             { label: 'Live Chat', route: 'ChatSupport' },
                             { label: 'Help & FAQs', route: 'HelpSupport' },
                         ].map((link, i) => (
