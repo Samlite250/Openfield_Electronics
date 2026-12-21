@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TextInput,
-  TouchableOpacity, Image, FlatList, RefreshControl, Platform, Dimensions, useWindowDimensions, Linking,
+  TouchableOpacity, Image, FlatList, RefreshControl, Platform, Dimensions, useWindowDimensions,
 } from 'react-native';
 import { BlurView } from '../components/BlurView';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,7 +9,7 @@ import {
   Bell, Search, ShoppingBag, Heart,
   ChevronRight, Star, MessageSquare,
   Smartphone, Laptop, Headphones, Watch, Gamepad2,
-  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame, Sparkles, X, Download
+  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame, Sparkles, X
 } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../context/AuthContext';
@@ -28,7 +28,6 @@ import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 const CATALOG_CACHE_KEY = '@OpenFieldElectronics/homeCatalog/v1';
 const CATALOG_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
 const DISCOVERY_BATCH_SIZE = 12;
-const ANDROID_APK_URL = '/downloads/OpenFieldElectronics-v6.apk';
 
 
 const CATEGORY_IMAGES = {
@@ -589,24 +588,7 @@ export default function HomeScreen({ navigation }) {
             </>
           )}
 
-          {isDesktop && <StoreLinks />}
-          {Platform.OS === 'web' && !isDesktop && (
-            <View style={styles.appDownloadBanner}>
-              <View style={styles.appDownloadCopy}>
-                <Text style={styles.appDownloadTitle}>Shop on Android</Text>
-                <Text style={styles.appDownloadSubtitle}>Download the latest Open Field Electronics app.</Text>
-              </View>
-              <TouchableOpacity
-                accessibilityRole="link"
-                accessibilityLabel="Download Android APK"
-                style={styles.appDownloadButton}
-                onPress={() => Linking.openURL(`${window.location.origin}${ANDROID_APK_URL}`).catch(() => {})}
-              >
-                <Download size={16} color="#FFFFFF" />
-                <Text style={styles.appDownloadButtonText}>Download APK</Text>
-              </TouchableOpacity>
-            </View>
-          )}
+          {Platform.OS === 'web' && <StoreLinks />}
 
           {showRebrand && (
             <View style={[styles.rebrandBanner, isDesktop && { marginHorizontal: 0 }]}>
