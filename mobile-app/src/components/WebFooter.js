@@ -197,6 +197,7 @@ export function CompactFooter({ navigation }) {
 const compactStyles = StyleSheet.create({
     footer: {
         width: '100%',
+        marginTop: 'auto',
         backgroundColor: '#0B1120',
         borderTopWidth: 2,
         borderTopColor: '#2563EB',
