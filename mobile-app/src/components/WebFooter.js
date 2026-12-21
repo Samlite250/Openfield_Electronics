@@ -151,23 +151,45 @@ const styles = StyleSheet.create({
 });
 
 export function CompactFooter({ navigation }) {
+    const { width } = useWindowDimensions();
+    const narrow = width < 680;
+    const groups = [
+        { title: 'Explore', links: [
+            { label: 'Home', route: 'Home' },
+            { label: 'All products', route: 'Search' },
+        ] },
+        { title: 'Support', links: [
+            { label: 'Technical services', route: 'Services' },
+            { label: 'Help & support', route: 'HelpSupport' },
+        ] },
+    ];
+
     return (
         <View style={compactStyles.footer}>
-            <View style={compactStyles.inner}>
-                <Text style={compactStyles.brand}>Open Field Electronics</Text>
-                <View style={compactStyles.links}>
-                    {[
-                        { label: 'Technical services', route: 'Services' },
-                        { label: 'Help & support', route: 'HelpSupport' },
-                    ].map(link => (
-                        <TouchableOpacity key={link.route} accessibilityRole="link"
-                            onPress={() => navigation?.navigate(link.route)} style={compactStyles.link}>
-                            <Text style={compactStyles.linkText}>{link.label}</Text>
-                        </TouchableOpacity>
-                    ))}
+            <View style={[compactStyles.container, { paddingHorizontal: narrow ? 20 : 32 }]}>
+                <View style={[compactStyles.main, narrow && compactStyles.stacked]}>
+                    <View style={[compactStyles.brandBlock, !narrow && compactStyles.desktopBrand]}>
+                        <Text style={compactStyles.brand}>Open Field Electronics</Text>
+                        <Text style={compactStyles.description}>Electronics & technical support</Text>
+                    </View>
+                    <View style={compactStyles.groups}>
+                        {groups.map(group => (
+                            <View key={group.title} style={compactStyles.group}>
+                                <Text style={compactStyles.heading}>{group.title}</Text>
+                                {group.links.map(link => (
+                                    <TouchableOpacity key={link.route} accessibilityRole="link"
+                                        onPress={() => navigation?.navigate(link.route)} style={compactStyles.link}>
+                                        <Text style={compactStyles.linkText}>{link.label}</Text>
+                                    </TouchableOpacity>
+                                ))}
+                            </View>
+                        ))}
+                    </View>
+                </View>
+                <View style={compactStyles.bottom}>
+                    <Text style={compactStyles.copyright}>© {new Date().getFullYear()} Open Field Electronics. All rights reserved.</Text>
                 </View>
             </View>
-            <Text style={compactStyles.copyright}>© {new Date().getFullYear()} Open Field Electronics</Text>
         </View>
     );
 }
@@ -178,20 +200,31 @@ const compactStyles = StyleSheet.create({
         backgroundColor: '#0B1120',
         borderTopWidth: 2,
         borderTopColor: '#2563EB',
-        paddingHorizontal: 20,
-        paddingVertical: 18,
-        gap: 10,
     },
-    inner: {
+    container: {
+        width: '100%',
+        maxWidth: 1120,
+        alignSelf: 'center',
+        paddingTop: 28,
+        paddingBottom: 18,
+    },
+    main: {
         flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'space-between',
-        gap: 12,
+        gap: 24,
+        paddingBottom: 22,
     },
-    brand: { color: '#F8FAFC', fontSize: 16, fontWeight: '700' },
-    links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 18 },
-    link: { paddingVertical: 8 },
-    linkText: { color: '#CBD5E1', fontSize: 14, fontWeight: '500' },
-    copyright: { color: '#94A3B8', fontSize: 12 },
+    stacked: { flexDirection: 'column', alignItems: 'stretch' },
+    brandBlock: { gap: 5 },
+    desktopBrand: { flex: 1 },
+    brand: { color: '#F8FAFC', fontSize: 19, fontWeight: '700' },
+    description: { color: '#94A3B8', fontSize: 13, lineHeight: 19 },
+    groups: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, flexShrink: 1 },
+    group: { flex: 1, minWidth: 100, gap: 3 },
+    heading: { color: '#F8FAFC', fontSize: 14, fontWeight: '700', marginBottom: 4 },
+    link: { paddingVertical: 6, alignSelf: 'flex-start' },
+    linkText: { color: '#CBD5E1', fontSize: 14, lineHeight: 20 },
+    bottom: { borderTopWidth: 1, borderTopColor: '#263449', paddingTop: 14 },
+    copyright: { color: '#94A3B8', fontSize: 12, lineHeight: 18 },
 });
