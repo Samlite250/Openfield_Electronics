@@ -3,6 +3,7 @@ import { View, ScrollView, StyleSheet, Platform, useWindowDimensions } from 'rea
 import WebHeader from './WebHeader';
 import WebFooter from './WebFooter';
 import TrustBadges from './TrustBadges';
+import { getWebLayout } from '../utils/webLayout';
 
 export default function WebLayoutWrapper({
     children,
@@ -15,6 +16,7 @@ export default function WebLayoutWrapper({
 }) {
     const { width } = useWindowDimensions();
     const isDesktop = Platform.OS === 'web' && width >= 768;
+    const { gutter } = getWebLayout(width);
 
     if (!isDesktop) {
         return (
@@ -70,8 +72,7 @@ export default function WebLayoutWrapper({
                 contentContainerStyle={styles.pageScrollerContent}
                 showsVerticalScrollIndicator={false}
             >
-                {/* Centered content column */}
-                <View style={styles.webContentContainer}>
+                <View style={[styles.webContentContainer, { paddingHorizontal: gutter }]}>
                     {children}
                 </View>
 
@@ -107,10 +108,7 @@ const styles = StyleSheet.create({
         flexGrow: 1,
     },
     webContentContainer: {
-        maxWidth: 1280,
         width: '100%',
-        alignSelf: 'center',
-        paddingHorizontal: 16,
     },
 });
 

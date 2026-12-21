@@ -1,9 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { Zap, ShieldCheck, CreditCard, Headphones } from 'lucide-react-native';
 import { COLORS } from '../constants/theme';
+import { getWebLayout } from '../utils/webLayout';
 
 export default function TrustBadges() {
+    const { width } = useWindowDimensions();
+    const { gutter } = getWebLayout(width);
     const badges = [
         {
             icon: Zap,
@@ -36,7 +39,7 @@ export default function TrustBadges() {
     ];
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { paddingHorizontal: gutter }]}>
             <View style={styles.grid}>
                 {badges.map((b, idx) => (
                     <View key={idx} style={styles.card}>
@@ -66,7 +69,6 @@ const styles = StyleSheet.create({
         marginVertical: 20,
     },
     grid: {
-        maxWidth: 1280,
         width: '100%',
         alignSelf: 'center',
         flexDirection: 'row',

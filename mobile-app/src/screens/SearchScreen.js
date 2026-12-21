@@ -19,6 +19,7 @@ import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import SkeletonLoader from '../components/SkeletonLoader';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
 import { productLogger } from '../utils/logger';
+import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 
 const TRENDING_TAGS = ['iPhone 15', 'Samsung S24', 'AirPods', 'MacBook M3', 'Gaming', 'Offers'];
 
@@ -27,6 +28,7 @@ export default function SearchScreen({ navigation, route }) {
   const { addToCart, isInCart } = useCart();
   const { t } = useLanguage();
   const { width } = useWindowDimensions();
+  const desktopCardWidth = webColumnWidth(getWebLayout(width).productColumns);
   const isDesktop = Platform.OS === 'web' && width >= 768;
 
   const getInitialWebParam = (key) => {
@@ -49,6 +51,7 @@ export default function SearchScreen({ navigation, route }) {
 
   const searchInputRef = useRef(null);
   const debounceRef = useRef(null);
+  const searchRequest = useRef(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const fmt = (n) => `RWF ${Number(n).toLocaleString()}`;
@@ -56,6 +59,7 @@ export default function SearchScreen({ navigation, route }) {
   // Resolve a category slug to a UUID using multiple strategies
   const resolveCategoryUUID = useCallback(async (catSlug) => {
     if (!catSlug || catSlug === 'all') return null;
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(catSlug)) return catSlug;
 
     // Strategy 1: exact slug match
     const { data: bySlug } = await supabase
@@ -83,6 +87,7 @@ export default function SearchScreen({ navigation, route }) {
   }, []);
 
   const doSearch = useCallback(async (q, catSlug) => {
+    const request = ++searchRequest.current;
     // On mobile, if no query and no category, clear results for landing screen.
     // On desktop, default to showing all active products in the 4-column grid.
     if (!q.trim() && (!catSlug || catSlug === 'all') && !isDesktop) {
@@ -125,6 +130,7 @@ export default function SearchScreen({ navigation, route }) {
 
       const { data, error } = await qb.limit(60);
 
+      if (request !== searchRequest.current) return;
       if (error) throw error;
 
       const parsedData = (data || []).map(p => {
@@ -139,14 +145,14 @@ export default function SearchScreen({ navigation, route }) {
       setResults(parsedData);
 
       Animated.timing(fadeAnim, {
-        toValue: 1, duration: 400, useNativeDriver: false,
+        toValue: 1, duration: 150, useNativeDriver: Platform.OS !== 'web',
       }).start();
 
     } catch (err) {
       productLogger.error('Search failed', err);
-      setResults([]);
+      if (request === searchRequest.current) setResults([]);
     } finally {
-      setLoading(false);
+      if (request === searchRequest.current) setLoading(false);
     }
   }, [sortBy, priceRange, isDesktop, resolveCategoryUUID]);
 
@@ -168,12 +174,14 @@ export default function SearchScreen({ navigation, route }) {
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
+    const runSearch = () => {
       doSearch(query, selectedCategory);
       if (query.trim().length > 2 && !recentSearches.includes(query.trim())) {
         setRecentSearches(prev => [query.trim(), ...prev.slice(0, 4)]);
       }
-    }, 300);
+    };
+    if (!query.trim()) runSearch();
+    else debounceRef.current = setTimeout(runSearch, 250);
     return () => clearTimeout(debounceRef.current);
   }, [query, selectedCategory, doSearch]);
 
@@ -190,7 +198,7 @@ export default function SearchScreen({ navigation, route }) {
 
     if (isDesktop) {
       return (
-        <View key={item.id} style={styles.desktopGridCardWrapper}>
+        <View key={item.id} style={[styles.desktopGridCardWrapper, { width: desktopCardWidth }]}>
           <TouchableOpacity
             style={styles.desktopGridCard}
             onPress={() => navigation.navigate('ProductDetails', { product: item })}
@@ -419,7 +427,7 @@ export default function SearchScreen({ navigation, route }) {
           <ScrollView style={{ paddingHorizontal: SIZES.lg, paddingTop: 16 }}>
             <View style={isDesktop ? styles.desktopGridContainer : { gap: 16 }}>
               {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-                <View key={i} style={isDesktop ? styles.desktopGridCardWrapper : styles.productCard}>
+                <View key={i} style={isDesktop ? [styles.desktopGridCardWrapper, { width: desktopCardWidth }] : styles.productCard}>
                   <SkeletonLoader width={isDesktop ? '100%' : 100} height={isDesktop ? 180 : 100} borderRadius={12} />
                   <View style={{ flex: 1, gap: 8, padding: 12, justifyContent: 'center' }}>
                     <SkeletonLoader width={80} height={10} borderRadius={4} />
@@ -446,6 +454,10 @@ export default function SearchScreen({ navigation, route }) {
               keyExtractor={(item) => item.id}
               renderItem={renderProduct}
               numColumns={1}
+              initialNumToRender={6}
+              maxToRenderPerBatch={6}
+              windowSize={7}
+              removeClippedSubviews={Platform.OS === 'android'}
               contentContainerStyle={styles.resultList}
               showsVerticalScrollIndicator={false}
               style={{ opacity: fadeAnim }}
@@ -602,7 +614,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 16,
-    padding: 24,
+    paddingVertical: 24,
     paddingBottom: 60,
     alignItems: 'flex-start',
   },

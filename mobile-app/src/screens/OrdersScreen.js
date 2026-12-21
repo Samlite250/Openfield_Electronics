@@ -420,6 +420,10 @@ export default function OrdersScreen({ navigation }) {
             data={filteredOrders}
             keyExtractor={(item) => item.id}
             renderItem={renderOrder}
+            initialNumToRender={5}
+            maxToRenderPerBatch={5}
+            windowSize={7}
+            removeClippedSubviews={Platform.OS === 'android'}
             contentContainerStyle={filteredOrders.length === 0 ? { flex: 1 } : styles.list}
             showsVerticalScrollIndicator={false}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={COLORS.primaryBlue} />}

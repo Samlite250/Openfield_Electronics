@@ -11,6 +11,7 @@ import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
+import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 
 export default function WishlistScreen({ navigation }) {
   const { wishlistItems, removeFromWishlist } = useWishlist();
@@ -18,11 +19,12 @@ export default function WishlistScreen({ navigation }) {
   const { t } = useLanguage();
   const { width } = useWindowDimensions();
   const isDesktop = Platform.OS === 'web' && width >= 768;
+  const desktopCardWidth = webColumnWidth(getWebLayout(width).productColumns);
 
   const fmt = (n) => `RWF ${Number(n).toLocaleString()}`;
 
   const renderItem = ({ item }) => (
-    <View key={item.id} style={[styles.card, isDesktop && styles.desktopCard]}>
+    <View key={item.id} style={[styles.card, isDesktop && { width: desktopCardWidth }]}>
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => navigation.navigate('ProductDetails', { product: item })}
@@ -101,6 +103,10 @@ export default function WishlistScreen({ navigation }) {
             data={wishlistItems}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
+            initialNumToRender={6}
+            maxToRenderPerBatch={6}
+            windowSize={7}
+            removeClippedSubviews={Platform.OS === 'android'}
             numColumns={2}
             columnWrapperStyle={styles.row}
             contentContainerStyle={wishlistItems.length === 0 ? { flex: 1 } : styles.list}
@@ -142,7 +148,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 16,
-    padding: 24,
+    paddingVertical: 24,
     paddingBottom: 60,
     alignItems: 'flex-start',
   },

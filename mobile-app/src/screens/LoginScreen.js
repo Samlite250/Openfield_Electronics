@@ -23,7 +23,7 @@ const AnimatedBubble = ({
   const anim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.loop(
+    const animation = Animated.loop(
       Animated.sequence([
         Animated.timing(anim, {
           toValue: 1,
@@ -38,8 +38,10 @@ const AnimatedBubble = ({
           useNativeDriver: Platform.OS !== 'web',
         }),
       ])
-    ).start();
-  }, []);
+    );
+    animation.start();
+    return () => animation.stop();
+  }, [anim, duration]);
 
   const translateY = anim.interpolate({
     inputRange: [0, 1],

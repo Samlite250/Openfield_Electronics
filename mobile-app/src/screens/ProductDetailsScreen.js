@@ -1229,10 +1229,7 @@ const styles = StyleSheet.create({
 
   // ── Desktop Two-Column Styles ──
   webInnerContainer: {
-    maxWidth: 1240,
     width: '100%',
-    alignSelf: 'center',
-    paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 48,
   },

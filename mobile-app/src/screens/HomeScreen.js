@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TextInput,
-  TouchableOpacity, Image, FlatList, RefreshControl, Platform, Dimensions, useWindowDimensions,
+  TouchableOpacity, Image, FlatList, RefreshControl, Platform, Dimensions, useWindowDimensions, Linking,
 } from 'react-native';
 import { BlurView } from '../components/BlurView';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,7 +9,7 @@ import {
   Bell, Search, ShoppingBag, Heart,
   ChevronRight, Star, MessageSquare,
   Smartphone, Laptop, Headphones, Watch, Gamepad2,
-  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame, Sparkles, X
+  Cpu, Camera, MapPin, Tablet, SlidersHorizontal, Flame, Sparkles, X, Download
 } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../context/AuthContext';
@@ -22,6 +22,12 @@ import SkeletonLoader from '../components/SkeletonLoader';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
 import { productLogger } from '../utils/logger';
 import { getRecentlyViewed } from '../utils/recentlyViewed';
+import { getWebLayout, webColumnWidth } from '../utils/webLayout';
+
+const CATALOG_CACHE_KEY = '@OpenFieldElectronics/homeCatalog/v1';
+const CATALOG_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
+const DISCOVERY_BATCH_SIZE = 12;
+const ANDROID_APK_URL = '/downloads/OpenFieldElectronics-v6.apk';
 
 
 const CATEGORY_IMAGES = {
@@ -48,6 +54,13 @@ const FALLBACK_IMAGES = [
   'https://images.unsplash.com/photo-1583394838336-acd97773dbf9?q=80&w=600', // Headphones
   'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600', // Camera
 ];
+
+function getFallbackImage(id) {
+  const hash = String(id ?? '').split('').reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
+  return FALLBACK_IMAGES[hash % FALLBACK_IMAGES.length];
+}
+
+const formatPrice = (value) => `RWF ${Number(value).toLocaleString()}`;
 
 const DEFAULT_BANNERS = [
   {
@@ -82,6 +95,44 @@ const DEFAULT_BANNERS = [
   },
 ];
 
+const DiscoveryCard = React.memo(function DiscoveryCard({ product, width, wishlisted, onOpen, onWishlist, onAdd }) {
+  return (
+    <View style={[styles.discoveryCard, { width }]} {...(Platform.OS === 'web' ? { dataSet: { hover: 'true' } } : {})}>
+      <TouchableOpacity activeOpacity={0.9} onPress={() => onOpen(product)} style={{ flex: 1 }}>
+        <View style={styles.discoveryImageWrap}>
+          <Image
+            source={{ uri: product.images?.[0] || getFallbackImage(product.id) }}
+            style={styles.discoveryImage}
+            resizeMode="contain"
+            resizeMethod="resize"
+            fadeDuration={0}
+          />
+          <TouchableOpacity style={styles.discoveryHeart} onPress={() => onWishlist(product)}>
+            <Heart size={14} color={wishlisted ? COLORS.error : '#666'} fill={wishlisted ? COLORS.error : 'none'} />
+          </TouchableOpacity>
+          {product.compare_price > product.price && (
+            <View style={styles.discoveryBadge}><Text style={styles.discoveryBadgeText}>OFFER</Text></View>
+          )}
+        </View>
+        <View style={styles.discoveryInfo}>
+          <Text style={styles.discoveryName} numberOfLines={2}>{product.name}</Text>
+          <View style={styles.discoveryMeta}>
+            <Text style={styles.discoveryPrice}>{formatPrice(product.price)}</Text>
+            <View style={styles.discoveryRating}>
+              <Star size={10} color="#FBBC04" fill="#FBBC04" />
+              <Text style={styles.discoveryRatingText}>{product.rating}</Text>
+            </View>
+          </View>
+          <TouchableOpacity style={styles.discoveryAddBtn} onPress={() => onAdd(product)}>
+            <ShoppingBag size={14} color="#fff" />
+            <Text style={styles.discoveryAddText}>Add to Cart</Text>
+          </TouchableOpacity>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+});
+
 // ProductCard MUST be outside the parent component to prevent re-mount shaking
 const ProductCard = ({ product, style, onPress, onWishlist, wishlisted, fmt }) => (
   <View style={[styles.productCard, style]} {...(Platform.OS === 'web' ? { dataSet: { hover: 'true' } } : {})}>
@@ -95,6 +146,8 @@ const ProductCard = ({ product, style, onPress, onWishlist, wishlisted, fmt }) =
           source={{ uri: product.images[0] }}
           style={styles.productImage}
           resizeMode="contain"
+          resizeMethod="resize"
+          fadeDuration={0}
         />
         <TouchableOpacity style={styles.heartBtn} onPress={onWishlist}>
           <Heart size={16} color={wishlisted ? COLORS.error : '#666'} fill={wishlisted ? COLORS.error : 'none'} />
@@ -120,6 +173,7 @@ export default function HomeScreen({ navigation }) {
   const { profile, user } = useAuth();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const openProduct = useCallback((product) => navigation.navigate('ProductDetails', { product }), [navigation]);
   const { t } = useLanguage();
 
   const [categories, setCategories] = useState([]);
@@ -133,6 +187,8 @@ export default function HomeScreen({ navigation }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [activeBannerIndex, setActiveBannerIndex] = useState(0);
+  const [discoveryLimit, setDiscoveryLimit] = useState(DISCOVERY_BATCH_SIZE);
+  const freshCatalogLoaded = React.useRef(false);
 
   const { width } = useWindowDimensions();
 
@@ -215,19 +271,41 @@ export default function HomeScreen({ navigation }) {
 
       setFeaturedProducts(dbProducts.filter(p => p.is_featured));
       setAllProducts(dbProducts);
+      freshCatalogLoaded.current = true;
+      // Render fresh data immediately. Persist the public catalog in the background.
+      AsyncStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({
+        savedAt: Date.now(), categories: cats || [], banners: dbBanners.length < 2
+          ? [...dbBanners, ...DEFAULT_BANNERS.slice(dbBanners.length)] : dbBanners,
+        offers: allBanners.filter(b => b.type === 'offer'), products: dbProducts,
+      })).catch(() => {});
 
     } catch (err) {
       productLogger.error('Failed to fetch products and categories', err);
-      setCategories([]);
-      setFeaturedProducts([]);
-      setAllProducts([]);
+      // Keep any cached catalog visible when the connection is unavailable.
     } finally {
       setRefreshing(false);
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem(CATALOG_CACHE_KEY).then((stored) => {
+      if (!active || freshCatalogLoaded.current || !stored) return;
+      const cache = JSON.parse(stored);
+      if (!Array.isArray(cache.products) || !Array.isArray(cache.categories) ||
+          !Array.isArray(cache.banners) || !Array.isArray(cache.offers) ||
+          !Number.isFinite(cache.savedAt) || Date.now() - cache.savedAt > CATALOG_CACHE_MAX_AGE) return;
+      setCategories(cache.categories);
+      setBanners(cache.banners);
+      setOffers(cache.offers);
+      setAllProducts(cache.products);
+      setFeaturedProducts(cache.products.filter(p => p.is_featured));
+      setLoading(false);
+    }).catch(() => {});
+    fetchData();
+    return () => { active = false; };
+  }, [fetchData]);
 
   // Load recently viewed on mount and when screen is focused
   useEffect(() => {
@@ -276,7 +354,9 @@ export default function HomeScreen({ navigation }) {
   }, [fetchData]);
 
   const isDesktop = Platform.OS === 'web' && width >= 768;
-  const desktopContainerWidth = Math.min(width, 1280) - (isDesktop ? 48 : 32);
+  const { contentWidth: desktopContainerWidth, productColumns } = getWebLayout(width);
+  const desktopCardWidth = webColumnWidth(productColumns);
+  const offerColumns = Math.max(3, Math.min(5, Math.floor((desktopContainerWidth + 16) / 216)));
   const bannerWidth = isDesktop
     ? Math.max(340, Math.floor((desktopContainerWidth - 16) / 2))
     : width - SIZES.md * 2;
@@ -348,14 +428,23 @@ export default function HomeScreen({ navigation }) {
   // Update pagination dots on manual scroll
   const handleBannerScroll = (event) => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
-    const BANNER_WIDTH = Dimensions.get('window').width - SIZES.md * 2 + 16;
-    const index = Math.round(scrollPosition / BANNER_WIDTH);
+    const interval = isDesktop ? bannerSnapInterval : width - SIZES.md * 2 + 16;
+    const index = Math.round(scrollPosition / interval) * (isDesktop ? 2 : 1);
     if (index >= 0 && index < banners.length) {
       setActiveBannerIndex(index);
     }
   };
 
-  const fmt = (n) => `RWF ${Number(n).toLocaleString()}`;
+  const handlePageScroll = useCallback(({ nativeEvent }) => {
+    if (Platform.OS === 'web') return;
+    const { layoutMeasurement, contentOffset, contentSize } = nativeEvent;
+    const remaining = contentSize.height - layoutMeasurement.height - contentOffset.y;
+    if (remaining < 700) {
+      setDiscoveryLimit(limit => Math.min(limit + DISCOVERY_BATCH_SIZE, 40));
+    }
+  }, []);
+
+  const fmt = formatPrice;
 
   // ProductCard is now defined outside this component — no re-mount shaking
 
@@ -410,6 +499,8 @@ export default function HomeScreen({ navigation }) {
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView
         ref={scrollRef}
+        onScroll={handlePageScroll}
+        scrollEventThrottle={100}
         showsVerticalScrollIndicator={false}
         style={{ flex: 1, width: '100%' }}
         contentContainerStyle={{
@@ -477,8 +568,26 @@ export default function HomeScreen({ navigation }) {
             </>
           )}
 
+          {Platform.OS === 'web' && (
+            <View style={styles.appDownloadBanner}>
+              <View style={styles.appDownloadCopy}>
+                <Text style={styles.appDownloadTitle}>Shop on Android</Text>
+                <Text style={styles.appDownloadSubtitle}>Download the latest Open Field Electronics app.</Text>
+              </View>
+              <TouchableOpacity
+                accessibilityRole="link"
+                accessibilityLabel="Download Android APK"
+                style={styles.appDownloadButton}
+                onPress={() => Linking.openURL(`${window.location.origin}${ANDROID_APK_URL}`).catch(() => {})}
+              >
+                <Download size={16} color="#FFFFFF" />
+                <Text style={styles.appDownloadButtonText}>Download APK</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
           {showRebrand && (
-            <View style={styles.rebrandBanner}>
+            <View style={[styles.rebrandBanner, isDesktop && { marginHorizontal: 0 }]}>
               <View style={styles.rebrandIcon}>
                 <Sparkles size={18} color="#2563EB" />
               </View>
@@ -499,7 +608,7 @@ export default function HomeScreen({ navigation }) {
                 ref={bannerScrollRef}
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingHorizontal: SIZES.md }}
+                contentContainerStyle={{ paddingHorizontal: isDesktop ? 0 : SIZES.md }}
                 snapToInterval={bannerSnapInterval}
                 snapToAlignment={isDesktop ? "start" : "center"}
                 decelerationRate="fast"
@@ -583,7 +692,7 @@ export default function HomeScreen({ navigation }) {
           {/* Special Offers — from DB */}
           {offers.length > 0 && (
             <View style={styles.offersSection}>
-              <View style={styles.sectionHeader}>
+              <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
                 <View style={styles.sectionTitleRow}>
                   <Flame size={22} color="#EF4444" fill="#EF4444" />
                   <Text style={styles.sectionTitle}>Special Offers</Text>
@@ -594,13 +703,13 @@ export default function HomeScreen({ navigation }) {
               </View>
               {/* Desktop: full-width responsive grid */}
               {isDesktop ? (
-                <View style={styles.offersDesktopGrid}>
+                <View style={[styles.offersDesktopGrid, { paddingHorizontal: 0 }]}>
                   {offers.map((offer) => (
                     <TouchableOpacity
                       key={offer.id}
                       style={[
                         styles.offerCardDesktop,
-                        { backgroundColor: offer.color },
+                        { backgroundColor: offer.color, width: webColumnWidth(offerColumns), flex: 0, minWidth: 0, maxWidth: '100%' },
                       ]}
                       activeOpacity={0.9}
                       onPress={() => {
@@ -691,7 +800,7 @@ export default function HomeScreen({ navigation }) {
 
 
           {/* Categories */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>{t('home.categories')}</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search', { category: activeCategory !== 'all' ? activeCategory : null })}>
               <Text style={styles.seeAll}>{t('home.viewAll')}</Text>
@@ -791,7 +900,7 @@ export default function HomeScreen({ navigation }) {
           )}
 
           {/* Products Section */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>
               {searchQuery ? `${t('common.search')} "${searchQuery}"` : (activeCategory === 'all' ? t('home.featured') : (categories.find(c => c.id === activeCategory)?.name || '') + ' Products')}
             </Text>
@@ -801,7 +910,7 @@ export default function HomeScreen({ navigation }) {
               </TouchableOpacity>
             )}
           </View>
-          <ScrollView horizontal={!searchQuery} showsHorizontalScrollIndicator={false} contentContainerStyle={searchQuery ? styles.searchResultGrid : styles.hScroll}>
+          <ScrollView horizontal={!searchQuery} showsHorizontalScrollIndicator={false} contentContainerStyle={[searchQuery ? styles.searchResultGrid : styles.hScroll, isDesktop && { paddingHorizontal: 0 }]}>
             {(() => {
               const query = searchQuery.toLowerCase();
               const filtered = allProducts.filter(p =>
@@ -823,7 +932,7 @@ export default function HomeScreen({ navigation }) {
                   <ProductCard
                     key={p.id}
                     product={p}
-                    style={[styles.searchResultCard, isDesktop ? { width: 'calc(25% - 12px)' } : { width: '48.5%' }]}
+                    style={[styles.searchResultCard, isDesktop ? { width: desktopCardWidth } : { width: '48.5%' }]}
                     onPress={() => navigation.navigate('ProductDetails', { product: p })}
                     onWishlist={() => toggleWishlist(p)}
                     wishlisted={isInWishlist(p.id)}
@@ -850,7 +959,7 @@ export default function HomeScreen({ navigation }) {
 
 
           {/* Live Support Help Section */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>Need Help?</Text>
           </View>
           <TouchableOpacity
@@ -872,58 +981,39 @@ export default function HomeScreen({ navigation }) {
           </TouchableOpacity>
 
           {/* Discovery Grid — 30+ Cards */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>Discover Electronics</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search')}>
               <Text style={styles.seeAll}>View all 50+ items</Text>
             </TouchableOpacity>
           </View>
-          <View style={[styles.discoveryGrid, isDesktop ? { gap: 16, justifyContent: 'flex-start' } : { gap: 10, justifyContent: 'space-between' }]}>
-            {allProducts.slice(0, 40).map((p) => (
-              <View key={p.id} style={[styles.discoveryCard, isDesktop ? { width: 'calc(25% - 12px)' } : (Platform.OS === 'web' ? { width: 'calc(50% - 5px)' } : { width: '48.5%' })]} {...(Platform.OS === 'web' ? { dataSet: { hover: 'true' } } : {})}>
-                <TouchableOpacity
-                  activeOpacity={0.9}
-                  onPress={() => navigation.navigate('ProductDetails', { product: p })}
-                  style={{ flex: 1 }}
-                >
-                  <View style={styles.discoveryImageWrap}>
-                    <Image
-                      source={{ uri: (p.images && p.images[0]) || getFallbackImage(p.id) }}
-                      style={styles.discoveryImage}
-                      resizeMode="contain"
-                    />
-                    <TouchableOpacity style={styles.discoveryHeart} onPress={() => toggleWishlist(p)}>
-                      <Heart size={14} color={isInWishlist(p.id) ? COLORS.error : '#666'} fill={isInWishlist(p.id) ? COLORS.error : 'none'} />
-                    </TouchableOpacity>
-                    {p.compare_price > p.price && (
-                      <View style={styles.discoveryBadge}>
-                        <Text style={styles.discoveryBadgeText}>OFFER</Text>
-                      </View>
-                    )}
-                  </View>
-                  <View style={styles.discoveryInfo}>
-                    <Text style={styles.discoveryName} numberOfLines={2}>{p.name}</Text>
-                    <View style={styles.discoveryMeta}>
-                      <Text style={styles.discoveryPrice}>{fmt(p.price)}</Text>
-                      <View style={styles.discoveryRating}>
-                        <Star size={10} color="#FBBC04" fill="#FBBC04" />
-                        <Text style={styles.discoveryRatingText}>{p.rating}</Text>
-                      </View>
-                    </View>
-                    <TouchableOpacity style={styles.discoveryAddBtn} onPress={() => addToCart(p)}>
-                      <ShoppingBag size={14} color="#fff" />
-                      <Text style={styles.discoveryAddText}>Add to Cart</Text>
-                    </TouchableOpacity>
-                  </View>
-                </TouchableOpacity>
-              </View>
+          <View style={[styles.discoveryGrid, isDesktop ? { gap: 16, justifyContent: 'flex-start', paddingHorizontal: 0 } : { gap: 10, justifyContent: 'space-between' }]}>
+            {allProducts.slice(0, isDesktop ? 40 : discoveryLimit).map((p) => (
+              <DiscoveryCard
+                key={p.id}
+                product={p}
+                width={isDesktop ? desktopCardWidth : (Platform.OS === 'web' ? 'calc(50% - 5px)' : '48.5%')}
+                wishlisted={isInWishlist(p.id)}
+                onOpen={openProduct}
+                onWishlist={toggleWishlist}
+                onAdd={addToCart}
+              />
             ))}
           </View>
+
+          {!isDesktop && discoveryLimit < Math.min(allProducts.length, 40) && (
+            <TouchableOpacity
+              style={{ alignSelf: 'center', padding: 14, marginBottom: 16 }}
+              onPress={() => setDiscoveryLimit(limit => Math.min(limit + DISCOVERY_BATCH_SIZE, 40))}
+            >
+              <Text style={styles.seeAll}>Show more products</Text>
+            </TouchableOpacity>
+          )}
 
           {/* Recently Viewed by You */}
           {!searchQuery && recentlyViewed.length > 0 && (
             <View style={styles.sectionContainer}>
-              <View style={styles.sectionHeader}>
+              <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
                 <Text style={styles.sectionTitle}>Recently Viewed</Text>
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>
@@ -950,6 +1040,19 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  appDownloadBanner: {
+    flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 12,
+    margin: 12, padding: 14, borderRadius: 14, backgroundColor: '#EFF6FF',
+    borderWidth: 1, borderColor: '#BFDBFE',
+  },
+  appDownloadCopy: { flex: 1, minWidth: 150, gap: 3 },
+  appDownloadTitle: { fontSize: 16, fontWeight: '800', color: '#1E3A8A' },
+  appDownloadSubtitle: { fontSize: 12, color: '#475569' },
+  appDownloadButton: {
+    flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14,
+    paddingVertical: 10, borderRadius: 10, backgroundColor: '#2563EB',
+  },
+  appDownloadButtonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 13 },
   container: { flex: 1, backgroundColor: '#F8FAFC' },
   headerLogoBtn: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 6 },
   headerLogo: { width: 150, height: 55 },
