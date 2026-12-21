@@ -19,6 +19,8 @@ import VendorsPage from './pages/VendorsPage';
 import ReviewsPage from './pages/ReviewsPage';
 import SettingsPage from './pages/SettingsPage';
 import SupportPage from './pages/SupportPage';
+import ServicesPage from './pages/ServicesPage';
+import GuidesPage from './pages/GuidesPage';
 import CategoriesPage from './pages/CategoriesPage';
 import SuppliersPage from './pages/SuppliersPage';
 import BannersPage from './pages/BannersPage';
@@ -59,6 +61,8 @@ const NAV_ITEMS = [
   { path: '/suppliers', icon: Handshake, label: 'Suppliers' },
   { path: '/users', icon: Users, label: 'Users' },
   { path: '/reviews', icon: Star, label: 'Reviews' },
+  { path: '/guides', icon: Tag, label: 'Learning guides' },
+  { path: '/services', icon: Handshake, label: 'Technical services' },
   { path: '/support', icon: MessageCircle, label: 'Support' },
   { path: '/notifications', icon: Bell, label: 'Notifications' },
   { path: '/settings', icon: Settings, label: 'Settings' },
@@ -213,6 +217,8 @@ function AppInner({ user, onLogout }) {
               <Route path="/users" element={<UsersPage />} />
               <Route path="/reviews" element={<ReviewsPage />} />
               <Route path="/banners" element={<BannersPage />} />
+              <Route path="/guides" element={<GuidesPage />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/support" element={<SupportPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
