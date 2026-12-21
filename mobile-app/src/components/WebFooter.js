@@ -164,6 +164,25 @@ export function CompactFooter({ navigation }) {
         ] },
     ];
 
+    if (narrow) {
+        return (
+            <View style={compactStyles.footer}>
+                <View style={compactStyles.mobileInner}>
+                    <Text style={compactStyles.mobileBrand}>Open Field Electronics</Text>
+                    <View style={compactStyles.mobileLinks}>
+                        {groups[1].links.map(link => (
+                            <TouchableOpacity key={link.route} accessibilityRole="link"
+                                onPress={() => navigation?.navigate(link.route)} style={compactStyles.mobileLink}>
+                                <Text style={compactStyles.mobileLinkText}>{link.label}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                    <Text style={compactStyles.mobileCopyright}>© {new Date().getFullYear()} Open Field Electronics</Text>
+                </View>
+            </View>
+        );
+    }
+
     return (
         <View style={compactStyles.footer}>
             <View style={[compactStyles.container, { paddingHorizontal: narrow ? 20 : 32 }]}>
@@ -195,6 +214,12 @@ export function CompactFooter({ navigation }) {
 }
 
 const compactStyles = StyleSheet.create({
+    mobileInner: { paddingHorizontal: 16, paddingVertical: 10, gap: 2 },
+    mobileBrand: { color: '#F8FAFC', fontSize: 14, fontWeight: '700' },
+    mobileLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+    mobileLink: { paddingVertical: 6 },
+    mobileLinkText: { color: '#CBD5E1', fontSize: 12 },
+    mobileCopyright: { color: '#94A3B8', fontSize: 11, lineHeight: 16 },
     footer: {
         width: '100%',
         marginTop: 'auto',
