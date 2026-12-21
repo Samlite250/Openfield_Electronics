@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, ScrollView, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { Wrench, ClipboardList, Package, Plus, RefreshCw, CalendarDays, UserRound, ShieldCheck, BookOpen, Check, CircleHelp } from 'lucide-react-native';
+import { FeatureHero, FeatureTabs, FeatureButton, Field, StatusPill, featureStyles as f, blue, muted, line } from '../components/FeatureUI';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +12,8 @@ const types = ['Installation', 'Configuration', 'Repair', 'Maintenance', 'Traini
 
 export default function ServicesScreen({ navigation, route }) {
   const { user } = useAuth();
+  const { width } = useWindowDimensions();
+  const wide = width >= 850;
   const initial = route.params || {};
   const [tab, setTab] = useState((initial.device || initial.type) ? 'Request' : 'My requests');
   const [type, setType] = useState(initial.type || types[0]);
@@ -80,77 +84,90 @@ export default function ServicesScreen({ navigation, route }) {
     load();
   }
 
+  const tabs = [{label:'My requests',icon:ClipboardList},{label:'Request',icon:Plus},{label:'My devices',icon:Package}];
+  const progress = ['Submitted','Assigned','Scheduled','In progress','Completed'];
   return <WebLayoutWrapper navigation={navigation} childScroll showFooter={false} showTrustBadges={false}>
-    <SafeAreaView style={s.root}>
-      <View style={s.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}><Text style={s.link}>‹ Back</Text></TouchableOpacity>
-        <Text style={s.title}>Technical services</Text>
-      </View>
-      {!user ? <View style={s.card}><Text>Sign in to request and track services.</Text><TouchableOpacity style={s.button} onPress={() => navigation.navigate('Login', { returnTo: 'Services' })}><Text style={s.white}>Sign in</Text></TouchableOpacity></View> :
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        <View style={s.row}>{['My requests', 'Request', 'My devices'].map(t => <TouchableOpacity key={t} onPress={() => { setTab(t); setError(''); }} style={[s.chip, tab === t && s.selected]}><Text style={tab === t && s.white}>{t}</Text></TouchableOpacity>)}</View>
-        {!!error && <Text style={s.error}>{error}</Text>}
-        <TouchableOpacity onPress={load}><Text style={s.link}>Refresh records</Text></TouchableOpacity>
-        {loading && <ActivityIndicator />}
-        {tab === 'Request' && <View style={s.card}>
-          <Text style={s.heading}>Request a service</Text>
-          <Text>Service type</Text>
-          <View style={s.row}>{types.map(t => <TouchableOpacity key={t} onPress={() => setType(t)} style={[s.chip, type === t && s.selected]}><Text style={type === t && s.white}>{t}</Text></TouchableOpacity>)}</View>
-          <TextInput style={s.input} placeholder="Device or product name" value={device} onChangeText={setDevice} />
-          <TextInput style={[s.input, s.multiline]} placeholder="Describe what you need" value={description} onChangeText={setDescription} multiline />
-          <TextInput style={s.input} placeholder="Preferred date (YYYY-MM-DD, optional)" value={date} onChangeText={setDate} />
-          <TouchableOpacity style={s.button} disabled={busy} onPress={submit}><Text style={s.white}>{busy ? 'Submitting…' : 'Submit request'}</Text></TouchableOpacity>
-        </View>}
-        {tab === 'My requests' && <>
-          {!loading && !requests.length && <Text>No service requests yet.</Text>}
-          <TouchableOpacity style={s.button} onPress={() => setTab('Request')}><Text style={s.white}>New request</Text></TouchableOpacity>
-          {requests.map(r => <View key={r.id} style={s.card}>
-            <Text style={s.heading}>{r.service_type} · {r.device_name}</Text>
-            <Text style={s.link}>{r.status}</Text>
-            {r.status !== 'Cancelled' && <Text>{['Submitted','Assigned','Scheduled','In progress','Completed'].map((step, index, steps) => (index <= steps.indexOf(r.status) ? '● ' : '○ ') + step).join('  ›  ')}</Text>}
-            <Text>{r.description}</Text>
-            <Text>Submitted {new Date(r.created_at).toLocaleDateString()}</Text>
-            {!!r.technicians?.name && <Text>Technician: {r.technicians.name}</Text>}
-            {!!r.appointment_date && <Text>Appointment: {r.appointment_date}</Text>}
-            {r.quote_amount != null && <Text>Estimated cost: {r.quote_amount} RWF</Text>}
-            {r.status === 'Completed' && (r.rating ? <Text>Rating: {r.rating}/5</Text> : <>
-              <Text>Rate this service</Text>
-              <View style={s.row}>{[1,2,3,4,5].map(n => <TouchableOpacity key={n} style={[s.chip, rating[r.id] === n && s.selected]} onPress={() => setRating({ ...rating, [r.id]: n })}><Text style={rating[r.id] === n && s.white}>{n}</Text></TouchableOpacity>)}</View>
-              <TextInput style={s.input} placeholder="Feedback (optional)" value={feedback[r.id] || ''} onChangeText={v => setFeedback({ ...feedback, [r.id]: v })} />
-              <TouchableOpacity style={s.button} disabled={busy} onPress={() => saveFeedback(r.id)}><Text style={s.white}>Save feedback</Text></TouchableOpacity>
-            </>)}
-          </View>)}
+    <SafeAreaView style={f.root} edges={['top']}>
+      <ScrollView contentContainerStyle={f.content} keyboardShouldPersistTaps="handled">
+        <FeatureHero navigation={navigation} eyebrow="After-sales care" title="Technical services" description="Request expert assistance, follow your service progress and keep your device records in one place." icon={Wrench} />
+        {!user ? <View style={f.card}>
+          <Text style={f.heading}>Your service workspace</Text><Text style={f.body}>Sign in to request assistance and view your devices.</Text>
+          <FeatureButton onPress={() => navigation.navigate('Login', { returnTo: 'Services' })}>Sign in</FeatureButton>
+        </View> : <>
+          <View style={f.row}>
+            <FeatureTabs items={tabs} value={tab} onChange={t => { setTab(t); setError(''); }} />
+            <TouchableOpacity accessibilityRole="button" onPress={load} style={local.refresh}><RefreshCw size={15} color={blue} /><Text style={f.link}>Refresh</Text></TouchableOpacity>
+          </View>
+          {!!error && <Text accessibilityRole="alert" style={f.error}>{error}</Text>}
+          {loading && <ActivityIndicator color={blue} />}
+          {tab === 'Request' && <View style={f.card}>
+            <Text style={f.heading}>Request a service</Text>
+            <Text style={f.body}>Tell us what your device needs. The team can then arrange the next step.</Text>
+            <Text style={f.label}>SERVICE TYPE</Text>
+            <View style={f.row}>{types.map(t => <TouchableOpacity key={t} accessibilityRole="button" accessibilityState={{selected:type === t}} onPress={() => setType(t)} style={[f.choice, type === t && f.choiceActive]}><Text style={[f.choiceText, type === t && {color:blue}]}>{t}</Text></TouchableOpacity>)}</View>
+            <View style={f.divider} />
+            <Field label="Device or product" placeholder="e.g. Samsung Galaxy phone" value={device} onChangeText={setDevice} />
+            <Field label="What do you need?" placeholder="Describe the assistance you need" value={description} onChangeText={setDescription} multiline />
+            <Field label="Preferred date" hint="Optional · YYYY-MM-DD" placeholder="2026-12-30" value={date} onChangeText={setDate} />
+            <FeatureButton icon={Plus} disabled={busy} onPress={submit}>{busy ? 'Submitting…' : 'Submit request'}</FeatureButton>
+          </View>}
+          {tab === 'My requests' && <>
+            <View style={local.sectionHead}><View><Text style={f.heading}>Service history</Text><Text style={f.body}>Track appointments and updates from the team.</Text></View>
+              <FeatureButton icon={Plus} onPress={() => setTab('Request')}>New request</FeatureButton>
+            </View>
+            {!loading && !requests.length && <View style={f.empty}><CircleHelp size={34} color={blue} /><Text style={f.subheading}>No requests yet</Text><Text style={f.body}>Your submitted requests will appear here.</Text></View>}
+            <View style={wide && local.grid}>{requests.map(r => <View key={r.id} style={[f.card, wide && local.gridItem]}>
+              <View style={local.sectionHead}><View style={local.iconBox}><Wrench size={20} color={blue} /></View><StatusPill>{r.status}</StatusPill></View>
+              <View><Text style={f.subheading}>{r.service_type}</Text><Text style={f.heading}>{r.device_name}</Text></View>
+              <Text style={f.body}>{r.description}</Text>
+              <View style={f.divider} />
+              {r.status !== 'Cancelled' && <View style={local.progress}>{progress.map((step, index) => {
+                const reached = index <= progress.indexOf(r.status);
+                return <View key={step} style={local.step}><View style={[local.stepDot,reached && {backgroundColor:blue}]}>{reached && <Check size={10} color="#fff" />}</View><Text style={[local.stepText,reached && {color:blue}]}>{step}</Text></View>;
+              })}</View>}
+              <View style={local.meta}><CalendarDays size={15} color={muted} /><Text style={f.body}>Submitted {new Date(r.created_at).toLocaleDateString()}</Text></View>
+              {!!r.technicians?.name && <View style={local.meta}><UserRound size={15} color={muted} /><Text style={f.body}>{r.technicians.name}</Text></View>}
+              {!!r.appointment_date && <Text style={f.body}>Appointment · {r.appointment_date}</Text>}
+              {r.quote_amount != null && <Text style={f.subheading}>Estimated cost · RWF {Number(r.quote_amount).toLocaleString()}</Text>}
+              {r.status === 'Completed' && (r.rating ? <Text style={f.body}>Your rating · {r.rating}/5</Text> : <>
+                <Text style={f.subheading}>Rate your experience</Text>
+                <View style={f.row}>{[1,2,3,4,5].map(n => <TouchableOpacity key={n} accessibilityRole="button" onPress={() => setRating({...rating,[r.id]:n})} style={[f.choice,rating[r.id] === n && f.choiceActive]}><Text style={f.choiceText}>{n}</Text></TouchableOpacity>)}</View>
+                <Field label="Feedback" placeholder="Optional comments" value={feedback[r.id] || ''} onChangeText={v => setFeedback({...feedback,[r.id]:v})} />
+                <FeatureButton disabled={busy} onPress={() => saveFeedback(r.id)}>Save feedback</FeatureButton>
+              </>)}
+            </View>)}</View>
+          </>}
+          {tab === 'My devices' && <>
+            <View><Text style={f.heading}>Purchased devices</Text><Text style={f.body}>Review your delivered purchases and available warranty details.</Text></View>
+            {!loading && !devices.length && <View style={f.empty}><Package size={34} color={blue} /><Text style={f.subheading}>No delivered devices yet</Text><Text style={f.body}>Delivered purchases will appear here.</Text></View>}
+            <View style={wide && local.grid}>{devices.map(d => <View key={d.id} style={[f.card,wide && local.gridItem]}>
+              <View style={local.iconBox}><Package size={20} color={blue} /></View>
+              <Text style={f.heading}>{d.product_name}</Text>
+              <Text style={f.body}>Purchased {new Date(d.purchased).toLocaleDateString()} · Qty {d.quantity}</Text>
+              <View style={f.divider} />
+              <View style={local.meta}><ShieldCheck size={18} color={blue} /><Text style={f.subheading}>Warranty coverage</Text></View>
+              <Text style={f.body}>{d.products?.warranty || 'Contact the store for coverage details.'}</Text>
+              {d.products?.warranty_months > 0 && <Text style={f.body}>Estimated end: {(() => { const end = new Date(d.purchased); end.setMonth(end.getMonth() + Number(d.products.warranty_months)); return end.toLocaleDateString(); })()} · Confirm with the store</Text>}
+              <FeatureButton secondary icon={ShieldCheck} onPress={() => { setDevice(d.product_name); setLink({device:d.product_name,orderId:d.order_id,productId:d.product_id}); setType('Warranty claim'); setTab('Request'); setError(''); }}>Request warranty support</FeatureButton>
+            </View>)}</View>
+          </>}
+          <TouchableOpacity accessibilityRole="button" onPress={() => navigation.navigate('Learning')} style={local.learn}><BookOpen size={19} color={blue} /><Text style={f.link}>Explore the learning centre</Text></TouchableOpacity>
         </>}
-        {tab === 'My devices' && <>
-          {!loading && !devices.length && <Text>Delivered purchases will appear here.</Text>}
-          {devices.map(d => <View key={d.id} style={s.card}>
-            <Text style={s.heading}>{d.product_name}</Text>
-            <Text>Purchased {new Date(d.purchased).toLocaleDateString()} · Qty {d.quantity}</Text>
-            <Text>Catalog warranty: {d.products?.warranty || 'Contact the store for coverage details'}</Text>
-            {d.products?.warranty_months > 0 && <Text>Estimated warranty end: {(() => { const end = new Date(d.purchased); end.setMonth(end.getMonth() + Number(d.products.warranty_months)); return end.toLocaleDateString(); })()} (confirm coverage with the store)</Text>}
-            <TouchableOpacity style={s.button} onPress={() => { setDevice(d.product_name); setLink({device: d.product_name, orderId: d.order_id, productId: d.product_id}); setType('Warranty claim'); setTab('Request'); setError(''); }}><Text style={s.white}>Request warranty support</Text></TouchableOpacity>
-          </View>)}
-        </>}
-        <TouchableOpacity onPress={() => navigation.navigate('Learning')}><Text style={s.link}>Browse learning guides</Text></TouchableOpacity>
-      </ScrollView>}
+      </ScrollView>
     </SafeAreaView>
   </WebLayoutWrapper>;
 }
 
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F8FAFC' },
-  header: { padding: 16, gap: 8, backgroundColor: '#fff' },
-  title: { fontSize: 24, fontWeight: '800', color: '#172033' },
-  heading: { fontSize: 18, fontWeight: '700', color: '#172033' },
-  content: { padding: 16, gap: 14, alignSelf: 'center', width: '100%', maxWidth: 850 },
-  card: { padding: 16, gap: 12, backgroundColor: '#fff', borderRadius: 14, margin: 4 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 9, paddingHorizontal: 13, borderRadius: 18, backgroundColor: '#E2E8F0' },
-  selected: { backgroundColor: '#2563EB' },
-  input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, padding: 12, backgroundColor: '#fff', color: '#172033' },
-  multiline: { minHeight: 90, textAlignVertical: 'top' },
-  button: { padding: 13, borderRadius: 10, backgroundColor: '#2563EB', alignItems: 'center' },
-  white: { color: '#fff', fontWeight: '700' },
-  link: { color: '#1D4ED8', fontWeight: '700' },
-  error: { color: '#B91C1C' }
+const local = StyleSheet.create({
+  sectionHead: {flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:12},
+  refresh: {flexDirection:'row',alignItems:'center',gap:6,padding:10},
+  grid: {flexDirection:'row',flexWrap:'wrap',gap:14},
+  gridItem: {width:'48.8%',flexGrow:1},
+  iconBox: {width:42,height:42,borderRadius:12,backgroundColor:'#EAF1FF',alignItems:'center',justifyContent:'center'},
+  meta: {flexDirection:'row',alignItems:'center',gap:8},
+  progress: {flexDirection:'row',flexWrap:'wrap',gap:10},
+  step: {flexDirection:'row',alignItems:'center',gap:5},
+  stepDot: {width:15,height:15,borderRadius:8,borderWidth:1,borderColor:line,alignItems:'center',justifyContent:'center'},
+  stepText: {fontSize:11,fontWeight:'700',color:muted},
+  learn: {flexDirection:'row',alignItems:'center',gap:10,padding:14,backgroundColor:'#EAF1FF',borderRadius:14}
 });
