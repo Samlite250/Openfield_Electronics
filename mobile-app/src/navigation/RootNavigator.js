@@ -38,6 +38,9 @@ import EditProfileScreen from '../screens/EditProfileScreen';
 import ChatSupportScreen from '../screens/ChatSupportScreen';
 import LicensesScreen from '../screens/LicensesScreen';
 import OrderReviewScreen from '../screens/OrderReviewScreen';
+import ServicesScreen from '../screens/ServicesScreen';
+import LearningScreen from '../screens/LearningScreen';
+import CompareScreen from '../screens/CompareScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -209,6 +212,9 @@ function AppStack() {
       <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="ChatSupport" component={ChatSupportScreen} />
       <Stack.Screen name="Licenses" component={LicensesScreen} />
+      <Stack.Screen name="Services" component={ServicesScreen} />
+      <Stack.Screen name="Learning" component={LearningScreen} />
+      <Stack.Screen name="Compare" component={CompareScreen} />
 
       {/* Auth screens accessible to guests when checking out or signing in */}
       <Stack.Screen name="Login" component={LoginScreen} />
