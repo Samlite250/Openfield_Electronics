@@ -1,15 +1,22 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Path } from 'react-native-svg';
 
-const query = encodeURIComponent('Open Field Electronics');
-const playListing = process.env.EXPO_PUBLIC_GOOGLE_PLAY_URL;
-const appleListing = process.env.EXPO_PUBLIC_APP_STORE_URL;
+const APK_URL = '/downloads/OpenFieldElectronics-v6.apk';
 const stores = [
-  { name: 'Google Play', url: playListing || 'https://play.google.com/store/search?q=' + query + '&c=apps', caption: playListing ? 'Visit Google Play' : 'Search Google Play', kind: 'play' },
-  { name: 'App Store', url: appleListing || 'https://apps.apple.com/us/iphone/search?term=' + query, caption: appleListing ? 'Visit the App Store' : 'Search the App Store', kind: 'apple' }
+  { name: 'Google Play', kind: 'play' },
+  { name: 'App Store', kind: 'apple' }
 ];
+
+function downloadApk() {
+  const link = document.createElement('a');
+  link.href = APK_URL;
+  link.download = 'OpenFieldElectronics-v6.apk';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
 
 function GooglePlayMark() {
   return <Svg width={31} height={34} viewBox="0 0 48 48" accessibilityElementsHidden>
@@ -21,23 +28,28 @@ function GooglePlayMark() {
 }
 
 export default function StoreLinks() {
-  return <View style={s.banner}>
+  const { width } = useWindowDimensions();
+  const narrow = width < 560;
+  return <View style={[s.banner, narrow && s.bannerNarrow]}>
     <View style={s.copy}><Text style={s.title}>Open Field Electronics on mobile</Text>
-      <Text style={s.subtitle}>Explore the app stores from your desktop.</Text></View>
-    <View style={s.links}>{stores.map(store => <TouchableOpacity key={store.kind} accessibilityRole="link"
-      accessibilityLabel={store.caption} onPress={() => Linking.openURL(store.url).catch(() => {})} style={s.badge}>
+      <Text style={s.subtitle}>Both buttons download the Android APK. iPhone and iPad cannot install APK files.</Text></View>
+    <View style={[s.links, narrow && s.linksNarrow]}>{stores.map(store => <TouchableOpacity key={store.kind} accessibilityRole="link"
+      accessibilityLabel={store.name + ' button, download Android APK'} onPress={downloadApk} style={[s.badge, narrow && s.badgeNarrow]}>
       {store.kind === 'play' ? <GooglePlayMark /> : <Ionicons name="logo-apple" size={32} color="#FFFFFF" />}
-      <View><Text style={s.caption}>{store.caption}</Text><Text style={s.name}>{store.name}</Text></View>
+      <View><Text style={s.caption}>Download Android APK</Text><Text style={s.name}>{store.name}</Text></View>
     </TouchableOpacity>)}</View>
   </View>;
 }
 const s = StyleSheet.create({
   banner:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:14,marginBottom:16,padding:16,borderRadius:16,backgroundColor:'#EFF6FF',borderWidth:1,borderColor:'#C8DAF5'},
-  copy:{flex:1,minWidth:210,gap:3},
+  bannerNarrow:{flexDirection:'column',alignItems:'stretch',marginHorizontal:12},
+  copy:{flex:1,minWidth:160,gap:3},
   title:{fontSize:17,fontWeight:'800',color:'#18365E'},
   subtitle:{fontSize:13,color:'#4B6079'},
   links:{flexDirection:'row',flexWrap:'wrap',gap:9},
-  badge:{flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'#101820',borderWidth:1,borderColor:'#344351',borderRadius:10,paddingHorizontal:13,paddingVertical:8,minWidth:153},
+  linksNarrow:{width:'100%'},
+  badgeNarrow:{flexGrow:1,minWidth:125},
+  badge:{flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'#101820',borderWidth:1,borderColor:'#344351',borderRadius:10,paddingHorizontal:13,paddingVertical:8,minWidth:150},
   caption:{fontSize:10,fontWeight:'600',color:'#D9E3EE'},
   name:{fontSize:17,fontWeight:'700',color:'#FFFFFF',lineHeight:21}
 });
