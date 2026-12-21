@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useRoute } from '@react-navigation/native';
 import {
-    View, Text, StyleSheet, TouchableOpacity, TextInput, Image, Platform
+    View, Text, StyleSheet, TouchableOpacity, TextInput, Image, Platform, useWindowDimensions
 } from 'react-native';
 import {
     Search, ShoppingCart, Heart, User, MapPin, Phone, MessageSquare,
@@ -13,8 +13,13 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useLanguage } from '../context/LanguageContext';
 import { COLORS, SHADOWS } from '../constants/theme';
+import { getWebLayout } from '../utils/webLayout';
 
 export default function WebHeader({ navigation, onSearch, activeCategory, onSelectCategory }) {
+    const { width } = useWindowDimensions();
+    const { gutter } = getWebLayout(width);
+    const compact = width < 1100;
+    const iconsOnly = width < 900;
     const { user, profile } = useAuth() || {};
     const { cartItems = [], total = 0 } = useCart() || {};
     const { wishlistItems = [] } = useWishlist() || {};
@@ -92,7 +97,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
         <View style={styles.webHeaderWrapper}>
             {/* ─── 1. Main Brand Header ────────────────────────────────────── */}
             <View style={styles.mainHeader}>
-                <View style={styles.mainHeaderInner}>
+                <View style={[styles.mainHeaderInner, { paddingHorizontal: gutter }, compact && { gap: 12 }]}>
                     {/* Logo */}
                     <TouchableOpacity style={styles.logoGroup} onPress={() => navigation?.navigate('Home')} activeOpacity={0.9}>
                         <Image
@@ -100,7 +105,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                             style={styles.logoImg}
                             resizeMode="contain"
                         />
-                        <Text style={styles.logoTagline}>Rwanda's Premier Tech & Electronics Store</Text>
+                        {!iconsOnly && <Text style={styles.logoTagline}>Rwanda's Premier Tech & Electronics Store</Text>}
                     </TouchableOpacity>
 
                     {/* Central Mega Search Bar */}
@@ -138,14 +143,14 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                             onSubmitEditing={handleSearchSubmit}
                             returnKeyType="search"
                         />
-                        <TouchableOpacity style={styles.megaSearchBtn} onPress={handleSearchSubmit} activeOpacity={0.85}>
+                        <TouchableOpacity style={[styles.megaSearchBtn, compact && { paddingHorizontal: 12 }]} onPress={handleSearchSubmit} activeOpacity={0.85} accessibilityLabel="Search">
                             <Search size={18} color="#FFFFFF" strokeWidth={2.5} />
-                            <Text style={styles.megaSearchBtnText}>Search</Text>
+                            {!compact && <Text style={styles.megaSearchBtnText}>Search</Text>}
                         </TouchableOpacity>
                     </View>
 
                     {/* Header Action Icons */}
-                    <View style={styles.actionRow}>
+                    <View style={[styles.actionRow, compact && { gap: 10 }]}>
                         {/* Language Switcher */}
                         <View style={{ position: 'relative', zIndex: 50, marginRight: 8 }}>
                             <TouchableOpacity style={[styles.langBtn, { paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#F8FAFC', borderRadius: 8, borderWidth: 1, borderColor: '#E2E8F0', height: 42, justifyContent: 'center' }]} onPress={() => setShowLangMenu(!showLangMenu)}>
@@ -179,6 +184,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                         {/* Wishlist Icon */}
                         <TouchableOpacity
                             style={styles.actionItem}
+                            accessibilityLabel="Wishlist"
                             onPress={() => navigation?.navigate('Wishlist')}
                             activeOpacity={0.8}
                         >
@@ -190,12 +196,13 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     </View>
                                 )}
                             </View>
-                            <Text style={styles.actionLabel}>Wishlist</Text>
+                            {!iconsOnly && <Text style={styles.actionLabel}>Wishlist</Text>}
                         </TouchableOpacity>
 
                         {/* Cart Icon */}
                         <TouchableOpacity
                             style={styles.actionItem}
+                            accessibilityLabel="My Cart"
                             onPress={() => navigation?.navigate('Cart')}
                             activeOpacity={0.8}
                         >
@@ -207,15 +214,16 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     </View>
                                 )}
                             </View>
-                            <View style={{ alignItems: 'flex-start' }}>
+                            {!iconsOnly && <View style={{ alignItems: 'flex-start' }}>
                                 <Text style={styles.actionLabel}>My Cart</Text>
                                 <Text style={styles.cartTotalText}>{fmt(total)}</Text>
-                            </View>
+                            </View>}
                         </TouchableOpacity>
 
                         {/* User Account / Sign In */}
                         <TouchableOpacity
-                            style={[styles.accountCardBtn, !user && styles.accountCardBtnGuest]}
+                            style={[styles.accountCardBtn, !user && styles.accountCardBtnGuest, iconsOnly && { paddingHorizontal: 8 }]}
+                            accessibilityLabel={user ? 'My Account' : 'Sign In / Register'}
                             onPress={() => {
                                 if (user) navigation?.navigate('Profile');
                                 else navigation?.navigate('Login', { returnTo: 'Profile' });
@@ -229,15 +237,15 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     <User size={20} color={user ? '#3B82F6' : '#FFFFFF'} strokeWidth={2.2} />
                                 )}
                             </View>
-                            <View style={styles.accountTextGroup}>
+                            {!iconsOnly && <View style={styles.accountTextGroup}>
                                 <Text style={[styles.accountSubText, !user && { color: 'rgba(255,255,255,0.75)' }]}>
                                     {user ? 'Welcome back' : 'Hello, Guest!'}
                                 </Text>
                                 <Text style={[styles.accountMainText, !user && { color: '#FFFFFF' }]}>
                                     {user ? (profile?.full_name || 'My Account') : 'Sign In / Register'}
                                 </Text>
-                            </View>
-                            {!user && <View style={styles.accountArrow}><Text style={styles.accountArrowText}>›</Text></View>}
+                            </View>}
+                            {!user && !iconsOnly && <View style={styles.accountArrow}><Text style={styles.accountArrowText}>›</Text></View>}
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -245,7 +253,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
 
             {/* ─── 3. Header Navbar & Category Strip ───────────────────────── */}
             <View style={styles.categoryStrip}>
-                <View style={styles.categoryStripInner}>
+                <View style={[styles.categoryStripInner, { paddingHorizontal: gutter }, compact && { justifyContent: 'flex-start' }]}>
                     {/* Main Navigation Links (Left) */}
                     <View style={styles.mainNavRow}>
                         {(() => {
@@ -283,7 +291,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                         })}
                     </View>
 
-                    <View style={styles.navDivider} />
+                    {!compact && <View style={styles.navDivider} />}
 
                     {/* Category Filter Pills (Right) */}
                     <View style={styles.navLinksRow}>
@@ -324,7 +332,6 @@ const styles = StyleSheet.create({
         borderBottomColor: '#1E293B',
     },
     topBarInner: {
-        maxWidth: 1280,
         width: '100%',
         alignSelf: 'center',
         paddingHorizontal: 24,
@@ -395,7 +402,6 @@ const styles = StyleSheet.create({
         zIndex: 50, // Prevents dropdowns from sinking behind categoryStrip
     },
     mainHeaderInner: {
-        maxWidth: 1280,
         width: '100%',
         alignSelf: 'center',
         paddingHorizontal: 24,
@@ -411,6 +417,7 @@ const styles = StyleSheet.create({
     // Search
     megaSearchBox: {
         flex: 1,
+        minWidth: 0,
         maxWidth: 620,
         height: 48,
         backgroundColor: '#F8FAFC',
@@ -435,6 +442,7 @@ const styles = StyleSheet.create({
     searchDivider: { width: 1, height: 24, backgroundColor: '#CBD5E1' },
     megaSearchInput: {
         flex: 1,
+        minWidth: 0,
         paddingHorizontal: 14,
         fontSize: 14,
         color: '#0F172A',
@@ -551,7 +559,6 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
     },
     categoryStripInner: {
-        maxWidth: 1280,
         width: '100%',
         alignSelf: 'center',
         paddingHorizontal: 24,

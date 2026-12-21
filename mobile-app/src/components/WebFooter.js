@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, Linking } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, Linking, useWindowDimensions } from 'react-native';
 import { MapPin, Phone, MessageCircle, ChevronRight } from 'lucide-react-native';
 import { supabase } from '../services/supabase';
+import { getWebLayout } from '../utils/webLayout';
 
 export default function WebFooter({ navigation }) {
+    const { width } = useWindowDimensions();
+    const { gutter } = getWebLayout(width);
     const [hotline, setHotline] = useState('+250780112019');
     const [whatsapp, setWhatsapp] = useState('+250780112019');
 
@@ -34,7 +37,7 @@ export default function WebFooter({ navigation }) {
     return (
         <View style={styles.footerWrapper}>
             <View style={styles.accentBar} />
-            <View style={styles.footerInner}>
+            <View style={[styles.footerInner, { paddingHorizontal: gutter }]}>
                 <View style={styles.grid}>
 
                     {/* Brand */}
@@ -107,7 +110,6 @@ const styles = StyleSheet.create({
     },
     accentBar: { height: 2, width: '100%', backgroundColor: '#2563EB' },
     footerInner: {
-        maxWidth: 1180,
         width: '100%',
         alignSelf: 'center',
         paddingHorizontal: 28,

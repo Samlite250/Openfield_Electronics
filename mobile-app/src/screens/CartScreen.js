@@ -453,7 +453,7 @@ const styles = StyleSheet.create({
   // ══ WEB DESKTOP ════════════════════════════════════════════════
   webPage: { flex: 1, backgroundColor: '#F4F6F9' },
   webScrollContent: { paddingVertical: 40, paddingHorizontal: 24, alignItems: 'center' },
-  webInner: { width: '100%', maxWidth: 1200 },
+  webInner: { width: '100%' },
 
   // Page header
   webHeader: {

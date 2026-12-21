@@ -22,6 +22,7 @@ import SkeletonLoader from '../components/SkeletonLoader';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
 import { productLogger } from '../utils/logger';
 import { getRecentlyViewed } from '../utils/recentlyViewed';
+import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 
 
 const CATEGORY_IMAGES = {
@@ -276,7 +277,9 @@ export default function HomeScreen({ navigation }) {
   }, [fetchData]);
 
   const isDesktop = Platform.OS === 'web' && width >= 768;
-  const desktopContainerWidth = Math.min(width, 1280) - (isDesktop ? 48 : 32);
+  const { contentWidth: desktopContainerWidth, productColumns } = getWebLayout(width);
+  const desktopCardWidth = webColumnWidth(productColumns);
+  const offerColumns = Math.max(3, Math.min(5, Math.floor((desktopContainerWidth + 16) / 216)));
   const bannerWidth = isDesktop
     ? Math.max(340, Math.floor((desktopContainerWidth - 16) / 2))
     : width - SIZES.md * 2;
@@ -348,8 +351,8 @@ export default function HomeScreen({ navigation }) {
   // Update pagination dots on manual scroll
   const handleBannerScroll = (event) => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
-    const BANNER_WIDTH = Dimensions.get('window').width - SIZES.md * 2 + 16;
-    const index = Math.round(scrollPosition / BANNER_WIDTH);
+    const interval = isDesktop ? bannerSnapInterval : width - SIZES.md * 2 + 16;
+    const index = Math.round(scrollPosition / interval) * (isDesktop ? 2 : 1);
     if (index >= 0 && index < banners.length) {
       setActiveBannerIndex(index);
     }
@@ -478,7 +481,7 @@ export default function HomeScreen({ navigation }) {
           )}
 
           {showRebrand && (
-            <View style={styles.rebrandBanner}>
+            <View style={[styles.rebrandBanner, isDesktop && { marginHorizontal: 0 }]}>
               <View style={styles.rebrandIcon}>
                 <Sparkles size={18} color="#2563EB" />
               </View>
@@ -499,7 +502,7 @@ export default function HomeScreen({ navigation }) {
                 ref={bannerScrollRef}
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingHorizontal: SIZES.md }}
+                contentContainerStyle={{ paddingHorizontal: isDesktop ? 0 : SIZES.md }}
                 snapToInterval={bannerSnapInterval}
                 snapToAlignment={isDesktop ? "start" : "center"}
                 decelerationRate="fast"
@@ -583,7 +586,7 @@ export default function HomeScreen({ navigation }) {
           {/* Special Offers — from DB */}
           {offers.length > 0 && (
             <View style={styles.offersSection}>
-              <View style={styles.sectionHeader}>
+              <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
                 <View style={styles.sectionTitleRow}>
                   <Flame size={22} color="#EF4444" fill="#EF4444" />
                   <Text style={styles.sectionTitle}>Special Offers</Text>
@@ -594,13 +597,13 @@ export default function HomeScreen({ navigation }) {
               </View>
               {/* Desktop: full-width responsive grid */}
               {isDesktop ? (
-                <View style={styles.offersDesktopGrid}>
+                <View style={[styles.offersDesktopGrid, { paddingHorizontal: 0 }]}>
                   {offers.map((offer) => (
                     <TouchableOpacity
                       key={offer.id}
                       style={[
                         styles.offerCardDesktop,
-                        { backgroundColor: offer.color },
+                        { backgroundColor: offer.color, width: webColumnWidth(offerColumns), flex: 0, minWidth: 0, maxWidth: '100%' },
                       ]}
                       activeOpacity={0.9}
                       onPress={() => {
@@ -691,7 +694,7 @@ export default function HomeScreen({ navigation }) {
 
 
           {/* Categories */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>{t('home.categories')}</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search', { category: activeCategory !== 'all' ? activeCategory : null })}>
               <Text style={styles.seeAll}>{t('home.viewAll')}</Text>
@@ -791,7 +794,7 @@ export default function HomeScreen({ navigation }) {
           )}
 
           {/* Products Section */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>
               {searchQuery ? `${t('common.search')} "${searchQuery}"` : (activeCategory === 'all' ? t('home.featured') : (categories.find(c => c.id === activeCategory)?.name || '') + ' Products')}
             </Text>
@@ -801,7 +804,7 @@ export default function HomeScreen({ navigation }) {
               </TouchableOpacity>
             )}
           </View>
-          <ScrollView horizontal={!searchQuery} showsHorizontalScrollIndicator={false} contentContainerStyle={searchQuery ? styles.searchResultGrid : styles.hScroll}>
+          <ScrollView horizontal={!searchQuery} showsHorizontalScrollIndicator={false} contentContainerStyle={[searchQuery ? styles.searchResultGrid : styles.hScroll, isDesktop && { paddingHorizontal: 0 }]}>
             {(() => {
               const query = searchQuery.toLowerCase();
               const filtered = allProducts.filter(p =>
@@ -823,7 +826,7 @@ export default function HomeScreen({ navigation }) {
                   <ProductCard
                     key={p.id}
                     product={p}
-                    style={[styles.searchResultCard, isDesktop ? { width: 'calc(25% - 12px)' } : { width: '48.5%' }]}
+                    style={[styles.searchResultCard, isDesktop ? { width: desktopCardWidth } : { width: '48.5%' }]}
                     onPress={() => navigation.navigate('ProductDetails', { product: p })}
                     onWishlist={() => toggleWishlist(p)}
                     wishlisted={isInWishlist(p.id)}
@@ -850,7 +853,7 @@ export default function HomeScreen({ navigation }) {
 
 
           {/* Live Support Help Section */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>Need Help?</Text>
           </View>
           <TouchableOpacity
@@ -872,15 +875,15 @@ export default function HomeScreen({ navigation }) {
           </TouchableOpacity>
 
           {/* Discovery Grid — 30+ Cards */}
-          <View style={styles.sectionHeader}>
+          <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
             <Text style={styles.sectionTitle}>Discover Electronics</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search')}>
               <Text style={styles.seeAll}>View all 50+ items</Text>
             </TouchableOpacity>
           </View>
-          <View style={[styles.discoveryGrid, isDesktop ? { gap: 16, justifyContent: 'flex-start' } : { gap: 10, justifyContent: 'space-between' }]}>
+          <View style={[styles.discoveryGrid, isDesktop ? { gap: 16, justifyContent: 'flex-start', paddingHorizontal: 0 } : { gap: 10, justifyContent: 'space-between' }]}>
             {allProducts.slice(0, 40).map((p) => (
-              <View key={p.id} style={[styles.discoveryCard, isDesktop ? { width: 'calc(25% - 12px)' } : (Platform.OS === 'web' ? { width: 'calc(50% - 5px)' } : { width: '48.5%' })]} {...(Platform.OS === 'web' ? { dataSet: { hover: 'true' } } : {})}>
+              <View key={p.id} style={[styles.discoveryCard, isDesktop ? { width: desktopCardWidth } : (Platform.OS === 'web' ? { width: 'calc(50% - 5px)' } : { width: '48.5%' })]} {...(Platform.OS === 'web' ? { dataSet: { hover: 'true' } } : {})}>
                 <TouchableOpacity
                   activeOpacity={0.9}
                   onPress={() => navigation.navigate('ProductDetails', { product: p })}
@@ -923,7 +926,7 @@ export default function HomeScreen({ navigation }) {
           {/* Recently Viewed by You */}
           {!searchQuery && recentlyViewed.length > 0 && (
             <View style={styles.sectionContainer}>
-              <View style={styles.sectionHeader}>
+              <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
                 <Text style={styles.sectionTitle}>Recently Viewed</Text>
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>

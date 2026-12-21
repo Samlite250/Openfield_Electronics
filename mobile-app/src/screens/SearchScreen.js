@@ -19,6 +19,7 @@ import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import SkeletonLoader from '../components/SkeletonLoader';
 import WebLayoutWrapper from '../components/WebLayoutWrapper';
 import { productLogger } from '../utils/logger';
+import { getWebLayout, webColumnWidth } from '../utils/webLayout';
 
 const TRENDING_TAGS = ['iPhone 15', 'Samsung S24', 'AirPods', 'MacBook M3', 'Gaming', 'Offers'];
 
@@ -27,6 +28,7 @@ export default function SearchScreen({ navigation, route }) {
   const { addToCart, isInCart } = useCart();
   const { t } = useLanguage();
   const { width } = useWindowDimensions();
+  const desktopCardWidth = webColumnWidth(getWebLayout(width).productColumns);
   const isDesktop = Platform.OS === 'web' && width >= 768;
 
   const getInitialWebParam = (key) => {
@@ -190,7 +192,7 @@ export default function SearchScreen({ navigation, route }) {
 
     if (isDesktop) {
       return (
-        <View key={item.id} style={styles.desktopGridCardWrapper}>
+        <View key={item.id} style={[styles.desktopGridCardWrapper, { width: desktopCardWidth }]}>
           <TouchableOpacity
             style={styles.desktopGridCard}
             onPress={() => navigation.navigate('ProductDetails', { product: item })}
@@ -419,7 +421,7 @@ export default function SearchScreen({ navigation, route }) {
           <ScrollView style={{ paddingHorizontal: SIZES.lg, paddingTop: 16 }}>
             <View style={isDesktop ? styles.desktopGridContainer : { gap: 16 }}>
               {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-                <View key={i} style={isDesktop ? styles.desktopGridCardWrapper : styles.productCard}>
+                <View key={i} style={isDesktop ? [styles.desktopGridCardWrapper, { width: desktopCardWidth }] : styles.productCard}>
                   <SkeletonLoader width={isDesktop ? '100%' : 100} height={isDesktop ? 180 : 100} borderRadius={12} />
                   <View style={{ flex: 1, gap: 8, padding: 12, justifyContent: 'center' }}>
                     <SkeletonLoader width={80} height={10} borderRadius={4} />
@@ -602,7 +604,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 16,
-    padding: 24,
+    paddingVertical: 24,
     paddingBottom: 60,
     alignItems: 'flex-start',
   },
