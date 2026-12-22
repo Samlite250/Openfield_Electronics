@@ -187,7 +187,7 @@ export default function SettingsScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <ChevronLeft size={24} color={COLORS.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Settings</Text>
+        <Text style={styles.headerTitle}>{t('settings.title')}</Text>
         <View style={{ width: 44 }} />
       </View>
 
@@ -198,11 +198,11 @@ export default function SettingsScreen({ navigation }) {
           <LanguageSelector />
         </View>
 
-        <Text style={styles.sectionTitle}>Notifications</Text>
+        <Text style={styles.sectionTitle}>{t('ui.settings.notifications')}</Text>
         <View style={styles.sectionCard}>
-          <SettingRow icon={Bell} title="Push Notifications" isSwitch value={notifications.push} onValueChange={() => toggleSwitch('push')} />
-          <SettingRow icon={Bell} title="Email Updates" isSwitch value={notifications.email} onValueChange={() => toggleSwitch('email')} />
-          <SettingRow icon={Bell} title="Special Offers" isSwitch value={notifications.offers} onValueChange={() => toggleSwitch('offers')} />
+          <SettingRow icon={Bell} title={t('ui.settings.push')} isSwitch value={notifications.push} onValueChange={() => toggleSwitch('push')} />
+          <SettingRow icon={Bell} title={t('ui.settings.email')} isSwitch value={notifications.email} onValueChange={() => toggleSwitch('email')} />
+          <SettingRow icon={Bell} title={t('ui.settings.offers')} isSwitch value={notifications.offers} onValueChange={() => toggleSwitch('offers')} />
         </View>
 
         <Text style={styles.sectionTitle}>Privacy & Security</Text>
@@ -215,7 +215,7 @@ export default function SettingsScreen({ navigation }) {
           />
         </View>
 
-        <Text style={styles.sectionTitle}>App Updates</Text>
+        <Text style={styles.sectionTitle}>{t('ui.settings.updates')}</Text>
         <View style={styles.sectionCard}>
           <TouchableOpacity
             style={styles.settingItem}
@@ -231,23 +231,23 @@ export default function SettingsScreen({ navigation }) {
                   <RefreshCw size={20} color={COLORS.primaryBlue} />
                 )}
               </View>
-              <Text style={styles.settingLabel}>Check for Updates</Text>
+              <Text style={styles.settingLabel}>{t('ui.settings.checkUpdates')}</Text>
             </View>
             <ChevronRight size={18} color={COLORS.textMuted} />
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.sectionTitle}>About</Text>
+        <Text style={styles.sectionTitle}>{t('ui.settings.about')}</Text>
         <View style={styles.sectionCard}>
           <SettingRow
             icon={Info}
-            title="App Version"
+            title={t('ui.settings.version')}
             showChevron={false}
             onPress={() => Alert.alert('Open Field Electronics', `Version v${appVersion} (Build ${buildNumber})\n\nDeveloped with ❤️ in Gisenyi, Rwanda`)}
           />
           <SettingRow
             icon={Info}
-            title="Open Source Licenses"
+            title={t('ui.settings.licenses')}
             onPress={() => navigation.navigate('Licenses')}
           />
         </View>
