@@ -7,7 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { supabase } from '../services/supabase';
 
 export default function HelpSupportScreen({ navigation }) {
-    const { t } = useLanguage();
+    const { t, t: translate } = useLanguage();
     const [supportPhone, setSupportPhone] = useState('+250 780 112 019');
     const [whatsappNumber, setWhatsappNumber] = useState('+250 780 112 019');
     const [supportEmail, setSupportEmail] = useState('support@openfieldelectronics.rw');
@@ -62,8 +62,8 @@ export default function HelpSupportScreen({ navigation }) {
             </View>
 
             <ScrollView contentContainerStyle={styles.content}>
-                <Text style={styles.sectionTitle}>How can we help you?</Text>
-                <Text style={styles.subText}>Reach out to our official Open Field Electronics team via any channel below.</Text>
+                <Text style={styles.sectionTitle}>{translate('ui.phrases.how_can_we_help_you')}</Text>
+                <Text style={styles.subText}>{translate('ui.phrases.reach_out_to_our_official_open_field_electronics_team_via_any_channel_below')}</Text>
 
                 {/* Call Support Card */}
                 <TouchableOpacity style={styles.card} onPress={handleCall}>
@@ -71,7 +71,7 @@ export default function HelpSupportScreen({ navigation }) {
                         <PhoneCall size={24} color="#2563EB" />
                     </View>
                     <View style={styles.cardBody}>
-                        <Text style={styles.cardTitle}>Call Store Hotline</Text>
+                        <Text style={styles.cardTitle}>{translate('ui.phrases.call_store_hotline')}</Text>
                         <Text style={styles.cardSub}>{supportPhone}</Text>
                     </View>
                     <ArrowRight size={20} color={COLORS.textMuted} />
@@ -83,7 +83,7 @@ export default function HelpSupportScreen({ navigation }) {
                         <MessageCircle size={24} color="#16A34A" />
                     </View>
                     <View style={styles.cardBody}>
-                        <Text style={styles.cardTitle}>Chat on WhatsApp</Text>
+                        <Text style={styles.cardTitle}>{translate('ui.phrases.chat_on_whatsapp')}</Text>
                         <Text style={styles.cardSub}>{whatsappNumber}</Text>
                     </View>
                     <ArrowRight size={20} color={COLORS.textMuted} />
@@ -95,8 +95,8 @@ export default function HelpSupportScreen({ navigation }) {
                         <HelpCircle size={24} color="#D97706" />
                     </View>
                     <View style={styles.cardBody}>
-                        <Text style={styles.cardTitle}>24/7 Live In-App Chat</Text>
-                        <Text style={styles.cardSub}>Talk directly with customer support</Text>
+                        <Text style={styles.cardTitle}>{translate('ui.phrases.24_7_live_in_app_chat')}</Text>
+                        <Text style={styles.cardSub}>{translate('ui.phrases.talk_directly_with_customer_support')}</Text>
                     </View>
                     <ArrowRight size={20} color={COLORS.textMuted} />
                 </TouchableOpacity>
@@ -107,7 +107,7 @@ export default function HelpSupportScreen({ navigation }) {
                         <Mail size={24} color="#9333EA" />
                     </View>
                     <View style={styles.cardBody}>
-                        <Text style={styles.cardTitle}>Support Email</Text>
+                        <Text style={styles.cardTitle}>{translate('ui.phrases.support_email')}</Text>
                         <Text style={styles.cardSub}>{supportEmail}</Text>
                     </View>
                     <ArrowRight size={20} color={COLORS.textMuted} />
