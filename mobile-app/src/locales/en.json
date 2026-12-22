@@ -18,7 +18,11 @@
     "back": "Back",
     "next": "Next",
     "submit": "Submit",
-    "close": "Close"
+    "close": "Close",
+    "required": "Required",
+    "updateFailed": "Update failed. Please try again.",
+    "guest": "Guest",
+    "confirmLogout": "Are you sure you want to log out?"
   },
   "splash": {
     "tagline": "Shop Smart. Live Better.",
@@ -80,7 +84,28 @@
       "passwordsDoNotMatch": "Passwords do not match.",
       "mustAgreeToTerms": "You must agree to the Terms & Conditions.",
       "registrationFailed": "Registration failed. Please try again."
-    }
+    },
+    "emailRequired": "Email is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "resetPasswordError": "Could not reset your password. Please try again.",
+    "checkYourEmail": "Check your email",
+    "resetLinkHint": "Follow the link in your email to reset your password.",
+    "tryAgain": "Try again",
+    "forgotPasswordInstructions": "Enter your email to receive a password reset link.",
+    "emailPlaceholder": "Email address",
+    "sending": "Sending…",
+    "enterPassword": "Enter a password",
+    "passwordMinLength": "Password must be at least 6 characters.",
+    "passwordsDoNotMatch": "Passwords do not match.",
+    "success": "Success",
+    "passwordResetSuccess": "Your password has been reset.",
+    "goToLogin": "Go to sign in",
+    "resetPasswordSubtitle": "Choose a new password for your account.",
+    "newPassword": "New password",
+    "enterNewPassword": "Enter your new password",
+    "minimumCharacters": "At least 6 characters",
+    "confirmNewPassword": "Confirm new password",
+    "resetting": "Resetting…"
   },
   "home": {
     "title": "Home",
@@ -274,7 +299,15 @@
     "orderID": "Order ID",
     "estimatedDelivery": "Estimated Delivery",
     "totalPaid": "Total Paid",
-    "whatHappensNext": "What happens next?"
+    "whatHappensNext": "What happens next?",
+    "enterStreetAddress": "Enter your street address",
+    "addressUpdatedSuccess": "Address updated successfully",
+    "addressInfoText": "Enter your delivery address below.",
+    "streetPlaceholder": "Street address",
+    "cityPlaceholder": "City",
+    "country": "Country",
+    "countryPlaceholder": "Country name",
+    "saveAddress": "Save address"
   },
   "orders": {
     "title": "My Orders",
@@ -329,7 +362,9 @@
     "moveToCart": "Move to Cart",
     "remove": "Remove",
     "itemsInWishlist": "{{count}} item in wishlist",
-    "itemsInWishlist_plural": "{{count}} items in wishlist"
+    "itemsInWishlist_plural": "{{count}} items in wishlist",
+    "inCart": "In Cart",
+    "browseProducts": "Browse Products"
   },
   "profile": {
     "title": "Profile",
