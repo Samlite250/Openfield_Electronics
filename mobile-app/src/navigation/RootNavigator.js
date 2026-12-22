@@ -7,6 +7,7 @@ import { Home, Search, ShoppingCart, ListOrdered, User } from 'lucide-react-nati
 // Auth
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 
 // Screens — Auth Flow
 import SplashScreen from '../screens/SplashScreen';
@@ -90,13 +91,15 @@ function CartTabIcon({ color }) {
 
 // ─── Bottom Tab Navigator ─────────────────────────────────────
 function MainTabs() {
+  const { t } = useLanguage();
   const { width } = useWindowDimensions();
   const isDesktop = Platform.OS === 'web' && width >= 768;
 
   return (
     <Tab.Navigator
       sceneContainerStyle={{ width: '100%' }}
-      screenOptions={{
+      screenOptions={({ route }) => ({
+        tabBarLabel: t('ui.tabs.' + route.name),
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
@@ -124,7 +127,7 @@ function MainTabs() {
           marginBottom: -2,
         },
         sceneContainerStyle: { width: '100%' },
-      }}
+      })}
     >
       <Tab.Screen
         name="Home"
