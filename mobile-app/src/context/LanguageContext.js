@@ -1,7 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
-import { saveLanguage } from '../locales/i18n';
+import { languageReady, saveLanguage } from '../locales/i18n';
 
 const LanguageContext = createContext();
 
@@ -28,33 +27,35 @@ export const LANGUAGES = [
 
 export const LanguageProvider = ({ children }) => {
   const { i18n, t } = useTranslation();
-  const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
+  const [currentLanguage, setCurrentLanguage] = useState(i18n.resolvedLanguage || 'en');
   const [isChanging, setIsChanging] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setCurrentLanguage(i18n.language);
-  }, [i18n.language]);
+    let mounted = true;
+    const onLanguageChanged = (code) => {
+      if (mounted) setCurrentLanguage(code);
+    };
+    i18n.on('languageChanged', onLanguageChanged);
+    languageReady.then(() => {
+      if (mounted) {
+        setCurrentLanguage(i18n.resolvedLanguage || i18n.language || 'en');
+        setReady(true);
+      }
+    });
+    return () => {
+      mounted = false;
+      i18n.off('languageChanged', onLanguageChanged);
+    };
+  }, [i18n]);
 
   const changeLanguage = async (languageCode) => {
+    if (!LANGUAGES.some(lang => lang.code === languageCode)) return;
     try {
       setIsChanging(true);
       await i18n.changeLanguage(languageCode);
       await saveLanguage(languageCode);
       setCurrentLanguage(languageCode);
-
-      // Show success message
-      Alert.alert(
-        t('common.success'),
-        t('language.languageChanged'),
-        [{ text: t('common.done') }]
-      );
-    } catch (error) {
-      console.error('Error changing language:', error);
-      Alert.alert(
-        t('common.error'),
-        t('errors.unknown'),
-        [{ text: t('common.done') }]
-      );
     } finally {
       setIsChanging(false);
     }
@@ -72,6 +73,8 @@ export const LanguageProvider = ({ children }) => {
     isChanging,
     t, // Expose translation function
   };
+
+  if (!ready) return null;
 
   return (
     <LanguageContext.Provider value={value}>
