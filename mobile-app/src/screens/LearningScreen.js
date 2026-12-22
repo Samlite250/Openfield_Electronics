@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext';
 import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +12,7 @@ const guides = [
   { title: 'Care for your electronics', steps: ['Follow the manufacturer care instructions.', 'Keep devices dry and away from excessive heat.', 'Use a dry soft cloth for routine exterior cleaning.', 'Contact the store if a device needs repair.'] }
 ];
 export default function LearningScreen({ navigation }) {
+  const { t: translate } = useLanguage();
   const [open, setOpen] = useState(null);
   const [published, setPublished] = useState([]);
   useEffect(() => {
@@ -21,13 +23,13 @@ export default function LearningScreen({ navigation }) {
   const allGuides = [...published, ...guides];
   return <WebLayoutWrapper navigation={navigation} childScroll showFooter={false} showTrustBadges={false}><SafeAreaView style={s.root}><ScrollView contentContainerStyle={s.content}>
     <TouchableOpacity onPress={() => navigation.goBack()}><Text style={s.link}>‹ Back</Text></TouchableOpacity>
-    <Text style={s.title}>Learning centre</Text><Text>Practical guides for everyday device setup and care.</Text>
+    <Text style={s.title}>{translate('ui.phrases.learning_centre')}</Text><Text>{translate('ui.phrases.clear_practical_guides_to_help_you_set_up_use_and_care_for_your_electronics')}</Text>
     {allGuides.map((g, i) => <View key={g.title} style={s.card}>
-      <TouchableOpacity onPress={() => setOpen(open === i ? null : i)}><Text style={s.heading}>{g.title} {open === i ? '−' : '+'}</Text></TouchableOpacity>
-      {open === i && g.steps.map((step, n) => <Text key={n}>{n + 1}. {step}</Text>)}
-      {open === i && /^https?:\/\//i.test(g.video_url || '') && <TouchableOpacity onPress={() => Linking.openURL(g.video_url).catch(() => {})}><Text style={s.link}>Watch video</Text></TouchableOpacity>}
+      <TouchableOpacity onPress={() => setOpen(open === i ? null : i)}><Text style={s.heading}>{guides.includes(g) ? translate("ui.phrases." + g.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""), { defaultValue: g.title }) : g.title} {open === i ? '−' : '+'}</Text></TouchableOpacity>
+      {open === i && g.steps.map((step, n) => <Text key={n}>{n + 1}. {guides.includes(g) ? translate("ui.phrases." + step.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""), { defaultValue: step }) : step}</Text>)}
+      {open === i && /^https?:\/\//i.test(g.video_url || '') && <TouchableOpacity onPress={() => Linking.openURL(g.video_url).catch(() => {})}><Text style={s.link}>{translate('ui.phrases.watch_video')}</Text></TouchableOpacity>}
     </View>)}
-    <TouchableOpacity onPress={() => navigation.navigate('Services', { type: 'Training' })}><Text style={s.link}>Request practical training</Text></TouchableOpacity>
+    <TouchableOpacity onPress={() => navigation.navigate('Services', { type: 'Training' })}><Text style={s.link}>{translate('ui.phrases.request_training')}</Text></TouchableOpacity>
   </ScrollView></SafeAreaView></WebLayoutWrapper>;
 }
 const s = StyleSheet.create({
