@@ -18,7 +18,11 @@
     "back": "Retour",
     "next": "Suivant",
     "submit": "Soumettre",
-    "close": "Fermer"
+    "close": "Fermer",
+    "required": "Obligatoire",
+    "updateFailed": "Échec de la mise à jour. Réessayez.",
+    "guest": "Invité",
+    "confirmLogout": "Voulez-vous vraiment vous déconnecter ?"
   },
   "splash": {
     "tagline": "Achetez Intelligemment. Vivez Mieux.",
@@ -80,7 +84,28 @@
       "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
       "mustAgreeToTerms": "Vous devez accepter les Conditions générales.",
       "registrationFailed": "Échec de l'inscription. Veuillez réessayer."
-    }
+    },
+    "emailRequired": "L’adresse e-mail est obligatoire.",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "resetPasswordError": "Impossible de réinitialiser le mot de passe. Réessayez.",
+    "checkYourEmail": "Consultez votre boîte e-mail",
+    "resetLinkHint": "Suivez le lien reçu par e-mail pour réinitialiser votre mot de passe.",
+    "tryAgain": "Réessayer",
+    "forgotPasswordInstructions": "Saisissez votre e-mail pour recevoir un lien de réinitialisation.",
+    "emailPlaceholder": "Adresse e-mail",
+    "sending": "Envoi…",
+    "enterPassword": "Saisissez un mot de passe",
+    "passwordMinLength": "Le mot de passe doit contenir au moins 6 caractères.",
+    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
+    "success": "Succès",
+    "passwordResetSuccess": "Votre mot de passe a été réinitialisé.",
+    "goToLogin": "Aller à la connexion",
+    "resetPasswordSubtitle": "Choisissez un nouveau mot de passe pour votre compte.",
+    "newPassword": "Nouveau mot de passe",
+    "enterNewPassword": "Saisissez votre nouveau mot de passe",
+    "minimumCharacters": "Au moins 6 caractères",
+    "confirmNewPassword": "Confirmez le nouveau mot de passe",
+    "resetting": "Réinitialisation…"
   },
   "home": {
     "title": "Accueil",
@@ -274,7 +299,15 @@
     "orderID": "ID de commande",
     "estimatedDelivery": "Livraison estimée",
     "totalPaid": "Total payé",
-    "whatHappensNext": "Que se passe-t-il ensuite ?"
+    "whatHappensNext": "Que se passe-t-il ensuite ?",
+    "enterStreetAddress": "Saisissez votre adresse de rue",
+    "addressUpdatedSuccess": "Adresse mise à jour",
+    "addressInfoText": "Saisissez votre adresse de livraison ci-dessous.",
+    "streetPlaceholder": "Adresse de rue",
+    "cityPlaceholder": "Ville",
+    "country": "Pays",
+    "countryPlaceholder": "Nom du pays",
+    "saveAddress": "Enregistrer l’adresse"
   },
   "orders": {
     "title": "Mes commandes",
@@ -329,7 +362,9 @@
     "moveToCart": "Déplacer vers le panier",
     "remove": "Retirer",
     "itemsInWishlist": "{{count}} article dans la liste",
-    "itemsInWishlist_plural": "{{count}} articles dans la liste"
+    "itemsInWishlist_plural": "{{count}} articles dans la liste",
+    "inCart": "Dans le panier",
+    "browseProducts": "Parcourir les produits"
   },
   "profile": {
     "title": "Profil",
