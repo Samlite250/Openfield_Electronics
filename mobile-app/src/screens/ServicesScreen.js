@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,6 +10,7 @@ import WebLayoutWrapper from '../components/WebLayoutWrapper';
 const types = ['Installation', 'Configuration', 'Repair', 'Maintenance', 'Training', 'Warranty claim'];
 
 export default function ServicesScreen({ navigation, route }) {
+  const { t: translate } = useLanguage();
   const { user } = useAuth();
   const initial = route.params || {};
   const [tab, setTab] = useState((initial.device || initial.type) ? 'Request' : 'My requests');
@@ -84,29 +86,29 @@ export default function ServicesScreen({ navigation, route }) {
     <SafeAreaView style={s.root}>
       <View style={s.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}><Text style={s.link}>‹ Back</Text></TouchableOpacity>
-        <Text style={s.title}>Technical services</Text>
+        <Text style={s.title}>{translate('ui.phrases.technical_services')}</Text>
       </View>
       {!user ? <View style={s.card}><Text>Sign in to request and track services.</Text><TouchableOpacity style={s.button} onPress={() => navigation.navigate('Login', { returnTo: 'Services' })}><Text style={s.white}>Sign in</Text></TouchableOpacity></View> :
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        <View style={s.row}>{['My requests', 'Request', 'My devices'].map(t => <TouchableOpacity key={t} onPress={() => { setTab(t); setError(''); }} style={[s.chip, tab === t && s.selected]}><Text style={tab === t && s.white}>{t}</Text></TouchableOpacity>)}</View>
+        <View style={s.row}>{['My requests', 'Request', 'My devices'].map(t => <TouchableOpacity key={t} onPress={() => { setTab(t); setError(''); }} style={[s.chip, tab === t && s.selected]}><Text style={tab === t && s.white}>{translate('ui.phrases.' + t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), { defaultValue: t })}</Text></TouchableOpacity>)}</View>
         {!!error && <Text style={s.error}>{error}</Text>}
         <TouchableOpacity onPress={load}><Text style={s.link}>Refresh records</Text></TouchableOpacity>
         {loading && <ActivityIndicator />}
         {tab === 'Request' && <View style={s.card}>
-          <Text style={s.heading}>Request a service</Text>
-          <Text>Service type</Text>
-          <View style={s.row}>{types.map(t => <TouchableOpacity key={t} onPress={() => setType(t)} style={[s.chip, type === t && s.selected]}><Text style={type === t && s.white}>{t}</Text></TouchableOpacity>)}</View>
-          <TextInput style={s.input} placeholder="Device or product name" value={device} onChangeText={setDevice} />
-          <TextInput style={[s.input, s.multiline]} placeholder="Describe what you need" value={description} onChangeText={setDescription} multiline />
-          <TextInput style={s.input} placeholder="Preferred date (YYYY-MM-DD, optional)" value={date} onChangeText={setDate} />
-          <TouchableOpacity style={s.button} disabled={busy} onPress={submit}><Text style={s.white}>{busy ? 'Submitting…' : 'Submit request'}</Text></TouchableOpacity>
+          <Text style={s.heading}>{translate('ui.phrases.request_a_service')}</Text>
+          <Text>{translate('ui.phrases.service_type')}</Text>
+          <View style={s.row}>{types.map(t => <TouchableOpacity key={t} onPress={() => setType(t)} style={[s.chip, type === t && s.selected]}><Text style={type === t && s.white}>{translate('ui.phrases.' + t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), { defaultValue: t })}</Text></TouchableOpacity>)}</View>
+          <TextInput style={s.input} placeholder={translate('ui.phrases.device_or_product')} value={device} onChangeText={setDevice} />
+          <TextInput style={[s.input, s.multiline]} placeholder={translate('ui.phrases.describe_the_assistance_you_need')} value={description} onChangeText={setDescription} multiline />
+          <TextInput style={s.input} placeholder={translate('ui.phrases.preferred_date')} value={date} onChangeText={setDate} />
+          <TouchableOpacity style={s.button} disabled={busy} onPress={submit}><Text style={s.white}>{busy ? translate('ui.phrases.submitting') : translate('ui.phrases.submit_request')}</Text></TouchableOpacity>
         </View>}
         {tab === 'My requests' && <>
-          {!loading && !requests.length && <Text>No service requests yet.</Text>}
-          <TouchableOpacity style={s.button} onPress={() => setTab('Request')}><Text style={s.white}>New request</Text></TouchableOpacity>
+          {!loading && !requests.length && <Text>{translate('ui.phrases.no_requests_yet')}</Text>}
+          <TouchableOpacity style={s.button} onPress={() => setTab('Request')}><Text style={s.white}>{translate('ui.phrases.new_request')}</Text></TouchableOpacity>
           {requests.map(r => <View key={r.id} style={s.card}>
             <Text style={s.heading}>{r.service_type} · {r.device_name}</Text>
-            <Text style={s.link}>{r.status}</Text>
+            <Text style={s.link}>{translate('ui.phrases.' + (r.status || '').toLowerCase().replace(/ /g, '_'), { defaultValue: r.status })}</Text>
             {r.status !== 'Cancelled' && <Text>{['Submitted','Assigned','Scheduled','In progress','Completed'].map((step, index, steps) => (index <= steps.indexOf(r.status) ? '● ' : '○ ') + step).join('  ›  ')}</Text>}
             <Text>{r.description}</Text>
             <Text>Submitted {new Date(r.created_at).toLocaleDateString()}</Text>
@@ -114,24 +116,24 @@ export default function ServicesScreen({ navigation, route }) {
             {!!r.appointment_date && <Text>Appointment: {r.appointment_date}</Text>}
             {r.quote_amount != null && <Text>Estimated cost: {r.quote_amount} RWF</Text>}
             {r.status === 'Completed' && (r.rating ? <Text>Rating: {r.rating}/5</Text> : <>
-              <Text>Rate this service</Text>
+              <Text>{translate('ui.phrases.rate_your_experience')}</Text>
               <View style={s.row}>{[1,2,3,4,5].map(n => <TouchableOpacity key={n} style={[s.chip, rating[r.id] === n && s.selected]} onPress={() => setRating({ ...rating, [r.id]: n })}><Text style={rating[r.id] === n && s.white}>{n}</Text></TouchableOpacity>)}</View>
-              <TextInput style={s.input} placeholder="Feedback (optional)" value={feedback[r.id] || ''} onChangeText={v => setFeedback({ ...feedback, [r.id]: v })} />
-              <TouchableOpacity style={s.button} disabled={busy} onPress={() => saveFeedback(r.id)}><Text style={s.white}>Save feedback</Text></TouchableOpacity>
+              <TextInput style={s.input} placeholder={translate('ui.phrases.optional_comments')} value={feedback[r.id] || ''} onChangeText={v => setFeedback({ ...feedback, [r.id]: v })} />
+              <TouchableOpacity style={s.button} disabled={busy} onPress={() => saveFeedback(r.id)}><Text style={s.white}>{translate('ui.phrases.save_feedback')}</Text></TouchableOpacity>
             </>)}
           </View>)}
         </>}
         {tab === 'My devices' && <>
-          {!loading && !devices.length && <Text>Delivered purchases will appear here.</Text>}
+          {!loading && !devices.length && <Text>{translate('ui.phrases.no_delivered_devices_yet')}</Text>}
           {devices.map(d => <View key={d.id} style={s.card}>
             <Text style={s.heading}>{d.product_name}</Text>
             <Text>Purchased {new Date(d.purchased).toLocaleDateString()} · Qty {d.quantity}</Text>
             <Text>Catalog warranty: {d.products?.warranty || 'Contact the store for coverage details'}</Text>
             {d.products?.warranty_months > 0 && <Text>Estimated warranty end: {(() => { const end = new Date(d.purchased); end.setMonth(end.getMonth() + Number(d.products.warranty_months)); return end.toLocaleDateString(); })()} (confirm coverage with the store)</Text>}
-            <TouchableOpacity style={s.button} onPress={() => { setDevice(d.product_name); setLink({device: d.product_name, orderId: d.order_id, productId: d.product_id}); setType('Warranty claim'); setTab('Request'); setError(''); }}><Text style={s.white}>Request warranty support</Text></TouchableOpacity>
+            <TouchableOpacity style={s.button} onPress={() => { setDevice(d.product_name); setLink({device: d.product_name, orderId: d.order_id, productId: d.product_id}); setType('Warranty claim'); setTab('Request'); setError(''); }}><Text style={s.white}>{translate('ui.phrases.warranty_claim')}</Text></TouchableOpacity>
           </View>)}
         </>}
-        <TouchableOpacity onPress={() => navigation.navigate('Learning')}><Text style={s.link}>Browse learning guides</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('Learning')}><Text style={s.link}>{translate('ui.phrases.explore_guides')}</Text></TouchableOpacity>
       </ScrollView>}
     </SafeAreaView>
   </WebLayoutWrapper>;
