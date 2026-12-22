@@ -27,7 +27,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
     const language = currentLanguage || 'en';
 
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedCat, setSelectedCat] = useState({ id: 'all', label: 'All' });
+    const [selectedCat, setSelectedCat] = useState({ id: 'all' });
     const [showCatMenu, setShowCatMenu] = useState(false);
     const [showLangMenu, setShowLangMenu] = useState(false);
 
@@ -105,13 +105,13 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                             style={styles.logoImg}
                             resizeMode="contain"
                         />
-                        {!iconsOnly && <Text style={styles.logoTagline}>Rwanda's Premier Tech & Electronics Store</Text>}
+                        {!iconsOnly && <Text style={styles.logoTagline}>{t('ui.header.tagline')}</Text>}
                     </TouchableOpacity>
 
                     {/* Central Mega Search Bar */}
                     <View style={styles.megaSearchBox}>
                         <TouchableOpacity style={[styles.searchCatSelect, { position: 'relative' }]} onPress={() => setShowCatMenu(!showCatMenu)} activeOpacity={0.8}>
-                            <Text style={styles.searchCatText}>{selectedCat.label}</Text>
+                            <Text style={styles.searchCatText}>{t('ui.header.' + selectedCat.id)}</Text>
                             <ChevronDown size={14} color="#64748B" />
                         </TouchableOpacity>
 
@@ -122,12 +122,12 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                         key={cat.id}
                                         style={styles.catOption}
                                         onPress={() => {
-                                            setSelectedCat({ id: cat.id, label: cat.id === 'all' ? 'All' : cat.label.split(' ')[0] });
+                                            setSelectedCat({ id: cat.id });
                                             setShowCatMenu(false);
                                         }}
                                     >
                                         <Text style={[styles.catOptionText, selectedCat.id === cat.id && { color: '#2563EB', fontWeight: '700' }]}>
-                                            {cat.label}
+                                            {t('ui.header.' + cat.id)}
                                         </Text>
                                     </TouchableOpacity>
                                 ))}
@@ -136,7 +136,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                         <View style={styles.searchDivider} />
                         <TextInput
                             style={styles.megaSearchInput}
-                            placeholder="Search flagship phones, gaming laptops, smartwatches, audio accessories..."
+                            placeholder={t('ui.header.searchPlaceholder')}
                             placeholderTextColor="#94A3B8"
                             value={searchQuery}
                             onChangeText={setSearchQuery}
@@ -145,7 +145,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                         />
                         <TouchableOpacity style={[styles.megaSearchBtn, compact && { paddingHorizontal: 12 }]} onPress={handleSearchSubmit} activeOpacity={0.85} accessibilityLabel="Search">
                             <Search size={18} color="#FFFFFF" strokeWidth={2.5} />
-                            {!compact && <Text style={styles.megaSearchBtnText}>Search</Text>}
+                            {!compact && <Text style={styles.megaSearchBtnText}>{t('ui.header.search')}</Text>}
                         </TouchableOpacity>
                     </View>
 
@@ -173,7 +173,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                             }}
                                         >
                                             <Text style={[styles.langOptionText, language === item.code && styles.langOptionActive]}>
-                                                {item.label}
+                                                {t(item.route === 'Orders' ? 'ui.header.orders' : 'ui.header.services')}
                                             </Text>
                                         </TouchableOpacity>
                                     ))}
@@ -196,7 +196,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     </View>
                                 )}
                             </View>
-                            {!iconsOnly && <Text style={styles.actionLabel}>Wishlist</Text>}
+                            {!iconsOnly && <Text style={styles.actionLabel}>{t('ui.header.wishlist')}</Text>}
                         </TouchableOpacity>
 
                         {/* Cart Icon */}
@@ -215,7 +215,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                 )}
                             </View>
                             {!iconsOnly && <View style={{ alignItems: 'flex-start' }}>
-                                <Text style={styles.actionLabel}>My Cart</Text>
+                                <Text style={styles.actionLabel}>{t('ui.header.cart')}</Text>
                                 <Text style={styles.cartTotalText}>{fmt(total)}</Text>
                             </View>}
                         </TouchableOpacity>
@@ -239,10 +239,10 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                             </View>
                             {!iconsOnly && <View style={styles.accountTextGroup}>
                                 <Text style={[styles.accountSubText, !user && { color: 'rgba(255,255,255,0.75)' }]}>
-                                    {user ? 'Welcome back' : 'Hello, Guest!'}
+                                    {user ? t('ui.header.welcome') : t('ui.header.guest')}
                                 </Text>
                                 <Text style={[styles.accountMainText, !user && { color: '#FFFFFF' }]}>
-                                    {user ? (profile?.full_name || 'My Account') : 'Sign In / Register'}
+                                    {user ? (profile?.full_name || t('ui.header.account')) : t('ui.header.signIn')}
                                 </Text>
                             </View>}
                             {!user && !iconsOnly && <View style={styles.accountArrow}><Text style={styles.accountArrowText}>›</Text></View>}
@@ -268,7 +268,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     activeOpacity={0.85}
                                 >
                                     <Home size={15} color={isHomeActive ? "#FFFFFF" : "#3B82F6"} strokeWidth={2.5} />
-                                    <Text style={[styles.backHomeBtnText, !isHomeActive && { color: '#94A3B8', fontWeight: '600' }]}>Back to Home</Text>
+                                    <Text style={[styles.backHomeBtnText, !isHomeActive && { color: '#94A3B8', fontWeight: '600' }]}>{t('ui.header.backHome')}</Text>
                                 </TouchableOpacity>
                             );
                         })()}
@@ -286,7 +286,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     activeOpacity={0.8}
                                 >
                                     <item.icon size={14} color={isActive ? "#FFFFFF" : "#3B82F6"} strokeWidth={2.2} />
-                                    <Text style={[styles.mainNavText, isActive ? { color: '#FFFFFF', fontWeight: '800' } : { color: '#94A3B8', fontWeight: '600' }]}>{item.label}</Text>
+                                    <Text style={[styles.mainNavText, isActive ? { color: '#FFFFFF', fontWeight: '800' } : { color: '#94A3B8', fontWeight: '600' }]}>{t(item.route === 'Orders' ? 'ui.header.orders' : 'ui.header.services')}</Text>
                                 </TouchableOpacity>
                             );
                         })}
@@ -305,7 +305,7 @@ export default function WebHeader({ navigation, onSearch, activeCategory, onSele
                                     onPress={() => handleCategorySelect(cat.id)}
                                 >
                                     <Text style={[styles.navLinkText, isActive && styles.navLinkTextActive]}>
-                                        {cat.label}
+                                        {t('ui.header.' + cat.id)}
                                     </Text>
                                 </TouchableOpacity>
                             );
