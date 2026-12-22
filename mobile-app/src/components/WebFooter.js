@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Image, Linking, useWindowDime
 import { MapPin, Phone, MessageCircle, ChevronRight } from 'lucide-react-native';
 import { supabase } from '../services/supabase';
 import { getWebLayout } from '../utils/webLayout';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function WebFooter({ navigation }) {
     const { width } = useWindowDimensions();
@@ -151,6 +152,7 @@ const styles = StyleSheet.create({
 });
 
 export function CompactFooter({ navigation }) {
+    const { t } = useLanguage();
     const { width } = useWindowDimensions();
     const narrow = width < 680;
     const groups = [
@@ -173,7 +175,7 @@ export function CompactFooter({ navigation }) {
                         {groups[1].links.map(link => (
                             <TouchableOpacity key={link.route} accessibilityRole="link"
                                 onPress={() => navigation?.navigate(link.route)} style={compactStyles.mobileLink}>
-                                <Text style={compactStyles.mobileLinkText}>{link.label}</Text>
+                                <Text style={compactStyles.mobileLinkText}>{t(link.route === 'Home' ? 'ui.footer.home' : link.route === 'Search' ? 'ui.footer.products' : link.route === 'Services' ? 'ui.footer.services' : 'ui.footer.help')}</Text>
                             </TouchableOpacity>
                         ))}
                     </View>
@@ -189,16 +191,16 @@ export function CompactFooter({ navigation }) {
                 <View style={[compactStyles.main, narrow && compactStyles.stacked]}>
                     <View style={[compactStyles.brandBlock, !narrow && compactStyles.desktopBrand]}>
                         <Text style={compactStyles.brand}>Open Field Electronics</Text>
-                        <Text style={compactStyles.description}>Electronics & technical support</Text>
+                        <Text style={compactStyles.description}>{t('ui.footer.description')}</Text>
                     </View>
                     <View style={compactStyles.groups}>
                         {groups.map(group => (
                             <View key={group.title} style={compactStyles.group}>
-                                <Text style={compactStyles.heading}>{group.title}</Text>
+                                <Text style={compactStyles.heading}>{t(group.title === 'Explore' ? 'ui.footer.explore' : 'ui.footer.support')}</Text>
                                 {group.links.map(link => (
                                     <TouchableOpacity key={link.route} accessibilityRole="link"
                                         onPress={() => navigation?.navigate(link.route)} style={compactStyles.link}>
-                                        <Text style={compactStyles.linkText}>{link.label}</Text>
+                                        <Text style={compactStyles.linkText}>{t(link.route === 'Home' ? 'ui.footer.home' : link.route === 'Search' ? 'ui.footer.products' : link.route === 'Services' ? 'ui.footer.services' : 'ui.footer.help')}</Text>
                                     </TouchableOpacity>
                                 ))}
                             </View>
@@ -206,7 +208,7 @@ export function CompactFooter({ navigation }) {
                     </View>
                 </View>
                 <View style={compactStyles.bottom}>
-                    <Text style={compactStyles.copyright}>© {new Date().getFullYear()} Open Field Electronics. All rights reserved.</Text>
+                    <Text style={compactStyles.copyright}>© {new Date().getFullYear()} Open Field Electronics. {t('ui.footer.copyright')}</Text>
                 </View>
             </View>
         </View>
