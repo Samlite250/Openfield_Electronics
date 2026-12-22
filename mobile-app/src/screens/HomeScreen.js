@@ -548,12 +548,12 @@ export default function HomeScreen({ navigation }) {
                       <MapPin size={8} color="#3B82F6" />
                       <Text style={styles.locationText} numberOfLines={1}>{userLocation}, {userCountry}</Text>
                     </View>
-                    <Text style={styles.greeting} numberOfLines={1}>Hello, {displayName}</Text>
+                    <Text style={styles.greeting} numberOfLines={1}>{t('ui.home.greeting')}, {displayName}</Text>
                   </View>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.headerLogoBtn} onPress={() => navigation.navigate('Home')} activeOpacity={0.9}>
                   <Image source={require('../../assets/logo.png')} style={styles.headerLogo} resizeMode="contain" />
-                  <Text style={styles.headerTagline} numberOfLines={1}>Find your next tech obsession</Text>
+                  <Text style={styles.headerTagline} numberOfLines={1}>{t('ui.home.tagline')}</Text>
                 </TouchableOpacity>
                 <View style={styles.headerRight}>
                   <TouchableOpacity style={styles.notifBtn} onPress={() => navigation.navigate('Notifications')}>
@@ -578,7 +578,7 @@ export default function HomeScreen({ navigation }) {
                   />
                   {searchQuery.length > 0 ? (
                     <TouchableOpacity onPress={() => setSearchQuery('')} style={{ padding: 8 }}>
-                      <Text style={{ color: COLORS.primaryBlue, fontWeight: '700', fontSize: 13 }}>Clear</Text>
+                      <Text style={{ color: COLORS.primaryBlue, fontWeight: '700', fontSize: 13 }}>{t('ui.home.clear')}</Text>
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity style={styles.filterBtn}>
@@ -597,8 +597,8 @@ export default function HomeScreen({ navigation }) {
                 <Sparkles size={18} color="#2563EB" />
               </View>
               <View style={styles.rebrandCopy}>
-                <Text style={styles.rebrandTitle}>We've rebranded!</Text>
-                <Text style={styles.rebrandText}>Gisenyi Gadgets is now Open Field Electronics — same team, same trust.</Text>
+                <Text style={styles.rebrandTitle}>{t('ui.home.rebrandTitle')}</Text>
+                <Text style={styles.rebrandText}>{t('ui.home.rebrandText')}</Text>
               </View>
               <TouchableOpacity onPress={dismissRebrand} style={styles.rebrandClose} accessibilityRole="button" accessibilityLabel="Dismiss announcement">
                 <X size={16} color="#64748B" />
@@ -700,10 +700,10 @@ export default function HomeScreen({ navigation }) {
               <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
                 <View style={styles.sectionTitleRow}>
                   <Flame size={22} color="#EF4444" fill="#EF4444" />
-                  <Text style={styles.sectionTitle}>Special Offers</Text>
+                  <Text style={styles.sectionTitle}>{t('ui.home.specialOffers')}</Text>
                 </View>
                 <TouchableOpacity onPress={() => navigation.navigate('Search')}>
-                  <Text style={styles.seeAll}>See all</Text>
+                  <Text style={styles.seeAll}>{t('ui.home.seeAll')}</Text>
                 </TouchableOpacity>
               </View>
               {/* Desktop: full-width responsive grid */}
@@ -925,7 +925,7 @@ export default function HomeScreen({ navigation }) {
                   return (
                     <View style={styles.noResults}>
                       <Search size={40} color={COLORS.textMuted} />
-                      <Text style={styles.noResultsText}>No products found matching "{searchQuery}"</Text>
+                      <Text style={styles.noResultsText}>{t('ui.home.noResults', { query: searchQuery })}</Text>
                     </View>
                   );
                 }
@@ -961,7 +961,7 @@ export default function HomeScreen({ navigation }) {
 
           {/* Live Support Help Section */}
           <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
-            <Text style={styles.sectionTitle}>Need Help?</Text>
+            <Text style={styles.sectionTitle}>{t('ui.home.needHelp')}</Text>
           </View>
           <TouchableOpacity
             style={styles.helpCard}
@@ -969,11 +969,11 @@ export default function HomeScreen({ navigation }) {
             onPress={() => navigation.navigate('ChatSupport')}
           >
             <View style={styles.helpContent}>
-              <Text style={styles.helpTitle}>24/7 Live Support</Text>
-              <Text style={styles.helpSub}>Chat with our gadget experts now</Text>
+              <Text style={styles.helpTitle}>{t('ui.home.liveSupport')}</Text>
+              <Text style={styles.helpSub}>{t('ui.home.supportDescription')}</Text>
               <View style={styles.onlineBadge}>
                 <View style={styles.onlineDot} />
-                <Text style={styles.onlineText}>We are online</Text>
+                <Text style={styles.onlineText}>{t('ui.home.online')}</Text>
               </View>
             </View>
             <View style={styles.helpIconBox}>
@@ -983,9 +983,9 @@ export default function HomeScreen({ navigation }) {
 
           {/* Discovery Grid — 30+ Cards */}
           <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
-            <Text style={styles.sectionTitle}>Discover Electronics</Text>
+            <Text style={styles.sectionTitle}>{t('ui.home.discover')}</Text>
             <TouchableOpacity onPress={() => navigation.navigate('Search')}>
-              <Text style={styles.seeAll}>View all 50+ items</Text>
+              <Text style={styles.seeAll}>{t('ui.home.viewItems')}</Text>
             </TouchableOpacity>
           </View>
           <View style={[styles.discoveryGrid, isDesktop ? { gap: 16, justifyContent: 'flex-start', paddingHorizontal: 0 } : { gap: 10, justifyContent: 'space-between' }]}>
@@ -1007,7 +1007,7 @@ export default function HomeScreen({ navigation }) {
               style={{ alignSelf: 'center', padding: 14, marginBottom: 16 }}
               onPress={() => setDiscoveryLimit(limit => Math.min(limit + DISCOVERY_BATCH_SIZE, 40))}
             >
-              <Text style={styles.seeAll}>Show more products</Text>
+              <Text style={styles.seeAll}>{t('ui.home.showMore')}</Text>
             </TouchableOpacity>
           )}
 
@@ -1015,7 +1015,7 @@ export default function HomeScreen({ navigation }) {
           {!searchQuery && recentlyViewed.length > 0 && (
             <View style={styles.sectionContainer}>
               <View style={[styles.sectionHeader, isDesktop && { paddingHorizontal: 0 }]}>
-                <Text style={styles.sectionTitle}>Recently Viewed</Text>
+                <Text style={styles.sectionTitle}>{t('ui.home.recent')}</Text>
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>
                 {recentlyViewed.map((p) => (
