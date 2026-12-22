@@ -18,7 +18,11 @@
     "back": "Gusubira inyuma",
     "next": "Komeza",
     "submit": "Ohereza",
-    "close": "Funga"
+    "close": "Funga",
+    "required": "Birakenewe",
+    "updateFailed": "Kuvugurura ntibyakunze. Ongera ugerageze.",
+    "guest": "Umushyitsi",
+    "confirmLogout": "Uremeza ko ushaka gusohoka?"
   },
   "splash": {
     "tagline": "Gura Neza. Baho Neza.",
@@ -80,7 +84,28 @@
       "passwordsDoNotMatch": "Amagambo yibanga ntabwo ahuje.",
       "mustAgreeToTerms": "Ugomba kwemera Amategeko n'ibisabwa.",
       "registrationFailed": "Iyandikisha ntabwo ryashobotse. Ongera ugerageze."
-    }
+    },
+    "emailRequired": "Imeri irakenewe.",
+    "invalidEmail": "Andika imeri yemewe.",
+    "resetPasswordError": "Ntibyashobotse guhindura ijambo ry’ibanga. Ongera ugerageze.",
+    "checkYourEmail": "Reba imeri yawe",
+    "resetLinkHint": "Kurikiza ihuriro riri muri imeri yawe kugira ngo uhindure ijambo ry’ibanga.",
+    "tryAgain": "Ongera ugerageze",
+    "forgotPasswordInstructions": "Andika imeri yawe kugira ngo woherezwe ihuriro ryo guhindura ijambo ry’ibanga.",
+    "emailPlaceholder": "Aderesi ya imeri",
+    "sending": "Birimo koherezwa…",
+    "enterPassword": "Andika ijambo ry’ibanga",
+    "passwordMinLength": "Ijambo ry’ibanga rigomba kugira nibura inyuguti 6.",
+    "passwordsDoNotMatch": "Amagambo y’ibanga ntahura.",
+    "success": "Byakunze",
+    "passwordResetSuccess": "Ijambo ry’ibanga ryahinduwe.",
+    "goToLogin": "Jya ku rupapuro rwo kwinjira",
+    "resetPasswordSubtitle": "Hitamo ijambo ry’ibanga rishya rya konti yawe.",
+    "newPassword": "Ijambo ry’ibanga rishya",
+    "enterNewPassword": "Andika ijambo ry’ibanga rishya",
+    "minimumCharacters": "Nibura inyuguti 6",
+    "confirmNewPassword": "Emeza ijambo ry’ibanga rishya",
+    "resetting": "Birimo guhindurwa…"
   },
   "home": {
     "title": "Ahabanza",
@@ -274,7 +299,15 @@
     "orderID": "ID yicyategetse",
     "estimatedDelivery": "Igihe giteganyijwe cyo gutanga",
     "totalPaid": "Igiteranyo wishyuye",
-    "whatHappensNext": "Ibizakurikira ni iki?"
+    "whatHappensNext": "Ibizakurikira ni iki?",
+    "enterStreetAddress": "Andika aderesi y’umuhanda",
+    "addressUpdatedSuccess": "Aderesi yavuguruwe neza",
+    "addressInfoText": "Andika aderesi yo kugezaho ibicuruzwa hano hasi.",
+    "streetPlaceholder": "Aderesi y’umuhanda",
+    "cityPlaceholder": "Umujyi",
+    "country": "Igihugu",
+    "countryPlaceholder": "Izina ry’igihugu",
+    "saveAddress": "Bika aderesi"
   },
   "orders": {
     "title": "Ibyanjye nategetse",
@@ -329,7 +362,9 @@
     "moveToCart": "Shyira mu cyebo",
     "remove": "Kuva hano",
     "itemsInWishlist": "Ikintu {{count}} mu byifuzo",
-    "itemsInWishlist_plural": "Ibintu {{count}} mu byifuzo"
+    "itemsInWishlist_plural": "Ibintu {{count}} mu byifuzo",
+    "inCart": "Mu gitebo",
+    "browseProducts": "Reba ibicuruzwa"
   },
   "profile": {
     "title": "Umwirondoro",
